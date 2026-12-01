@@ -1,7 +1,7 @@
 # Einmalig installieren, falls noch nicht vorhanden:
 # install.packages("tidyxl")
 
-check_zahlen_daten_als_text <- function(
+check_numbers_dates_as_text <- function(
   datei, sheet, variablenzeile = 1, datenabzeile = variablenzeile + 1
 ) {
  if (!requireNamespace("tidyxl", quietly = TRUE)) {
@@ -55,8 +55,6 @@ check_zahlen_daten_als_text <- function(
    zellen$col == spalte &
     zellen$row == variablenzeile
   )
-
-  print(zellen$character[kopfzeile[1]])
 
   variable <- if (length(kopfzeile) > 0 &&
                   !is.na(zellen$character[kopfzeile[1]])) {

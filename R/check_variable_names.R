@@ -1,4 +1,4 @@
-check_variablennamen <- function(datei, sheet = 1, variablenzeile = 1) {
+check_variable_names <- function(datei, sheet = 1, variablenzeile = 1) {
  if (!requireNamespace("readxl", quietly = TRUE)) {
   stop("Bitte installieren Sie zuerst das Paket 'readxl'.")
  }

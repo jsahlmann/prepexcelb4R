@@ -1,7 +1,7 @@
 # Einmalig installieren, falls noch nicht vorhanden:
 # install.packages("tidyxl")
 
-check_schriftfarben <- function(datei, sheet) {
+check_font_colors <- function(datei, sheet) {
  if (!requireNamespace("tidyxl", quietly = TRUE)) {
   stop("Bitte installieren Sie zuerst das Paket 'tidyxl'.")
  }

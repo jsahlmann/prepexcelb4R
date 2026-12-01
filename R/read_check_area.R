@@ -1,7 +1,7 @@
 # Einmalig installieren, falls noch nicht vorhanden:
 # install.packages("tidyxl")
 
-lese_pruefbereich <- function(datei, sheet, variablenzeile, datenabzeile) {
+.read_check_area <- function(datei, sheet, variablenzeile, datenabzeile) {
  if (!requireNamespace("tidyxl", quietly = TRUE)) {
   stop("Bitte installieren Sie zuerst das Paket 'tidyxl'.")
  }

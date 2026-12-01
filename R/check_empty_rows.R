@@ -1,7 +1,7 @@
-check_leerzeilen <- function(
+check_empty_rows <- function(
   datei, sheet, variablenzeile, datenabzeile = variablenzeile + 1
 ) {
- bereich <- lese_pruefbereich(
+ bereich <- .read_check_area(
   datei, sheet, variablenzeile, datenabzeile
  )
 

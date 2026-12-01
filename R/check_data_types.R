@@ -1,7 +1,7 @@
 # Einmalig installieren, falls noch nicht vorhanden:
 # install.packages("readxl")
 
-check_datentypen <- function(datei, sheet, variablenzeile = 1,
+check_data_types <- function(datei, sheet, variablenzeile = 1,
                              datenabzeile = 2) {
  if (!requireNamespace("readxl", quietly = TRUE)) {
   stop("Bitte installieren Sie zuerst das Paket 'readxl'.")

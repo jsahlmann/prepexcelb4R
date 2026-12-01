@@ -21,26 +21,26 @@ Bei Funktionen mit `variablenzeile` geben Sie die Excel-Zeile mit den Spaltennam
 
 ## Variablennamen prüfen
 
-`check_variablennamen()` zählt ungültige R-Namen und doppelte Namen. Die Ausgabe enthält eine Zeile pro Excelspalte sowie Flags für ungültige und doppelte Namen.
+`check_variable_names()` zählt ungültige R-Namen und doppelte Namen. Die Ausgabe enthält eine Zeile pro Excelspalte sowie Flags für ungültige und doppelte Namen.
 
 ```r
-check_variablennamen(datei, sheet, variablenzeile = 1)
+check_variable_names(datei, sheet, variablenzeile = 1)
 ```
 
 ## Verbundene Zellen finden
 
-`check_verbundene_zellen()` listet verbundene Zellbereiche im Sheet auf und markiert, ob ein Bereich die Variablenzeile berührt. Die Prüfung verwendet `openxlsx`.
+`check_merged_cells()` listet verbundene Zellbereiche im Sheet auf und markiert, ob ein Bereich die Variablenzeile berührt. Die Prüfung verwendet `openxlsx`.
 
 ```r
-check_verbundene_zellen(datei, sheet, variablenzeile = 1)
+check_merged_cells(datei, sheet, variablenzeile = 1)
 ```
 
 ## Unterschiedliche Datentypen pro Variable prüfen
 
-`check_datentypen()` zählt pro Variable die nichtleeren Werte der erkannten Typen, etwa Text, numerische Werte, Datumswerte und logische Werte. `Mehrere_Typen` ist TRUE, wenn in einer Spalte mehr als ein Typ vorkommt.
+`check_data_types()` zählt pro Variable die nichtleeren Werte der erkannten Typen, etwa Text, numerische Werte, Datumswerte und logische Werte. `Mehrere_Typen` ist TRUE, wenn in einer Spalte mehr als ein Typ vorkommt.
 
 ```r
-check_datentypen(
+check_data_types(
   datei, sheet,
   variablenzeile = 1,
   datenabzeile = 2
@@ -49,42 +49,42 @@ check_datentypen(
 
 ## Kommentare auslesen
 
-`check_kommentare()` listet Zelladresse, Autor und Kommentartext auf. Der Autor wird getrennt vom Kommentartext ausgegeben.
+`check_comments()` listet Zelladresse, Autor und Kommentartext auf. Der Autor wird getrennt vom Kommentartext ausgegeben.
 
 ```r
-check_kommentare(datei, sheet)
+check_comments(datei, sheet)
 ```
 
 ## Abweichende Zellfüllungen finden
 
-`check_hintergrundfarben()` findet Zellen mit direkter Füllung und gibt Zelladresse, Füllungsbeschreibung, Vordergrund- und Hintergrundfarbe aus. Bei einer Volltonfüllung (`solid`) entspricht `fgColor` der sichtbaren Zellfarbe. Bedingte Formatierungen werden nicht erfasst.
+`check_background_colors()` findet Zellen mit direkter Füllung und gibt Zelladresse, Füllungsbeschreibung, Vordergrund- und Hintergrundfarbe aus. Bei einer Volltonfüllung (`solid`) entspricht `fgColor` der sichtbaren Zellfarbe. Bedingte Formatierungen werden nicht erfasst.
 
 ```r
-check_hintergrundfarben(datei, sheet)
+check_background_colors(datei, sheet)
 ```
 
 ## Schriftfarben finden
 
-`check_schriftfarben()` listet Zellen mit expliziter Schriftfarbe auf. Falls Sie nur Abweichungen von Schwarz sehen möchten, können Sie schwarze Einträge anschließend aus dem Ergebnis herausfiltern.
+`check_font_colors()` listet Zellen mit expliziter Schriftfarbe auf. Falls Sie nur Abweichungen von Schwarz sehen möchten, können Sie schwarze Einträge anschließend aus dem Ergebnis herausfiltern.
 
 ```r
-check_schriftfarben(datei, sheet)
+check_font_colors(datei, sheet)
 ```
 
 ## Excel-Fehlerwerte finden
 
-`check_excel_fehler()` zeigt Zelladressen und gespeicherte Excel-Fehlerwerte wie `#NV`, `#WERT!` oder `#BEZUG!`. Text, der nur wie ein Fehlerwert aussieht, wird nicht als Excel-Fehler erkannt.
+`check_excel_errors()` zeigt Zelladressen und gespeicherte Excel-Fehlerwerte wie `#NV`, `#WERT!` oder `#BEZUG!`. Text, der nur wie ein Fehlerwert aussieht, wird nicht als Excel-Fehler erkannt.
 
 ```r
-check_excel_fehler(datei, sheet)
+check_excel_errors(datei, sheet)
 ```
 
 ## Zahlen und Datumsangaben als Text prüfen
 
-`check_zahlen_daten_als_text()` sucht spaltenweise nach Textwerten, die wie Zahlen oder häufige Datumsformate aussehen. Die Ausgabe enthält Trefferzahlen, ein Verdachtsflag und Beispiele. Es handelt sich um Hinweise zur manuellen Prüfung; Kennungen wie „00123“ können absichtlich Text sein.
+`check_numbers_dates_as_text()` sucht spaltenweise nach Textwerten, die wie Zahlen oder häufige Datumsformate aussehen. Die Ausgabe enthält Trefferzahlen, ein Verdachtsflag und Beispiele. Es handelt sich um Hinweise zur manuellen Prüfung; Kennungen wie „00123“ können absichtlich Text sein.
 
 ```r
-check_zahlen_daten_als_text(
+check_numbers_dates_as_text(
   datei, sheet,
   variablenzeile = 1,
   datenabzeile = 2
@@ -93,10 +93,10 @@ check_zahlen_daten_als_text(
 
 ## Führende Nullen prüfen
 
-`check_fuehrende_nullen()` unterscheidet Textwerte wie „00123“ von numerischen Zellen mit einem Format wie `00000`, das Nullen nur in Excel anzeigt. Die Ausgabe fasst Treffer pro Variable zusammen.
+`check_leading_zeros()` unterscheidet Textwerte wie „00123“ von numerischen Zellen mit einem Format wie `00000`, das Nullen nur in Excel anzeigt. Die Ausgabe fasst Treffer pro Variable zusammen.
 
 ```r
-check_fuehrende_nullen(
+check_leading_zeros(
   datei, sheet,
   variablenzeile = 1,
   datenabzeile = 2
@@ -105,10 +105,10 @@ check_fuehrende_nullen(
 
 ## Leerzeilen finden
 
-`check_leerzeilen()` findet vollständig leere Zeilen innerhalb des Datenbereichs, begrenzt auf die Spalten zwischen der ersten und letzten Überschrift. Leere Schlusszeilen nach dem letzten Inhalt sind ohne bekanntes Tabellenende nicht erkennbar.
+`check_empty_rows()` findet vollständig leere Zeilen innerhalb des Datenbereichs, begrenzt auf die Spalten zwischen der ersten und letzten Überschrift. Leere Schlusszeilen nach dem letzten Inhalt sind ohne bekanntes Tabellenende nicht erkennbar.
 
 ```r
-check_leerzeilen(
+check_empty_rows(
   datei, sheet,
   variablenzeile = 1,
   datenabzeile = 2
@@ -117,24 +117,24 @@ check_leerzeilen(
 
 ## Vollständig leere Spalten finden
 
-`check_leerspalten()` listet Spalten auf, die sowohl in der Variablenzeile als auch im Datenbereich vollständig leer sind. Im Ergebnis steht die Excel-Spaltennummer; wenn kein Spaltenname vorhanden ist, erscheint ein Ersatzname wie `Spalte_3`.
+`check_empty_columns()` listet Spalten auf, die sowohl in der Variablenzeile als auch im Datenbereich vollständig leer sind. Im Ergebnis steht die Excel-Spaltennummer; wenn kein Spaltenname vorhanden ist, erscheint ein Ersatzname wie `Spalte_3`.
 
 ```r
-check_leerspalten(
+check_empty_columns(
   datei, sheet,
   variablenzeile = 1,
   datenabzeile = 2
 )
 ```
 
-Für beide Leerprüfungen muss die gemeinsame Hilfsfunktion `.lese_pruefbereich()` zuvor in derselben R-Session definiert sein.
+Für beide Leerprüfungen muss die gemeinsame Hilfsfunktion `.read_check_area()` zuvor in derselben R-Session definiert sein.
 
 ## Auffällige Leerzeichen finden
 
-`check_leerzeichen()` prüft Variablennamen und Textwerte auf führende oder nachgestellte Leerzeichen sowie geschützte Leerzeichen. Das Ergebnis enthält Zelladresse, Variable, Zellinhalt und Sachverhalt.
+`check_whitespace()` prüft Variablennamen und Textwerte auf führende oder nachgestellte Leerzeichen sowie geschützte Leerzeichen. Das Ergebnis enthält Zelladresse, Variable, Zellinhalt und Sachverhalt.
 
 ```r
-check_leerzeichen(
+check_whitespace(
   datei, sheet,
   variablenzeile = 1,
   datenabzeile = 2
@@ -143,10 +143,10 @@ check_leerzeichen(
 
 ## Zellumbrüche finden
 
-`check_zellumbrueche()` findet Zeilenumbrüche innerhalb von Variablennamen oder Textwerten. Im Ergebnis werden Umbrüche im Zellinhalt sichtbar als `<LF>` oder `<CR>` markiert.
+`check_line_breaks()` findet Zeilenumbrüche innerhalb von Variablennamen oder Textwerten. Im Ergebnis werden Umbrüche im Zellinhalt sichtbar als `<LF>` oder `<CR>` markiert.
 
 ```r
-check_zellumbrueche(
+check_line_breaks(
   datei, sheet,
   variablenzeile = 1,
   datenabzeile = 2

@@ -1,4 +1,4 @@
-check_zellumbrueche <- function(
+check_line_breaks <- function(
   datei, sheet, variablenzeile, datenabzeile = variablenzeile + 1
 ) {
  if (!requireNamespace("tidyxl", quietly = TRUE)) {

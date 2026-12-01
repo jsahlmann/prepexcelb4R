@@ -1,7 +1,7 @@
-check_leerspalten <- function(
+check_empty_columns <- function(
   datei, sheet, variablenzeile, datenabzeile = variablenzeile + 1
 ) {
- bereich <- lese_pruefbereich(
+ bereich <- .read_check_area(
   datei, sheet, variablenzeile, datenabzeile
  )
 

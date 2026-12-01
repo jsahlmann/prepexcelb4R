@@ -1,7 +1,7 @@
 # Einmalig installieren, falls noch nicht vorhanden:
 # install.packages("tidyxl")
 
-check_leerzeichen <- function(
+check_whitespace <- function(
   datei, sheet, variablenzeile, datenabzeile = variablenzeile + 1
 ) {
  if (!requireNamespace("tidyxl", quietly = TRUE)) {

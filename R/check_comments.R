@@ -1,7 +1,7 @@
 # Einmalig installieren, falls noch nicht vorhanden:
 # install.packages("openxlsx")
 
-check_kommentare <- function(datei, sheet = 1) {
+check_comments <- function(datei, sheet = 1) {
  if (!requireNamespace("openxlsx", quietly = TRUE)) {
   stop("Bitte installieren Sie zuerst das Paket 'openxlsx'.")
  }

@@ -240,9 +240,9 @@ Check auf doppelte Variablennamen
 
 ```{r}
 
-source("R/check_variablennamen.R")
+source("R/check_variable_names.R")
 
-check <- check_variablennamen("files/import_beispiel_doppelte_spalte.xlsx", "Tabelle1")
+check <- check_variable_names("files/import_beispiel_doppelte_spalte.xlsx", "Tabelle1")
 check
 
 check %>%
@@ -257,9 +257,9 @@ Check auf ungültige Variablennamen
 
 ```{r}
 
-source("R/check_variablennamen.R")
+source("R/check_variable_names.R")
 
-check <- check_variablennamen("files/import_beispiel_header_ungueltig.xlsx", "Tabelle1")
+check <- check_variable_names("files/import_beispiel_header_ungueltig.xlsx", "Tabelle1")
 
 check
 
@@ -274,9 +274,9 @@ check %>%
 
 ```{r}
 
-source("R/check_verbundene_zellen.R")
+source("R/check_merged_cells.R")
 
-check <- check_verbundene_zellen("files/import_beispiel_zellen_verbunden.xlsx", "Tabelle1", 1)
+check <- check_merged_cells("files/import_beispiel_zellen_verbunden.xlsx", "Tabelle1", 1)
 
 check
 
@@ -285,9 +285,9 @@ check
 
 ```{r}
 
-source("R/check_verbundene_zellen.R")
+source("R/check_merged_cells.R")
 
-check <- check_verbundene_zellen("files/import_beispiel_zellen_verbunden_zeile_1.xlsx", "Tabelle1", 1)
+check <- check_merged_cells("files/import_beispiel_zellen_verbunden_zeile_1.xlsx", "Tabelle1", 1)
 
 check
 
@@ -299,9 +299,9 @@ check
 
 ```{r}
 
-source("R/check_datentypen.R")
+source("R/check_data_types.R")
 
-check <- check_datentypen(
+check <- check_data_types(
   "files/import_beispiel_errors.xlsx",
   "Tabelle1",
   variablenzeile = 1,
@@ -320,9 +320,9 @@ check %>%
 
 ```{r}
 
-source("R/check_kommentare.R")
+source("R/check_comments.R")
 
-check <- check_kommentare("files/import_beispiel_kommentar.xlsx", "Tabelle1")
+check <- check_comments("files/import_beispiel_kommentar.xlsx", "Tabelle1")
 
 check
 
@@ -337,9 +337,9 @@ Wenn der Hintergrund einfarbig gefüllt wird, steht diese Farbe in der Vordergru
 
 ```{r}
 
-source("R/check_hintergrundfarben.R")
+source("R/check_background_colors.R")
 
-check <- check_hintergrundfarben("files/import_beispiel_farbig.xlsx", "Tabelle1")
+check <- check_background_colors("files/import_beispiel_farbig.xlsx", "Tabelle1")
 
 check
 
@@ -352,9 +352,9 @@ Die Funktion gibt die Zellen zurück, deren Schrift nicht der Standardfarbe ents
 
 ```{r}
 
-source("R/check_schriftfarben.R")
+source("R/check_font_colors.R")
 
-check <- check_schriftfarben("files/import_beispiel_schriftfarbe.xlsx", "Tabelle1")
+check <- check_font_colors("files/import_beispiel_schriftfarbe.xlsx", "Tabelle1")
 
 check %>%
  filter(stringr::str_detect(string = Schriftfarbe, 
@@ -371,9 +371,9 @@ check %>%
 
 ```{r}
 
-source("R/check_excel_fehler.R")
+source("R/check_excel_errors.R")
 
-check <- check_excel_fehler("files/import_beispiel_excel_fehler.xlsx", "Tabelle1")
+check <- check_excel_errors("files/import_beispiel_excel_fehler.xlsx", "Tabelle1")
 check
 
 
@@ -386,9 +386,9 @@ check
 
 ```{r}
 
-source("R/check_zahlen_daten_als_text.R")
+source("R/check_numbers_dates_as_text.R")
 
-check <- check_zahlen_daten_als_text(
+check <- check_numbers_dates_as_text(
   "files/import_beispiel_zahlen_als_text.xlsx",
   "Tabelle1",
   variablenzeile = 1,
@@ -407,9 +407,9 @@ check %>%
 
 ```{r}
 
-source("R/check_fuehrende_nullen.R")
+source("R/check_leading_zeros.R")
 
-check <- check_fuehrende_nullen(
+check <- check_leading_zeros(
   "files/import_beispiel_fuehrende_nullen.xlsx",
   "Tabelle1",
   variablenzeile = 1
@@ -430,10 +430,10 @@ check %>%
 
 ```{r}
 
-source("R/lese_pruefbereich.R")
-source("R/check_leerzeilen.R")
+source("R/read_check_area.R")
+source("R/check_empty_rows.R")
 
-leere_zeilen <- check_leerzeilen(
+leere_zeilen <- check_empty_rows(
   "files/import_beispiel_leerzeile.xlsx",
   "Tabelle1",
   variablenzeile = 1
@@ -442,7 +442,7 @@ leere_zeilen <- check_leerzeilen(
 leere_zeilen
 
 
-leere_zeilen <- check_leerzeilen(
+leere_zeilen <- check_empty_rows(
   "files/import_beispiel_leerzeilen.xlsx",
   "Tabelle1",
   variablenzeile = 1
@@ -457,10 +457,10 @@ leere_zeilen
 
 ```{r}
 
-source("R/lese_pruefbereich.R")
-source("R/check_leerspalten.R")
+source("R/read_check_area.R")
+source("R/check_empty_columns.R")
 
-leere_spalten <- check_leerspalten(
+leere_spalten <- check_empty_columns(
   "files/import_beispiel_leerspalte.xlsx",
   "Tabelle1",
   variablenzeile = 1
@@ -468,7 +468,7 @@ leere_spalten <- check_leerspalten(
 
 leere_spalten
 
-leere_spalten <- check_leerspalten(
+leere_spalten <- check_empty_columns(
   "files/import_beispiel_leerspalten.xlsx",
   "Tabelle1",
   variablenzeile = 1
@@ -476,7 +476,7 @@ leere_spalten <- check_leerspalten(
 
 leere_spalten
 
-leere_spalten <- check_leerspalten(
+leere_spalten <- check_empty_columns(
   "files/import_beispiel_leerspalte_mit_ueberschrift.xlsx",
   "Tabelle1",
   variablenzeile = 1
@@ -494,9 +494,9 @@ leere_spalten
 
 ```{r}
 
-source("R/check_leerzeichen.R")
+source("R/check_whitespace.R")
 
-check <- check_leerzeichen(
+check <- check_whitespace(
   "files/import_beispiel_leerzeichen_2.xlsx",
   "Tabelle1",
   variablenzeile = 1
@@ -512,9 +512,9 @@ check
 
 ```{r}
 
-source("R/check_zellumbrueche.R")
+source("R/check_line_breaks.R")
 
-check <- check_zellumbrueche(
+check <- check_line_breaks(
   "files/import_beispiel_leerzeichen_2.xlsx",
   "Tabelle1",
   variablenzeile = 1

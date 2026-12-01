@@ -1,7 +1,7 @@
 # Einmalig installieren, falls noch nicht vorhanden:
 # install.packages("openxlsx")
 
-check_verbundene_zellen <- function(datei, sheet = 1, variablenzeile = 1) {
+check_merged_cells <- function(datei, sheet = 1, variablenzeile = 1) {
  if (!requireNamespace("openxlsx", quietly = TRUE)) {
   stop("Bitte installieren Sie zuerst das Paket 'openxlsx'.")
  }
