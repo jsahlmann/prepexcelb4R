@@ -157,6 +157,16 @@ check_line_breaks(
 )
 ```
 
+# Extracting variable codings
+
+`extract_codings()` reads coding information from an Excel file in which the first row contains the variable names and the second row contains the codings, for example `1=female, 2=male, 3=diverse`. The result is a data frame in long format with the columns `Variable`, `Code`, and `Label`.
+
+Codes must be numeric, and labels must not contain commas or semicolons. Variables without a coding are not included in the result.
+
+```r
+extract_codings(file, sheet)
+```
+
 # Notes on usage
 
 The functions are checks, not automatic corrections. Review hits on their merits before making a change: for example, leading zeros in identifiers can be important, comments can contain explanatory information, and spaces in free text can be intentional.
