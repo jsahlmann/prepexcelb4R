@@ -1,3 +1,7 @@
+![Package prepexcelb4R](man/figures/logo.png){width=10%}
+
+# Package **prepexcelb4R**
+
 **prepexcelb4R** is an R package with checks for structural and formatting problems in Excel files before importing them into R. The examples use a file with the sheet "Tabelle1" and variable names in row 1. Adjust the file path, sheet, and row numbers to match your file.
 
 # Prerequisites
@@ -157,7 +161,9 @@ check_line_breaks(
 )
 ```
 
-# Extracting variable codings
+# Helper functions for codebooks
+
+## Extracting variable codings
 
 `extract_codings()` reads coding information from an Excel file in which the first row contains the variable names and a later row contains the codings, for example `1=female, 2=male, 3=diverse`. The result is a data frame in long format with the columns `Variable`, `Code`, `Label`, and `Duplicate`.
 
