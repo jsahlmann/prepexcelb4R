@@ -7,8 +7,10 @@ check_empty_rows <- function(
 
  if (bereich$datenende < data_start_row) {
   leere_zeilen <- integer()
- } else {
-  alle_zeilen <- seq(data_start_row, bereich$datenende)
+  } else {
+   # Check all rows from the first data row up to the last row
+   # with content.
+   alle_zeilen <- seq(data_start_row, bereich$datenende)
 
   zeilen_mit_inhalt <- unique(
    bereich$zellen$row[

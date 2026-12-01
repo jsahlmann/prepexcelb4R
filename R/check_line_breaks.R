@@ -69,7 +69,7 @@ check_line_breaks <- function(
     paste0("Spalte_", zellen$col[i])
    }
 
-   # Umbrüche markieren, damit sie im Ergebnis sichtbar sind.
+   # Mark the line breaks so that they are visible in the result.
    inhalt_anzeige <- gsub("\r", "<CR>", inhalt, fixed = TRUE)
    inhalt_anzeige <- gsub("\n", "<LF>", inhalt_anzeige, fixed = TRUE)
 

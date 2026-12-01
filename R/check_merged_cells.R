@@ -1,4 +1,4 @@
-# Einmalig installieren, falls noch nicht vorhanden:
+# Install once if not already installed:
 # install.packages("openxlsx")
 
 check_merged_cells <- function(file, sheet = 1, variable_row = 1) {
@@ -42,6 +42,7 @@ check_merged_cells <- function(file, sheet = 1, variable_row = 1) {
  } else {
   bereiche <- as.character(unlist(bereiche, use.names = FALSE))
 
+  # Extract the row numbers from each range such as A1:B3.
   zeilen <- lapply(bereiche, function(bereich) {
    zelladressen <- regmatches(
     toupper(bereich),

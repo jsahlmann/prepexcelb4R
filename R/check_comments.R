@@ -1,4 +1,4 @@
-# Einmalig installieren, falls noch nicht vorhanden:
+# Install once if not already installed:
 # install.packages("openxlsx")
 
 check_comments <- function(file, sheet = 1) {
@@ -43,6 +43,7 @@ check_comments <- function(file, sheet = 1) {
    character(1)
   )
 
+  # openxlsx prepends the author to the comment text; remove this prefix.
   texte <- vapply(seq_along(texte), function(i) {
    prefix <- paste0(autoren[i], ":")
    sub(paste0("^", prefix, "\\s*"), "", texte[i])

@@ -1,4 +1,4 @@
-# Einmalig installieren, falls noch nicht vorhanden:
+# Install once if not already installed:
 # install.packages("tidyxl")
 
 check_background_colors <- function(file, sheet) {
@@ -9,6 +9,8 @@ check_background_colors <- function(file, sheet) {
  zellen <- tidyxl::xlsx_cells(file, sheet = sheet)
  formate <- tidyxl::xlsx_formats(file)
 
+ # Read the fill pattern and the foreground/background colors
+ # for a format id.
  fuellung_auslesen <- function(fuellungen, id) {
   muster <- fuellungen$patternFill$patternType
 

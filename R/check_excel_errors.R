@@ -1,4 +1,4 @@
-# Einmalig installieren, falls noch nicht vorhanden:
+# Install once if not already installed:
 # install.packages("tidyxl")
 
 check_excel_errors <- function(file, sheet) {
@@ -8,6 +8,7 @@ check_excel_errors <- function(file, sheet) {
 
  zellen <- tidyxl::xlsx_cells(file, sheet = sheet)
 
+ # Only cells with a non-empty stored error value are reported.
  fehlerwerte <- as.character(zellen$error)
  treffer <- !is.na(fehlerwerte) & nzchar(trimws(fehlerwerte))
 

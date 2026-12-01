@@ -1,4 +1,4 @@
-# Einmalig installieren, falls noch nicht vorhanden:
+# Install once if not already installed:
 # install.packages("tidyxl")
 
 check_whitespace <- function(
@@ -33,14 +33,14 @@ check_whitespace <- function(
   ))
  }
 
- # Leerzeichen, Tabulatoren und Zeilenumbrüche
- leerzeichen <- paste0(
-  "[[:space:]",
-  "\u00A0",  # geschütztes Leerzeichen
-  "\u202F",  # schmales geschütztes Leerzeichen
-  "\u2007",  # Ziffern-Leerzeichen
-  "]"
- )
+  # Spaces, tabs, and line breaks
+  leerzeichen <- paste0(
+   "[[:space:]",
+   "\u00A0",  # non-breaking space
+   "\u202F",  # narrow non-breaking space
+   "\u2007",  # figure space
+   "]"
+  )
 
  geschuetzte_leerzeichen <- paste0(
   "[",
@@ -50,7 +50,7 @@ check_whitespace <- function(
   "]"
  )
 
- # Überschriften und Textwerte im Datenbereich untersuchen.
+  # Examine headers and text values in the data area.
  pruef_idx <- which(
   zellen$data_type == "character" &
    (zellen$row == variable_row | zellen$row >= data_start_row) &

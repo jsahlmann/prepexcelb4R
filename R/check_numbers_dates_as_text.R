@@ -1,4 +1,4 @@
-# Einmalig installieren, falls noch nicht vorhanden:
+# Install once if not already installed:
 # install.packages("tidyxl")
 
 check_numbers_dates_as_text <- function(
@@ -34,14 +34,14 @@ check_numbers_dates_as_text <- function(
   ))
  }
 
- # Häufige Schreibweisen von Datumswerten, zum Beispiel:
- # 31.12.2025, 31/12/2025 oder 2025-12-31
+  # Common spellings of date values, for example:
+  # 31.12.2025, 31/12/2025, or 2025-12-31
  muster_datum <- paste0(
   "^(?:[0-9]{1,2}[./-][0-9]{1,2}[./-][0-9]{2,4}",
   "|[0-9]{4}-[0-9]{1,2}-[0-9]{1,2})$"
  )
 
- # Zahlen mit optionalem Vorzeichen und Dezimal- oder Tausendertrennzeichen
+  # Numbers with an optional sign and decimal or thousands separators
  muster_zahl <- paste0(
   "^[+-]?(?:[0-9]+|[0-9]{1,3}(?:[., ][0-9]{3})+)",
   "(?:[.,][0-9]+)?$"
@@ -50,7 +50,8 @@ check_numbers_dates_as_text <- function(
  max_spalte <- max(zellen$col, na.rm = TRUE)
  ergebnis <- vector("list", max_spalte)
 
- for (spalte in seq_len(max_spalte)) {
+  # Examine each column of the sheet separately.
+  for (spalte in seq_len(max_spalte)) {
   kopfzeile <- which(
    zellen$col == spalte &
     zellen$row == variable_row

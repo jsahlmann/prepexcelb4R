@@ -19,6 +19,7 @@ check_variable_names <- function(file, sheet = 1, variable_row = 1) {
 
  namen <- names(daten)
 
+ # A name is invalid if it differs from its make.names version.
  ungueltig <- is.na(namen) |
   namen != make.names(namen, unique = FALSE)
 

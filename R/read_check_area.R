@@ -1,4 +1,4 @@
-# Einmalig installieren, falls noch nicht vorhanden:
+# Install once if not already installed:
 # install.packages("tidyxl")
 
 .read_check_area <- function(file, sheet, variable_row, data_start_row) {
@@ -26,7 +26,7 @@
    stop("No cells were found in the specified sheet.")
  }
 
- # Werte, Fehler und Formeln zählen als Inhalt.
+  # Values, errors, and formulas count as content.
  inhalt <- (!is.na(zellen$character) &
              nzchar(trimws(zellen$character))) |
   !is.na(zellen$error) |
@@ -52,13 +52,16 @@
    inhalt
  )
 
- datenende <- if (length(daten_idx) > 0) {
+  # Last row containing content in the data columns.
+  datenende <- if (length(daten_idx) > 0) {
   max(zellen$row[daten_idx])
  } else {
   data_start_row - 1
  }
 
- list(
+  # Return the cell table, the content flags, the header columns,
+  # and the last data row.
+  list(
   zellen = zellen,
   inhalt = inhalt,
   spalten = spalten,

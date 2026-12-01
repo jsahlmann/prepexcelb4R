@@ -23,7 +23,9 @@ check_empty_columns <- function(
 
  pruefende <- max(variable_row, bereich$datenende)
 
- spalten_mit_inhalt <- unique(
+  # A column counts as non-empty if it has content in the variable
+  # row or in the data area.
+  spalten_mit_inhalt <- unique(
   bereich$zellen$col[
    bereich$zellen$row >= variable_row &
     bereich$zellen$row <= pruefende &

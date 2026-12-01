@@ -1,4 +1,4 @@
-# Einmalig installieren, falls noch nicht vorhanden:
+# Install once if not already installed:
 # install.packages("tidyxl")
 
 check_leading_zeros <- function(
@@ -35,6 +35,8 @@ check_leading_zeros <- function(
   ))
  }
 
+ # Read the number format code for a format id from the local
+ # or the style formats.
  format_auslesen <- function(formatebene, id) {
   codes <- formatebene$numFmt
 
@@ -60,13 +62,13 @@ check_leading_zeros <- function(
    return(FALSE)
   }
 
-  # Nur den ersten Formatabschnitt betrachten.
+  # Only consider the first section of the format code.
   code <- strsplit(code, ";", fixed = TRUE)[[1]][1]
 
-  # Farb- und Bedingungsangaben wie [Rot] entfernen.
+  # Remove color and condition specifications such as [Red].
   code <- gsub("\\[[^]]*\\]", "", code)
 
-  # Ein Format wie 00000 zeigt mindestens zwei Stellen mit Nullauffüllung.
+  # A format such as 00000 displays at least two digits with zero padding.
   grepl("^0{2,}", code)
  }
 

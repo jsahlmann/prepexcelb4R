@@ -1,4 +1,4 @@
-# Einmalig installieren, falls noch nicht vorhanden:
+# Install once if not already installed:
 # install.packages("readxl")
 
 check_data_types <- function(file, sheet, variable_row = 1,
@@ -25,6 +25,7 @@ check_data_types <- function(file, sheet, variable_row = 1,
    stop("'data_start_row' must be after the variable row.")
  }
 
+ # Read every column as a list so that each cell keeps its own type.
  daten <- readxl::read_excel(
   path = file,
   sheet = sheet,
@@ -37,8 +38,8 @@ check_data_types <- function(file, sheet, variable_row = 1,
   .name_repair = "minimal"
  )
 
- # In der eingelesenen Tabelle entspricht die erste Datenzeile
- # der Excel-Zeile direkt unter der Variablenzeile.
+ # In the imported table, the first data row corresponds to the
+ # Excel row directly below the variable row.
  erste_datenzeile <- data_start_row - variable_row
 
  if (erste_datenzeile <= nrow(daten)) {

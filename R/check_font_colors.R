@@ -1,4 +1,4 @@
-# Einmalig installieren, falls noch nicht vorhanden:
+# Install once if not already installed:
 # install.packages("tidyxl")
 
 check_font_colors <- function(file, sheet) {
@@ -9,6 +9,8 @@ check_font_colors <- function(file, sheet) {
  zellen <- tidyxl::xlsx_cells(file, sheet = sheet)
  formate <- tidyxl::xlsx_formats(file)
 
+ # Read the font color for a format id from the local or the
+ # style formats.
  schriftfarbe_auslesen <- function(schrift, id) {
   farbe <- schrift$color
 
