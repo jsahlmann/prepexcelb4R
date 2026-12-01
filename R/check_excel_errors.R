@@ -1,6 +1,23 @@
 # Install once if not already installed:
 # install.packages("tidyxl")
 
+#' Find Excel error values
+#'
+#' Shows the cell addresses and the stored Excel error values such as
+#' `#N/A`, `#VALUE!`, or `#REF!`. Text that merely looks like an error
+#' value is not recognized as an Excel error.
+#'
+#' @param file Path to the Excel file.
+#' @param sheet Sheet name or sheet number.
+#'
+#' @return A data frame with one row per error cell and the columns
+#'   `Cell_Address` and `Error_Value`.
+#'
+#' @examples
+#' \dontrun{
+#' check_excel_errors("files/import_beispiel_excel_fehler.xlsx", "Tabelle1")
+#' }
+#' @export
 check_excel_errors <- function(file, sheet) {
  if (!requireNamespace("tidyxl", quietly = TRUE)) {
    stop("Please install the package 'tidyxl' first.")

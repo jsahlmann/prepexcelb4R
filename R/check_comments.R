@@ -1,6 +1,23 @@
 # Install once if not already installed:
 # install.packages("openxlsx")
 
+#' Read cell comments
+#'
+#' Lists the comments of a sheet with cell address, author, and
+#' comment text. The author is output separately from the comment
+#' text.
+#'
+#' @param file Path to the Excel file.
+#' @param sheet Sheet name or sheet number.
+#'
+#' @return A data frame with one row per comment and the columns
+#'   `Cell_Address`, `Author`, and `Comment`.
+#'
+#' @examples
+#' \dontrun{
+#' check_comments("files/import_beispiel_kommentar.xlsx", "Tabelle1")
+#' }
+#' @export
 check_comments <- function(file, sheet = 1) {
  if (!requireNamespace("openxlsx", quietly = TRUE)) {
    stop("Please install the package 'openxlsx' first.")

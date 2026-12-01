@@ -1,3 +1,28 @@
+#' Find empty rows
+#'
+#' Finds completely empty rows within the data area, limited to the
+#' columns between the first and the last header. Empty trailing rows
+#' after the last content cannot be detected without knowing the end
+#' of the table.
+#'
+#' The helper function `.read_check_area()` must be defined beforehand
+#' in the same R session (source R/read_check_area.R).
+#'
+#' @param file Path to the Excel file.
+#' @param sheet Sheet name or sheet number.
+#' @param variable_row Excel row containing the column names.
+#' @param data_start_row First data row.
+#'
+#' @return A data frame with one row per empty row and the column
+#'   `Excel_Row`.
+#'
+#' @examples
+#' \dontrun{
+#' source("R/read_check_area.R")
+#' check_empty_rows("files/import_beispiel_leerzeile.xlsx", "Tabelle1",
+#'                  variable_row = 1)
+#' }
+#' @export
 check_empty_rows <- function(
   file, sheet, variable_row, data_start_row = variable_row + 1
 ) {

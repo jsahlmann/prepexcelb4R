@@ -1,6 +1,28 @@
 # Install once if not already installed:
 # install.packages("tidyxl")
 
+#' Check leading zeros
+#'
+#' Distinguishes text values such as "00123" from numeric cells with a
+#' number format such as 00000, which only displays leading zeros in
+#' Excel. Leading zeros in identifiers can be important; review the
+#' hits on their merits.
+#'
+#' @param file Path to the Excel file.
+#' @param sheet Sheet name or sheet number.
+#' @param variable_row Excel row containing the column names.
+#' @param data_start_row First data row.
+#'
+#' @return A data frame with one row per column and the columns
+#'   `Variable`, `Count_Text_Values_With_Leading_Zeros`,
+#'   `Count_Numbers_With_Display_Zeros`, `Suspicion`, and `Examples`.
+#'
+#' @examples
+#' \dontrun{
+#' check_leading_zeros("files/import_beispiel_fuehrende_nullen.xlsx",
+#'                     "Tabelle1", variable_row = 1)
+#' }
+#' @export
 check_leading_zeros <- function(
   file, sheet, variable_row, data_start_row = variable_row + 1
 ) {

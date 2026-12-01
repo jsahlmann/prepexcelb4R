@@ -1,6 +1,28 @@
 # Install once if not already installed:
 # install.packages("tidyxl")
 
+#' Check numbers and dates stored as text
+#'
+#' Searches column by column for text values that look like numbers or
+#' common date formats. The results are hints for manual review;
+#' identifiers such as "00123" may be text intentionally.
+#'
+#' @param file Path to the Excel file.
+#' @param sheet Sheet name or sheet number.
+#' @param variable_row Excel row containing the column names.
+#' @param data_start_row First data row.
+#'
+#' @return A data frame with one row per column and the columns
+#'   `Variable`, `Count_Numbers_As_Text`, `Count_Dates_As_Text`,
+#'   `Suspicion`, and `Examples`.
+#'
+#' @examples
+#' \dontrun{
+#' check_numbers_dates_as_text("files/import_beispiel_zahlen_als_text.xlsx",
+#'                             "Tabelle1", variable_row = 1,
+#'                             data_start_row = 2)
+#' }
+#' @export
 check_numbers_dates_as_text <- function(
   file, sheet, variable_row = 1, data_start_row = variable_row + 1
 ) {

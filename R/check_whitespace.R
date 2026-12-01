@@ -1,6 +1,29 @@
 # Install once if not already installed:
 # install.packages("tidyxl")
 
+#' Find conspicuous whitespace
+#'
+#' Checks variable names and text values for leading or trailing
+#' spaces as well as protected spaces such as non-breaking spaces.
+#' Spaces in free text can be intentional; review the hits on their
+#' merits.
+#'
+#' @param file Path to the Excel file.
+#' @param sheet Sheet name or sheet number.
+#' @param variable_row Excel row containing the column names.
+#' @param data_start_row First data row.
+#'
+#' @return A data frame with one row per conspicuous cell and the
+#'   columns `Cell_Address`, `Variable`, `Cell_Content`, and `Issue`.
+#'   `Issue` contains one or more of `Leading space`, `Trailing
+#'   space`, and `Protected space`.
+#'
+#' @examples
+#' \dontrun{
+#' check_whitespace("files/import_beispiel_leerzeichen_2.xlsx", "Tabelle1",
+#'                  variable_row = 1)
+#' }
+#' @export
 check_whitespace <- function(
   file, sheet, variable_row, data_start_row = variable_row + 1
 ) {

@@ -1,6 +1,23 @@
 # Install once if not already installed:
 # install.packages("tidyxl")
 
+#' Find cells with explicit font color
+#'
+#' Lists the cells with an explicit font color. To see only deviations
+#' from black, filter out entries whose `Font_Color` contains
+#' `FF000000`.
+#'
+#' @param file Path to the Excel file.
+#' @param sheet Sheet name or sheet number.
+#'
+#' @return A data frame with one row per cell with an explicit font
+#'   color and the columns `Cell_Address` and `Font_Color`.
+#'
+#' @examples
+#' \dontrun{
+#' check_font_colors("files/import_beispiel_schriftfarbe.xlsx", "Tabelle1")
+#' }
+#' @export
 check_font_colors <- function(file, sheet) {
  if (!requireNamespace("tidyxl", quietly = TRUE)) {
    stop("Please install the package 'tidyxl' first.")

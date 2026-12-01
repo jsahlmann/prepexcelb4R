@@ -1,6 +1,25 @@
 # Install once if not already installed:
 # install.packages("openxlsx")
 
+#' Find merged cells
+#'
+#' Lists the merged cell ranges in a sheet and marks whether a range
+#' touches the variable row. Merged cells in the variable row lead to
+#' problems when the data are imported.
+#'
+#' @param file Path to the Excel file.
+#' @param sheet Sheet name or sheet number.
+#' @param variable_row Excel row containing the column names.
+#'
+#' @return A data frame with one row per merged range and the columns
+#'   `Cell_Range`, `Row_From`, `Row_To`, and `Variable_Row_Affected`.
+#'
+#' @examples
+#' \dontrun{
+#' check_merged_cells("files/import_beispiel_zellen_verbunden.xlsx",
+#'                    "Tabelle1")
+#' }
+#' @export
 check_merged_cells <- function(file, sheet = 1, variable_row = 1) {
  if (!requireNamespace("openxlsx", quietly = TRUE)) {
    stop("Please install the package 'openxlsx' first.")

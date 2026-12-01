@@ -1,6 +1,28 @@
 # Install once if not already installed:
 # install.packages("tidyxl")
 
+#' Read the check area of a sheet (internal helper)
+#'
+#' Reads all cells of a sheet with tidyxl and determines the columns
+#' between the first and the last header as well as the last row with
+#' content in the data area. Values, errors, and formulas count as
+#' content.
+#'
+#' This function is used by `check_empty_rows()` and
+#' `check_empty_columns()` and must be defined beforehand in the same
+#' R session.
+#'
+#' @param file Path to the Excel file.
+#' @param sheet Sheet name or sheet number.
+#' @param variable_row Excel row containing the column names.
+#' @param data_start_row First data row.
+#'
+#' @return A list with the elements `zellen` (cell table), `inhalt`
+#'   (content flags), `spalten` (header columns), and `datenende`
+#'   (last data row).
+#'
+#' @keywords internal
+#' @noRd
 .read_check_area <- function(file, sheet, variable_row, data_start_row) {
  if (!requireNamespace("tidyxl", quietly = TRUE)) {
    stop("Please install the package 'tidyxl' first.")

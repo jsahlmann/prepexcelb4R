@@ -1,6 +1,27 @@
 # Install once if not already installed:
 # install.packages("readxl")
 
+#' Check data types per column
+#'
+#' Counts, per variable, the non-empty values of the detected types:
+#' logical, numeric, date, text, and other. `Multiple_Types` is TRUE
+#' if a column contains more than one type.
+#'
+#' @param file Path to the Excel file.
+#' @param sheet Sheet name or sheet number.
+#' @param variable_row Excel row containing the column names.
+#' @param data_start_row First data row.
+#'
+#' @return A data frame with one row per variable and the columns
+#'   `Variable`, `Count_Logical`, `Count_Numeric`, `Count_Date`,
+#'   `Count_Text`, `Count_Other`, and `Multiple_Types`.
+#'
+#' @examples
+#' \dontrun{
+#' check_data_types("files/import_beispiel_errors.xlsx", "Tabelle1",
+#'                  variable_row = 1, data_start_row = 2)
+#' }
+#' @export
 check_data_types <- function(file, sheet, variable_row = 1,
                              data_start_row = 2) {
  if (!requireNamespace("readxl", quietly = TRUE)) {

@@ -1,3 +1,25 @@
+#' Check variable names
+#'
+#' Counts invalid R names and duplicate names in the header row of an
+#' Excel sheet. A name is invalid if it differs from its make.names
+#' version, for example because it contains spaces or special
+#' characters.
+#'
+#' @param file Path to the Excel file.
+#' @param sheet Sheet name or sheet number.
+#' @param variable_row Excel row containing the column names.
+#'
+#' @return A data frame with one row per Excel column and the columns
+#'   `Position`, `Name`, `Invalid`, `Duplicate`, and `Occurrences`.
+#'   `Invalid` marks names that are not valid R names, `Duplicate`
+#'   marks names that occur more than once.
+#'
+#' @examples
+#' \dontrun{
+#' check_variable_names("files/import_beispiel_doppelte_spalte.xlsx",
+#'                      "Tabelle1")
+#' }
+#' @export
 check_variable_names <- function(file, sheet = 1, variable_row = 1) {
  if (!requireNamespace("readxl", quietly = TRUE)) {
    stop("Please install the package 'readxl' first.")

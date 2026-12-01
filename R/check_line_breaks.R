@@ -1,3 +1,24 @@
+#' Find line breaks in cells
+#'
+#' Finds line breaks within variable names or text values. In the
+#' result, line breaks in the cell content are made visible as `<LF>`
+#' or `<CR>`.
+#'
+#' @param file Path to the Excel file.
+#' @param sheet Sheet name or sheet number.
+#' @param variable_row Excel row containing the column names.
+#' @param data_start_row First data row.
+#'
+#' @return A data frame with one row per cell with a line break and
+#'   the columns `Cell_Address`, `Variable`, `Cell_Content`, and
+#'   `Line_Break`.
+#'
+#' @examples
+#' \dontrun{
+#' check_line_breaks("files/import_beispiel_leerzeichen_2.xlsx", "Tabelle1",
+#'                   variable_row = 1)
+#' }
+#' @export
 check_line_breaks <- function(
   file, sheet, variable_row, data_start_row = variable_row + 1
 ) {

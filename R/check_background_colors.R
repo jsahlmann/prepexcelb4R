@@ -1,6 +1,25 @@
 # Install once if not already installed:
 # install.packages("tidyxl")
 
+#' Find cells with deviating background fill
+#'
+#' Finds cells with a direct fill and outputs the cell address, the
+#' fill description, and the foreground and background colors. With a
+#' solid fill, `Foreground_Color` corresponds to the visible cell
+#' color. Conditional formatting is not detected.
+#'
+#' @param file Path to the Excel file.
+#' @param sheet Sheet name or sheet number.
+#'
+#' @return A data frame with one row per filled cell and the columns
+#'   `Cell_Address`, `Fill_Description`, `Foreground_Color`, and
+#'   `Background_Color`.
+#'
+#' @examples
+#' \dontrun{
+#' check_background_colors("files/import_beispiel_farbig.xlsx", "Tabelle1")
+#' }
+#' @export
 check_background_colors <- function(file, sheet) {
  if (!requireNamespace("tidyxl", quietly = TRUE)) {
    stop("Please install the package 'tidyxl' first.")
