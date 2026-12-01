@@ -63,15 +63,15 @@ check_whitespace <- function(
   sachverhalte <- character()
 
   if (grepl(paste0("^", leerzeichen), inhalt, perl = TRUE)) {
-   sachverhalte <- c(sachverhalte, "führendes Leerzeichen")
+    sachverhalte <- c(sachverhalte, "Leading space")
   }
 
   if (grepl(paste0(leerzeichen, "$"), inhalt, perl = TRUE)) {
-   sachverhalte <- c(sachverhalte, "nachgestelltes Leerzeichen")
+    sachverhalte <- c(sachverhalte, "Trailing space")
   }
 
   if (grepl(geschuetzte_leerzeichen, inhalt, perl = TRUE)) {
-   sachverhalte <- c(sachverhalte, "geschütztes Leerzeichen")
+    sachverhalte <- c(sachverhalte, "Protected space")
   }
 
   if (length(sachverhalte) == 0) {
