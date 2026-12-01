@@ -8,7 +8,7 @@ output:
     toc: true
     toc_depth: 5
 params:
-  pgm: ab_excel_einlesen.Rmd
+  pgm: ab_excel_import.Rmd
   project: excel2R
 ---
 
