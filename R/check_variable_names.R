@@ -15,10 +15,9 @@
 #'   marks names that occur more than once.
 #'
 #' @examples
-#' \dontrun{
-#' check_variable_names("files/import_beispiel_doppelte_spalte.xlsx",
-#'                      "Tabelle1")
-#' }
+#' file <- system.file("extdata", "import_beispiel_doppelte_spalte.xlsx",
+#'                     package = "prepexcelb4R")
+#' check_variable_names(file, "Tabelle1")
 #' @export
 check_variable_names <- function(file, sheet = 1, variable_row = 1) {
  if (!requireNamespace("readxl", quietly = TRUE)) {

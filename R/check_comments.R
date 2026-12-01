@@ -14,9 +14,9 @@
 #'   `Cell_Address`, `Author`, and `Comment`.
 #'
 #' @examples
-#' \dontrun{
-#' check_comments("files/import_beispiel_kommentar.xlsx", "Tabelle1")
-#' }
+#' file <- system.file("extdata", "import_beispiel_kommentar.xlsx",
+#'                     package = "prepexcelb4R")
+#' check_comments(file, "Tabelle1")
 #' @export
 check_comments <- function(file, sheet = 1) {
  if (!requireNamespace("openxlsx", quietly = TRUE)) {

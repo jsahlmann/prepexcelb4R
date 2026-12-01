@@ -17,10 +17,9 @@
 #'   `Count_Text`, `Count_Other`, and `Multiple_Types`.
 #'
 #' @examples
-#' \dontrun{
-#' check_data_types("files/import_beispiel_errors.xlsx", "Tabelle1",
-#'                  variable_row = 1, data_start_row = 2)
-#' }
+#' file <- system.file("extdata", "import_beispiel_errors.xlsx",
+#'                     package = "prepexcelb4R")
+#' check_data_types(file, "Tabelle1", variable_row = 1, data_start_row = 2)
 #' @export
 check_data_types <- function(file, sheet, variable_row = 1,
                              data_start_row = 2) {

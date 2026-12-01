@@ -17,11 +17,10 @@
 #'   `Suspicion`, and `Examples`.
 #'
 #' @examples
-#' \dontrun{
-#' check_numbers_dates_as_text("files/import_beispiel_zahlen_als_text.xlsx",
-#'                             "Tabelle1", variable_row = 1,
+#' file <- system.file("extdata", "import_beispiel_zahlen_als_text.xlsx",
+#'                     package = "prepexcelb4R")
+#' check_numbers_dates_as_text(file, "Tabelle1", variable_row = 1,
 #'                             data_start_row = 2)
-#' }
 #' @export
 check_numbers_dates_as_text <- function(
   file, sheet, variable_row = 1, data_start_row = variable_row + 1

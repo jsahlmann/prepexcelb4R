@@ -18,10 +18,10 @@
 #'   `Count_Numbers_With_Display_Zeros`, `Suspicion`, and `Examples`.
 #'
 #' @examples
-#' \dontrun{
-#' check_leading_zeros("files/import_beispiel_fuehrende_nullen.xlsx",
-#'                     "Tabelle1", variable_row = 1)
-#' }
+#' file <- system.file("extdata", "import_beispiel_fuehrende_nullen.xlsx",
+#'                     package = "prepexcelb4R")
+#' check_leading_zeros(file, "Tabelle1", variable_row = 1)
+#' @importFrom utils head
 #' @export
 check_leading_zeros <- function(
   file, sheet, variable_row, data_start_row = variable_row + 1

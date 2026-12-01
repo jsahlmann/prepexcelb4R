@@ -14,9 +14,9 @@
 #'   `Cell_Address` and `Error_Value`.
 #'
 #' @examples
-#' \dontrun{
-#' check_excel_errors("files/import_beispiel_excel_fehler.xlsx", "Tabelle1")
-#' }
+#' file <- system.file("extdata", "import_beispiel_excel_fehler.xlsx",
+#'                     package = "prepexcelb4R")
+#' check_excel_errors(file, "Tabelle1")
 #' @export
 check_excel_errors <- function(file, sheet) {
  if (!requireNamespace("tidyxl", quietly = TRUE)) {

@@ -1,0 +1,26 @@
+Package: prepexcelb4R
+Type: Package
+Title: Checks for Excel Files before Import into R
+Version: 0.1.0
+Authors@R: person("Joerg", "Sahlmann", email = "post@joerg-sahlmann.de", role = c("aut", "cre"))
+Description: Checks for structural and formatting problems in Excel files
+    before the data are imported into R. The package detects invalid or
+    duplicate variable names, merged cells, mixed data types per column,
+    cell comments, cell fills and font colors, Excel error values, numbers
+    and dates stored as text, leading zeros, empty rows and columns,
+    conspicuous whitespace, and line breaks within cells.
+License: CC BY-NC 4.0 + file LICENSE
+Encoding: UTF-8
+Imports:
+    openxlsx,
+    readxl,
+    tidyxl
+Suggests:
+    dplyr,
+    knitr,
+    lubridate,
+    rmarkdown,
+    stringr,
+    testthat (>= 3.0.0)
+VignetteBuilder: knitr
+Config/roxygen2/version: 8.1.1

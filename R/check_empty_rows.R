@@ -5,8 +5,7 @@
 #' after the last content cannot be detected without knowing the end
 #' of the table.
 #'
-#' The helper function `.read_check_area()` must be defined beforehand
-#' in the same R session (source R/read_check_area.R).
+#' The helper function `.read_check_area()` is called internally.
 #'
 #' @param file Path to the Excel file.
 #' @param sheet Sheet name or sheet number.
@@ -17,11 +16,9 @@
 #'   `Excel_Row`.
 #'
 #' @examples
-#' \dontrun{
-#' source("R/read_check_area.R")
-#' check_empty_rows("files/import_beispiel_leerzeile.xlsx", "Tabelle1",
-#'                  variable_row = 1)
-#' }
+#' file <- system.file("extdata", "import_beispiel_leerzeile.xlsx",
+#'                     package = "prepexcelb4R")
+#' check_empty_rows(file, "Tabelle1", variable_row = 1)
 #' @export
 check_empty_rows <- function(
   file, sheet, variable_row, data_start_row = variable_row + 1

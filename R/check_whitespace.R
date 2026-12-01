@@ -19,10 +19,9 @@
 #'   space`, and `Protected space`.
 #'
 #' @examples
-#' \dontrun{
-#' check_whitespace("files/import_beispiel_leerzeichen_2.xlsx", "Tabelle1",
-#'                  variable_row = 1)
-#' }
+#' file <- system.file("extdata", "import_beispiel_leerzeichen_2.xlsx",
+#'                     package = "prepexcelb4R")
+#' check_whitespace(file, "Tabelle1", variable_row = 1)
 #' @export
 check_whitespace <- function(
   file, sheet, variable_row, data_start_row = variable_row + 1

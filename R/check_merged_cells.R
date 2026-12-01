@@ -15,10 +15,9 @@
 #'   `Cell_Range`, `Row_From`, `Row_To`, and `Variable_Row_Affected`.
 #'
 #' @examples
-#' \dontrun{
-#' check_merged_cells("files/import_beispiel_zellen_verbunden.xlsx",
-#'                    "Tabelle1")
-#' }
+#' file <- system.file("extdata", "import_beispiel_zellen_verbunden.xlsx",
+#'                     package = "prepexcelb4R")
+#' check_merged_cells(file, "Tabelle1")
 #' @export
 check_merged_cells <- function(file, sheet = 1, variable_row = 1) {
  if (!requireNamespace("openxlsx", quietly = TRUE)) {

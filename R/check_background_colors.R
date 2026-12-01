@@ -16,9 +16,9 @@
 #'   `Background_Color`.
 #'
 #' @examples
-#' \dontrun{
-#' check_background_colors("files/import_beispiel_farbig.xlsx", "Tabelle1")
-#' }
+#' file <- system.file("extdata", "import_beispiel_farbig.xlsx",
+#'                     package = "prepexcelb4R")
+#' check_background_colors(file, "Tabelle1")
 #' @export
 check_background_colors <- function(file, sheet) {
  if (!requireNamespace("tidyxl", quietly = TRUE)) {

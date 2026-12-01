@@ -1,0 +1,9 @@
+.git
+.gitignore
+^files$
+^manual$
+^.*\.Rproj$
+^\.Rproj\.user$
+^\.tmp_
+^ab_excel_import\.html$
+^LICENSE\.md$

@@ -14,9 +14,9 @@
 #'   color and the columns `Cell_Address` and `Font_Color`.
 #'
 #' @examples
-#' \dontrun{
-#' check_font_colors("files/import_beispiel_schriftfarbe.xlsx", "Tabelle1")
-#' }
+#' file <- system.file("extdata", "import_beispiel_schriftfarbe.xlsx",
+#'                     package = "prepexcelb4R")
+#' check_font_colors(file, "Tabelle1")
 #' @export
 check_font_colors <- function(file, sheet) {
  if (!requireNamespace("tidyxl", quietly = TRUE)) {

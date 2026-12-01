@@ -1,17 +1,21 @@
-These checks help to detect structural and formatting problems in Excel files before importing them into R. The examples use a file with the sheet "Tabelle1" and variable names in row 1. Adjust the file path, sheet, and row numbers to match your file.
+**prepexcelb4R** is an R package with checks for structural and formatting problems in Excel files before importing them into R. The examples use a file with the sheet "Tabelle1" and variable names in row 1. Adjust the file path, sheet, and row numbers to match your file.
 
 # Prerequisites
 
-Depending on the check, the functions use the packages `readxl`, `openxlsx`, or `tidyxl`. Install the required packages once if needed:
+The functions use the packages `readxl`, `openxlsx`, and `tidyxl`. These are installed automatically together with the package.
+
+Install the package from the source directory:
 
 ```r
-install.packages(c("readxl", "openxlsx", "tidyxl"))
+install.packages("path/to/prepexcelb4R", repos = NULL, type = "source")
 ```
 
-For the examples, you can define the file path and sheet once:
+After `library(prepexcelb4R)` all check functions are available.
+
+The package comes with example files. For the examples, you can define the file path and sheet once:
 
 ```r
-file <- "C:/Daten/import_beispiel.xlsx"
+file <- system.file("extdata", "import_beispiel.xlsx", package = "prepexcelb4R")
 sheet <- "Tabelle1"
 ```
 
@@ -127,7 +131,7 @@ check_empty_columns(
 )
 ```
 
-For both empty checks, the shared helper function `.read_check_area()` must be defined beforehand in the same R session.
+For both empty checks, the shared helper function `.read_check_area()` is called internally.
 
 ## Finding conspicuous whitespace
 

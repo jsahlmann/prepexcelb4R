@@ -4,11 +4,14 @@ subtitle: "Version 2.0"
 author: "JSA"
 date: "2026-11-30"
 output:
-  html_document:
+  rmarkdown::html_vignette:
     toc: true
-    toc_depth: 5
+vignette: >
+  %\VignetteIndexEntry{Worksheet: Reading an Excel Table}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
 params:
-  pgm: ab_excel_import.Rmd
+  pgm: prepexcelb4R.Rmd
   project: excel2R
 ---
 
@@ -17,8 +20,13 @@ params:
 
 knitr::opts_chunk$set(echo = TRUE)
 options(width = 120)
-library(tidyverse)
+library(prepexcelb4R)
+library(dplyr)
 library(tidyxl)
+
+data_file <- function(name) {
+  system.file("extdata", name, package = "prepexcelb4R")
+}
 
 ```
 
@@ -167,7 +175,7 @@ The import is performed with the function 'read_excel' from the package 'readxl'
 
 ```{r}
 
-ds <- read_excel(path = "files/import_beispiel.xlsx")
+ds <- read_excel(path = data_file("import_beispiel.xlsx"))
 
 str(ds)
 
@@ -180,7 +188,7 @@ The score is read as text and converted after the import.
 
 ```{r}
 
-ds <- read_excel(path = "files/import_beispiel.xlsx", 
+ds <- read_excel(path = data_file("import_beispiel.xlsx"), 
     col_types = c("text", "date", "text", 
         "numeric", "numeric", "text", "text"))
 
@@ -227,7 +235,7 @@ lubridate::hm(ds$STDTC[1]) + lubridate::hm(ds$STDTC[2])
 ```
 
 
-## Helper programs and helper functions
+## The check functions
 
 ### Checking variable names for validity
 
@@ -238,9 +246,9 @@ Check for duplicate variable names
 
 ```{r}
 
-source("R/check_variable_names.R")
 
-check <- check_variable_names("files/import_beispiel_doppelte_spalte.xlsx", "Tabelle1")
+
+check <- check_variable_names(data_file("import_beispiel_doppelte_spalte.xlsx"), "Tabelle1")
 check
 
 check %>%
@@ -255,9 +263,9 @@ Check for invalid variable names
 
 ```{r}
 
-source("R/check_variable_names.R")
 
-check <- check_variable_names("files/import_beispiel_header_ungueltig.xlsx", "Tabelle1")
+
+check <- check_variable_names(data_file("import_beispiel_header_ungueltig.xlsx"), "Tabelle1")
 
 check
 
@@ -272,9 +280,9 @@ check %>%
 
 ```{r}
 
-source("R/check_merged_cells.R")
 
-check <- check_merged_cells("files/import_beispiel_zellen_verbunden.xlsx", "Tabelle1", 1)
+
+check <- check_merged_cells(data_file("import_beispiel_zellen_verbunden.xlsx"), "Tabelle1", 1)
 
 check
 
@@ -283,9 +291,9 @@ check
 
 ```{r}
 
-source("R/check_merged_cells.R")
 
-check <- check_merged_cells("files/import_beispiel_zellen_verbunden_zeile_1.xlsx", "Tabelle1", 1)
+
+check <- check_merged_cells(data_file("import_beispiel_zellen_verbunden_zeile_1.xlsx"), "Tabelle1", 1)
 
 check
 
@@ -297,10 +305,10 @@ check
 
 ```{r}
 
-source("R/check_data_types.R")
+
 
 check <- check_data_types(
-  "files/import_beispiel_errors.xlsx",
+  data_file("import_beispiel_errors.xlsx"),
   "Tabelle1",
   variable_row = 1,
   data_start_row = 2
@@ -318,9 +326,9 @@ check %>%
 
 ```{r}
 
-source("R/check_comments.R")
 
-check <- check_comments("files/import_beispiel_kommentar.xlsx", "Tabelle1")
+
+check <- check_comments(data_file("import_beispiel_kommentar.xlsx"), "Tabelle1")
 
 check
 
@@ -335,9 +343,9 @@ If the background is filled with a solid color, this color is stored in the fore
 
 ```{r}
 
-source("R/check_background_colors.R")
 
-check <- check_background_colors("files/import_beispiel_farbig.xlsx", "Tabelle1")
+
+check <- check_background_colors(data_file("import_beispiel_farbig.xlsx"), "Tabelle1")
 
 check
 
@@ -350,9 +358,9 @@ The function returns the cells whose font does not correspond to the standard co
 
 ```{r}
 
-source("R/check_font_colors.R")
 
-check <- check_font_colors("files/import_beispiel_schriftfarbe.xlsx", "Tabelle1")
+
+check <- check_font_colors(data_file("import_beispiel_schriftfarbe.xlsx"), "Tabelle1")
 
 check %>%
  filter(stringr::str_detect(string = Font_Color, 
@@ -369,9 +377,9 @@ check %>%
 
 ```{r}
 
-source("R/check_excel_errors.R")
 
-check <- check_excel_errors("files/import_beispiel_excel_fehler.xlsx", "Tabelle1")
+
+check <- check_excel_errors(data_file("import_beispiel_excel_fehler.xlsx"), "Tabelle1")
 check
 
 
@@ -384,10 +392,10 @@ check
 
 ```{r}
 
-source("R/check_numbers_dates_as_text.R")
+
 
 check <- check_numbers_dates_as_text(
-  "files/import_beispiel_zahlen_als_text.xlsx",
+  data_file("import_beispiel_zahlen_als_text.xlsx"),
   "Tabelle1",
   variable_row = 1,
   data_start_row = 2
@@ -405,10 +413,10 @@ check %>%
 
 ```{r}
 
-source("R/check_leading_zeros.R")
+
 
 check <- check_leading_zeros(
-  "files/import_beispiel_fuehrende_nullen.xlsx",
+  data_file("import_beispiel_fuehrende_nullen.xlsx"),
   "Tabelle1",
   variable_row = 1
 )
@@ -428,11 +436,10 @@ check %>%
 
 ```{r}
 
-source("R/read_check_area.R")
-source("R/check_empty_rows.R")
+
 
 leere_zeilen <- check_empty_rows(
-  "files/import_beispiel_leerzeile.xlsx",
+  data_file("import_beispiel_leerzeile.xlsx"),
   "Tabelle1",
   variable_row = 1
 )
@@ -441,7 +448,7 @@ leere_zeilen
 
 
 leere_zeilen <- check_empty_rows(
-  "files/import_beispiel_leerzeilen.xlsx",
+  data_file("import_beispiel_leerzeilen.xlsx"),
   "Tabelle1",
   variable_row = 1
 )
@@ -455,11 +462,11 @@ leere_zeilen
 
 ```{r}
 
-source("R/read_check_area.R")
-source("R/check_empty_columns.R")
+
+
 
 leere_spalten <- check_empty_columns(
-  "files/import_beispiel_leerspalte.xlsx",
+  data_file("import_beispiel_leerspalte.xlsx"),
   "Tabelle1",
   variable_row = 1
 )
@@ -467,7 +474,7 @@ leere_spalten <- check_empty_columns(
 leere_spalten
 
 leere_spalten <- check_empty_columns(
-  "files/import_beispiel_leerspalten.xlsx",
+  data_file("import_beispiel_leerspalten.xlsx"),
   "Tabelle1",
   variable_row = 1
 )
@@ -475,7 +482,7 @@ leere_spalten <- check_empty_columns(
 leere_spalten
 
 leere_spalten <- check_empty_columns(
-  "files/import_beispiel_leerspalte_mit_ueberschrift.xlsx",
+  data_file("import_beispiel_leerspalte_mit_ueberschrift.xlsx"),
   "Tabelle1",
   variable_row = 1
 )
@@ -492,10 +499,10 @@ leere_spalten
 
 ```{r}
 
-source("R/check_whitespace.R")
+
 
 check <- check_whitespace(
-  "files/import_beispiel_leerzeichen_2.xlsx",
+  data_file("import_beispiel_leerzeichen_2.xlsx"),
   "Tabelle1",
   variable_row = 1
 )
@@ -510,10 +517,10 @@ check
 
 ```{r}
 
-source("R/check_line_breaks.R")
+
 
 check <- check_line_breaks(
-  "files/import_beispiel_leerzeichen_2.xlsx",
+  data_file("import_beispiel_leerzeichen_2.xlsx"),
   "Tabelle1",
   variable_row = 1
 )
