@@ -159,12 +159,12 @@ check_line_breaks(
 
 # Extracting variable codings
 
-`extract_codings()` reads coding information from an Excel file in which the first row contains the variable names and the second row contains the codings, for example `1=female, 2=male, 3=diverse`. The result is a data frame in long format with the columns `Variable`, `Code`, and `Label`.
+`extract_codings()` reads coding information from an Excel file in which the first row contains the variable names and a later row contains the codings, for example `1=female, 2=male, 3=diverse`. The result is a data frame in long format with the columns `Variable`, `Code`, `Label`, and `Duplicate`.
 
-Codes must be numeric, and labels must not contain commas or semicolons. Variables without a coding are not included in the result.
+Codes must be numeric, and labels must not contain commas or semicolons. Variables without a coding are not included in the result. Codes that occur more than once for the same variable are flagged in `Duplicate`.
 
 ```r
-extract_codings(file, sheet)
+extract_codings(file, sheet, coding_row = 2)
 ```
 
 # Notes on usage
