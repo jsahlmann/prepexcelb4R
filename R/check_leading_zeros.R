@@ -28,10 +28,10 @@ check_leading_zeros <- function(
  if (nrow(zellen) == 0) {
   return(data.frame(
    Variable = character(),
-   Anzahl_Textwerte_mit_fuehrenden_Nullen = integer(),
-   Anzahl_Zahlen_mit_Anzeige_Nullen = integer(),
-   Verdacht = logical(),
-   Beispiele = character()
+   Count_Text_Values_With_Leading_Zeros = integer(),
+   Count_Numbers_With_Display_Zeros = integer(),
+   Suspicion = logical(),
+   Examples = character()
   ))
  }
 
@@ -94,7 +94,7 @@ check_leading_zeros <- function(
   variable <- if (length(kopftext) > 0) {
    trimws(kopftext[1])
   } else {
-   paste0("Spalte_", spalte)
+    paste0("Column_", spalte)
   }
 
   daten_idx <- which(
@@ -158,10 +158,10 @@ check_leading_zeros <- function(
 
   ergebnis[[spalte]] <- data.frame(
    Variable = variable,
-   Anzahl_Textwerte_mit_fuehrenden_Nullen = length(text_idx),
-   Anzahl_Zahlen_mit_Anzeige_Nullen = length(format_idx),
-   Verdacht = length(text_idx) > 0 || length(format_idx) > 0,
-   Beispiele = beispiele,
+   Count_Text_Values_With_Leading_Zeros = length(text_idx),
+   Count_Numbers_With_Display_Zeros = length(format_idx),
+   Suspicion = length(text_idx) > 0 || length(format_idx) > 0,
+   Examples = beispiele,
    stringsAsFactors = FALSE
   )
  }
@@ -171,7 +171,7 @@ check_leading_zeros <- function(
 
   message(
    "Columns with leading zeros or corresponding number format: ",
-  sum(ergebnis$Verdacht)
+  sum(ergebnis$Suspicion)
  )
 
  ergebnis

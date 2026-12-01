@@ -25,7 +25,7 @@ check_empty_rows <- function(
  }
 
  ergebnis <- data.frame(
-  Excelzeile = leere_zeilen
+   Excel_Row = leere_zeilen
  )
 
   message("Empty rows in the data area: ", nrow(ergebnis))

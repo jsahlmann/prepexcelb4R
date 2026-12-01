@@ -244,7 +244,7 @@ check <- check_variable_names("files/import_beispiel_doppelte_spalte.xlsx", "Tab
 check
 
 check %>%
- filter(Doppelt)
+ filter(Duplicate)
 
 ```
 
@@ -262,7 +262,7 @@ check <- check_variable_names("files/import_beispiel_header_ungueltig.xlsx", "Ta
 check
 
 check %>%
- filter(Ungueltig)
+ filter(Invalid)
 
 ```
 
@@ -309,7 +309,7 @@ check <- check_data_types(
 check
 
 check %>%
- filter(Mehrere_Typen)
+ filter(Multiple_Types)
 ```
 
 
@@ -355,12 +355,12 @@ source("R/check_font_colors.R")
 check <- check_font_colors("files/import_beispiel_schriftfarbe.xlsx", "Tabelle1")
 
 check %>%
- filter(stringr::str_detect(string = Schriftfarbe, 
+ filter(stringr::str_detect(string = Font_Color, 
                             pattern = "FF000000",
                             negate = TRUE))
 
 check %>%
- count(Schriftfarbe)
+ count(Font_Color)
 
 ```
 
@@ -396,7 +396,7 @@ check <- check_numbers_dates_as_text(
 check
 
 check %>%
- filter(Verdacht)
+ filter(Suspicion)
 
 ```
 
@@ -416,7 +416,7 @@ check <- check_leading_zeros(
 check
 
 check %>%
- filter(Verdacht)
+ filter(Suspicion)
 
 ```
 

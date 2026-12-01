@@ -13,8 +13,8 @@ check_excel_errors <- function(file, sheet) {
  treffer <- !is.na(fehlerwerte) & nzchar(trimws(fehlerwerte))
 
  ergebnis <- data.frame(
-  Zelladresse = zellen$address[treffer],
-  Fehlerwert = fehlerwerte[treffer],
+   Cell_Address = zellen$address[treffer],
+   Error_Value = fehlerwerte[treffer],
   stringsAsFactors = FALSE
  )
 

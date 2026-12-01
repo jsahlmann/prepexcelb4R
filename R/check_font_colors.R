@@ -73,8 +73,8 @@ check_font_colors <- function(file, sheet) {
  treffer <- !is.na(schriftfarben)
 
  ergebnis <- data.frame(
-  Zelladresse = zellen$address[treffer],
-  Schriftfarbe = schriftfarben[treffer],
+   Cell_Address = zellen$address[treffer],
+   Font_Color = schriftfarben[treffer],
   stringsAsFactors = FALSE
  )
 

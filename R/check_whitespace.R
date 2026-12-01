@@ -26,10 +26,10 @@ check_whitespace <- function(
 
  if (nrow(zellen) == 0) {
   return(data.frame(
-   Zelladresse = character(),
+   Cell_Address = character(),
    Variable = character(),
-   Zellinhalt = character(),
-   Sachverhalt = character()
+   Cell_Content = character(),
+   Issue = character()
   ))
  }
 
@@ -90,14 +90,14 @@ check_whitespace <- function(
   variable <- if (length(kopf_idx) > 0) {
    as.character(zellen$content[kopf_idx[1]])
   } else {
-   paste0("Spalte_", spalte)
+    paste0("Column_", spalte)
   }
 
   data.frame(
-   Zelladresse = zellen$address[i],
+   Cell_Address = zellen$address[i],
    Variable = variable,
-   Zellinhalt = inhalt,
-   Sachverhalt = paste(sachverhalte, collapse = "; "),
+   Cell_Content = inhalt,
+   Issue = paste(sachverhalte, collapse = "; "),
    stringsAsFactors = FALSE
   )
  })
@@ -106,10 +106,10 @@ check_whitespace <- function(
 
  if (length(treffer) == 0) {
   ergebnis <- data.frame(
-   Zelladresse = character(),
+   Cell_Address = character(),
    Variable = character(),
-   Zellinhalt = character(),
-   Sachverhalt = character()
+   Cell_Content = character(),
+   Issue = character()
   )
  } else {
   ergebnis <- do.call(rbind, treffer)

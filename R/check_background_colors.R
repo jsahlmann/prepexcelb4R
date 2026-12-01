@@ -62,9 +62,9 @@ check_background_colors <- function(file, sheet) {
   )
 
   c(
-   Fuellungsbeschreibung = beschreibung,
-   Vordergrundfarbe = vordergrund,
-   Hintergrundfarbe = hintergrund
+   Fill_Description = beschreibung,
+   Foreground_Color = vordergrund,
+   Background_Color = hintergrund
   )
  }
 
@@ -86,18 +86,18 @@ check_background_colors <- function(file, sheet) {
 
  treffer <- !vapply(details, is.null, logical(1))
 
- if (!any(treffer)) {
-  ergebnis <- data.frame(
-   Zelladresse = character(),
-   Fuellungsbeschreibung = character(),
-   Vordergrundfarbe = character(),
-   Hintergrundfarbe = character()
-  )
- } else {
-  details_treffer <- do.call(rbind, details[treffer])
+  if (!any(treffer)) {
+   ergebnis <- data.frame(
+    Cell_Address = character(),
+    Fill_Description = character(),
+    Foreground_Color = character(),
+    Background_Color = character()
+   )
+  } else {
+   details_treffer <- do.call(rbind, details[treffer])
 
-  ergebnis <- data.frame(
-   Zelladresse = zellen$address[treffer],
+   ergebnis <- data.frame(
+    Cell_Address = zellen$address[treffer],
    details_treffer,
    row.names = NULL,
    check.names = FALSE

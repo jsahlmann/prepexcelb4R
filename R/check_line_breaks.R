@@ -23,10 +23,10 @@ check_line_breaks <- function(
 
  if (nrow(zellen) == 0) {
   return(data.frame(
-   Zelladresse = character(),
+   Cell_Address = character(),
    Variable = character(),
-   Zellinhalt = character(),
-   Umbruch = character()
+   Cell_Content = character(),
+   Line_Break = character()
   ))
  }
 
@@ -39,10 +39,10 @@ check_line_breaks <- function(
 
  if (length(pruef_idx) == 0) {
   ergebnis <- data.frame(
-   Zelladresse = character(),
+   Cell_Address = character(),
    Variable = character(),
-   Zellinhalt = character(),
-   Umbruch = character()
+   Cell_Content = character(),
+   Line_Break = character()
   )
  } else {
   ergebnis <- do.call(rbind, lapply(pruef_idx, function(i) {
@@ -66,7 +66,7 @@ check_line_breaks <- function(
    variable <- if (length(kopf_idx) > 0) {
     as.character(zellen$content[kopf_idx[1]])
    } else {
-    paste0("Spalte_", zellen$col[i])
+    paste0("Column_", zellen$col[i])
    }
 
    # Mark the line breaks so that they are visible in the result.
@@ -74,10 +74,10 @@ check_line_breaks <- function(
    inhalt_anzeige <- gsub("\n", "<LF>", inhalt_anzeige, fixed = TRUE)
 
    data.frame(
-    Zelladresse = zellen$address[i],
+    Cell_Address = zellen$address[i],
     Variable = variable,
-    Zellinhalt = inhalt_anzeige,
-    Umbruch = umbruch,
+    Cell_Content = inhalt_anzeige,
+    Line_Break = umbruch,
     stringsAsFactors = FALSE
    )
   }))

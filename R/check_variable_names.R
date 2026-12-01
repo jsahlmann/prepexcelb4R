@@ -31,9 +31,9 @@ check_variable_names <- function(file, sheet = 1, variable_row = 1) {
  ergebnis <- data.frame(
   Position = seq_along(namen),
   Name = namen,
-  Ungueltig = ungueltig,
-  Doppelt = doppelt,
-  Vorkommen = anzahl_pro_name,
+   Invalid = ungueltig,
+   Duplicate = doppelt,
+   Occurrences = anzahl_pro_name,
   check.names = FALSE
  )
 

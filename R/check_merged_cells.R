@@ -34,10 +34,10 @@ check_merged_cells <- function(file, sheet = 1, variable_row = 1) {
 
  if (is.null(bereiche) || length(bereiche) == 0) {
   ergebnis <- data.frame(
-   Zellbereich = character(),
-   Zeile_von = integer(),
-   Zeile_bis = integer(),
-   Variablenzeile_betroffen = logical()
+   Cell_Range = character(),
+   Row_From = integer(),
+   Row_To = integer(),
+   Variable_Row_Affected = logical()
   )
  } else {
   bereiche <- as.character(unlist(bereiche, use.names = FALSE))
@@ -60,10 +60,10 @@ check_merged_cells <- function(file, sheet = 1, variable_row = 1) {
   })
 
   ergebnis <- data.frame(
-   Zellbereich = bereiche,
-   Zeile_von = vapply(zeilen, min, integer(1)),
-   Zeile_bis = vapply(zeilen, max, integer(1)),
-   Variablenzeile_betroffen = vapply(
+   Cell_Range = bereiche,
+   Row_From = vapply(zeilen, min, integer(1)),
+   Row_To = vapply(zeilen, max, integer(1)),
+   Variable_Row_Affected = vapply(
     zeilen,
     function(z) {
      variable_row >= min(z) && variable_row <= max(z)
@@ -75,7 +75,7 @@ check_merged_cells <- function(file, sheet = 1, variable_row = 1) {
   message("Merged cell ranges: ", nrow(ergebnis))
   message(
    "Merges in the variable row: ",
-  sum(ergebnis$Variablenzeile_betroffen)
+  sum(ergebnis$Variable_Row_Affected)
  )
 
  ergebnis

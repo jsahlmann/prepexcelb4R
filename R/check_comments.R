@@ -27,8 +27,8 @@ check_comments <- function(file, sheet = 1) {
 
  if (is.null(kommentare) || length(kommentare) == 0)  {
   ergebnis <- data.frame(
-   Zelladresse = character(),
-   Kommentar = character()
+   Cell_Address = character(),
+   Comment = character()
   )
  } else {
   autoren <- vapply(
@@ -50,13 +50,13 @@ check_comments <- function(file, sheet = 1) {
   }, character(1))
 
   ergebnis <- data.frame(
-   Zelladresse = vapply(
+   Cell_Address = vapply(
     kommentare,
     function(x) as.character(x$ref),
     character(1)
    ),
-   Autor = autoren,
-   Kommentar = texte,
+   Author = autoren,
+   Comment = texte,
    stringsAsFactors = FALSE
   ) }
 

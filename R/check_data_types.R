@@ -54,22 +54,22 @@ check_data_types <- function(file, sheet, variable_row = 1,
   }
 
   if (inherits(x, "Date") || inherits(x, "POSIXt")) {
-   return("Datum")
+   return("Date")
   }
   if (is.logical(x)) {
-   return("Logisch")
+   return("Logical")
   }
   if (is.numeric(x)) {
-   return("Numerisch")
+   return("Numeric")
   }
   if (is.character(x)) {
    return("Text")
   }
 
-  "Sonstig"
+  "Other"
  }
 
- typnamen <- c("Logisch", "Numerisch", "Datum", "Text", "Sonstig")
+  typnamen <- c("Logical", "Numeric", "Date", "Text", "Other")
 
  ergebnis <- lapply(seq_along(daten), function(i) {
   zellentypen <- vapply(
@@ -86,8 +86,8 @@ check_data_types <- function(file, sheet, variable_row = 1,
 
   data.frame(
    Variable = names(daten)[i],
-   as.list(stats::setNames(anzahl, paste0("Anzahl_", typnamen))),
-   Mehrere_Typen = sum(anzahl > 0) > 1,
+   as.list(stats::setNames(anzahl, paste0("Count_", typnamen))),
+   Multiple_Types = sum(anzahl > 0) > 1,
    check.names = FALSE
   )
  })
@@ -95,12 +95,12 @@ check_data_types <- function(file, sheet, variable_row = 1,
  if (length(ergebnis) == 0) {
   return(data.frame(
    Variable = character(),
-   Anzahl_Logisch = integer(),
-   Anzahl_Numerisch = integer(),
-   Anzahl_Datum = integer(),
-   Anzahl_Text = integer(),
-   Anzahl_Sonstig = integer(),
-   Mehrere_Typen = logical()
+   Count_Logical = integer(),
+   Count_Numeric = integer(),
+   Count_Date = integer(),
+   Count_Text = integer(),
+   Count_Other = integer(),
+   Multiple_Types = logical()
   ))
  }
 
@@ -109,7 +109,7 @@ check_data_types <- function(file, sheet, variable_row = 1,
 
   message(
    "Variables with more than one data type: ",
-  sum(ergebnis$Mehrere_Typen)
+  sum(ergebnis$Multiple_Types)
  )
 
  ergebnis

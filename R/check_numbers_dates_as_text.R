@@ -27,10 +27,10 @@ check_numbers_dates_as_text <- function(
  if (nrow(zellen) == 0) {
   return(data.frame(
    Variable = character(),
-   Anzahl_Zahlen_als_Text = integer(),
-   Anzahl_Datumswerte_als_Text = integer(),
-   Verdacht = logical(),
-   Beispiele = character()
+   Count_Numbers_As_Text = integer(),
+   Count_Dates_As_Text = integer(),
+   Suspicion = logical(),
+   Examples = character()
   ))
  }
 
@@ -61,7 +61,7 @@ check_numbers_dates_as_text <- function(
                   !is.na(zellen$character[kopfzeile[1]])) {
    as.character(zellen$character[kopfzeile[1]])
   } else {
-   paste0("Spalte_", spalte)
+    paste0("Column_", spalte)
   }
 
   daten_idx <- which(
@@ -97,10 +97,10 @@ check_numbers_dates_as_text <- function(
 
   ergebnis[[spalte]] <- data.frame(
    Variable = variable,
-   Anzahl_Zahlen_als_Text = length(zahl_idx),
-   Anzahl_Datumswerte_als_Text = length(datum_idx),
-   Verdacht = length(treffer_idx) > 0,
-   Beispiele = beispiele,
+   Count_Numbers_As_Text = length(zahl_idx),
+   Count_Dates_As_Text = length(datum_idx),
+   Suspicion = length(treffer_idx) > 0,
+   Examples = beispiele,
    stringsAsFactors = FALSE
   )
  }
@@ -110,7 +110,7 @@ check_numbers_dates_as_text <- function(
 
   message(
    "Columns with numbers or dates as text: ",
-  sum(ergebnis$Verdacht)
+  sum(ergebnis$Suspicion)
  )
 
  ergebnis

@@ -37,7 +37,7 @@ check_merged_cells(file, sheet, variable_row = 1)
 
 ## Checking for different data types per variable
 
-`check_data_types()` counts, per variable, the non-empty values of the detected types, such as text, numeric values, date values, and logical values. `Mehrere_Typen` is TRUE if a column contains more than one type.
+`check_data_types()` counts, per variable, the non-empty values of the detected types, such as text, numeric values, date values, and logical values. `Multiple_Types` is TRUE if a column contains more than one type.
 
 ```r
 check_data_types(
@@ -117,7 +117,7 @@ check_empty_rows(
 
 ## Finding completely empty columns
 
-`check_empty_columns()` lists the columns that are completely empty both in the variable row and in the data area. The result contains the Excel column number; if no column name is present, a substitute name such as `Spalte_3` appears.
+`check_empty_columns()` lists the columns that are completely empty both in the variable row and in the data area. The result contains the Excel column number; if no column name is present, a substitute name such as `Column_3` appears.
 
 ```r
 check_empty_columns(

@@ -15,7 +15,7 @@ check_empty_columns <- function(
   idx <- kopf_idx[bereich$zellen$col[kopf_idx] == spalte]
 
   if (length(idx) == 0) {
-   paste0("Spalte_", spalte)
+    paste0("Column_", spalte)
   } else {
    as.character(bereich$zellen$content[idx[1]])
   }
@@ -38,7 +38,7 @@ check_empty_columns <- function(
  positionen <- match(leere_spalten, bereich$spalten)
 
  ergebnis <- data.frame(
-  Spaltennummer = leere_spalten,
+   Column_Number = leere_spalten,
   Variable = variablen[positionen],
   stringsAsFactors = FALSE
  )
