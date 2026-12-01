@@ -1,5 +1,5 @@
 ---
-title: "Arbeitsblatt: Excel-Tabelle einlesen"
+title: "Worksheet: Reading an Excel Table"
 subtitle: "Version 2.0"
 author: "JSA"
 date: "2026-11-30"
@@ -23,28 +23,26 @@ library(tidyxl)
 ```
 
 
-# Einleitung
+# Introduction
 
-Dieses Arbeitsblatt zeigt die Vorbereitungen, die notwendig sind, um eine Excel-Tabelle ohne großen Aufwand in R einzulesen.
+This worksheet shows the preparations that are necessary to read an Excel table into R without great effort.
 
-Eine Excel-Tabelle bezieht sich dabei auf die rechteckige Struktur auf einem Arbeitsblatt. Eine Excel-Datei kann mehrere Arbeitsblätter (oder Registerkarten) haben. Diese können getrennt angesprochen werden.
+An Excel table here refers to the rectangular structure on a worksheet. An Excel file can have several worksheets (or tabs). These can be addressed separately.
 
-Über die Formatierung der Excel-Tabelle sollte man sich vor der Datenerfassung Gedanken machen. Manches kann man beim Import beheben, aber nicht alles.
+The formatting of the Excel table should be considered before data entry. Some things can be fixed during import, but not everything.
 
-Es ist immer eine gute Idee, eine Excel-Tabelle mit Spieldaten zu füllen und diese dann zu importieren, um zu sehen, ob die Erfassung der Daten einfach von der Hand geht.
-
-Im Anhang finden sich Hilfsprogramme, um einzelne Aspekte der Excel-Tabelle automatisch zu prüfen.
+It is always a good idea to fill an Excel table with dummy data and then import it, to see whether the data entry works easily.
 
 
-# Voraussetzungen
+# Prerequisites
 
-## Programme
+## Software
 
-R und RStudio sind installiert. Anleitungen dazu finden sich im Internet und werden an dieser Stelle nicht wiederholt.
+R and RStudio are installed. Instructions can be found on the internet and are not repeated here.
 
-Die Nummern der Versionen ändern sich regelmäßig.
+The version numbers change regularly.
 
-Weitere Informationen finden sich unter
+Further information can be found at
 
 -   [R](https://www.r-project.org)
 -   [RStudio](https://rstudio.com)
@@ -52,15 +50,15 @@ Weitere Informationen finden sich unter
 
 ## Packages
 
-Das R-Paket **readxl** kann zum Import von Excel-Dateien genutzt werden. 
+The R package **readxl** can be used to import Excel files.
 
-Es ist das Paket, das der Import-Wizard von RStudio benutzt.
+It is the package used by the RStudio import wizard.
 
-Es wird im folgenden Text verwendet und muss installiert sein.
+It is used in the following text and must be installed.
 
-Installation mit dem Befehl 'install.packages("readxl")'. Der Befehl wird in der Konsole (Teilfenster links unten in der Standardeinstellung von RStudio) ausgeführt. Er ist für die aktuelle R-Version nur einmal notwendig.
+Installation with the command 'install.packages("readxl")'. The command is executed in the console (subwindow at the bottom left in the default setting of RStudio). It is only necessary once for the current R version.
 
-Der Befehl 'library' bereitet das installierte Paket zur Nutzung vor. Er lädt das Paket. Er muss für jede neue Session (Programmstart) wiederholt werden.
+The command 'library' prepares the installed package for use. It loads the package. It must be repeated for every new session (program start).
 
 ```{r}
 
@@ -71,101 +69,101 @@ library(readxl)
 ```
 
 
-# Arbeitsschritte
+# Workflow
 
-## Vorbereiten der Exceldatei
+## Preparing the Excel file
 
-Die Originaldatei sieht wie folgt aus:
+The original file looks as follows:
 
-![Originaldatei](img/excel_01.png)
-
-
-### Überprüfung von Annahmen
-
-- Die Exceltabelle hat die Spaltenüberschriften/Variablennamen in der ersten Zeile und nur in einer Zeile.
-- Es gibt keine verbundenen Zellen.
-- Farben und andere Formatierungen haben keinen informationstragenden Charakter.
-- Innerhalb einer Zelle gibt es keine hart kodierten Zeilenumbrüche (<ALT> + <Enter>) in einer Zelle.
-- Am unteren Ende der Tabelle gibt es keine zusammenfassenden Funktionen oder Textzeilen mit Zusatzinformationen, die von den Rohdaten unabhängig sind.
-
-Wenn diese Annahmen nicht erfüllt sind, kann es zum fehlerhaften Import oder zum Abbruch des Imports kommen.
-
-Ein Abbruch ist weniger problematisch als ein unbemerktes fehlerhaftes Einlesen.
+![Original file](img/excel_01.png)
 
 
-### Anpassung der Variablennamen/Spaltenüberschriften
+### Checking the assumptions
 
-Die Variablennamen sollten so angepasst werden, dass sie keine Leerzeichen und Sonderzeichen enthalten und so kurz sind, dass man sie als Variablenbezeichnung im R-Programm ohne unnötigen Aufwand schreiben und lesen kann.
+- The Excel table has the column headers/variable names in the first row and only in one row.
+- There are no merged cells.
+- Colors and other formatting do not carry any information.
+- Within a cell there are no hard-coded line breaks (<ALT> + <Enter>).
+- At the bottom end of the table there are no summary functions or text rows with additional information that are independent of the raw data.
 
-Hierzu wird eine Leerzeile nach der ersten Zeile eingefügt.
+If these assumptions are not met, this can lead to a faulty import or to the import being aborted.
 
-![Leerzeile eingefügt](img/excel_02.png)
+An abort is less problematic than an unnoticed faulty import.
 
-<br>
 
-In diese Zeile werden sinnvolle Variablennamen eingetragen, die die Spalte in den Programmen identifizieren.
+### Adjusting the variable names / column headers
 
-![Tabelle mit neuen Variablennamen](img/excel_03.png)
+The variable names should be adjusted so that they contain no spaces or special characters and are so short that they can be written and read as variable names in the R program without unnecessary effort.
+
+For this purpose, an empty row is inserted after the first row.
+
+![Empty row inserted](img/excel_02.png)
 
 <br>
 
-Die ersten beiden Zeilen können in ein neues Tabellenblatt kopiert und transponiert werden. Damit erhält man eine Zuordnungstabelle, die jedem Variablennamen das ursprüngliche Spaltenlabel zuordnet.
+Meaningful variable names that identify the column in the programs are entered in this row.
 
-![Zuordnungstabelle](img/excel_04.png)
-
-<br>
-
-In der Datentabelle wird die erste Zeile gelöscht, und die Spaltenüberschriften sind stimmig.
-
-
-![Importfertige Tabelle](img/excel_05a.png)
-
-
-### Plausibilitätscheck der Spalten
-
-Es bietet sich an, einen ersten Plausibilitätscheck noch in Excel selbst zu machen, da viele Fehler beim Importieren durch korrekte Daten verhindert werden können.
-
-Am einfachsten ist es, wenn man zunächst alle Spalten mit einem Filter versieht und sich das Filterergebnis anschaut.
-
-Bei kategoriellen Variablen wie dem Patientenidentifier USUBJID sieht man eine gleichmäßige Struktur beim Scrollen.
-
-![Excel-Tabelle mit Filter](img/excel_06.png)
+![Table with new variable names](img/excel_03.png)
 
 <br>
 
-Bei kategoriellen Variablen mit einer definierten Wertemenge sieht man Abweichungen von dieser Wertemenge. Die Abweichungen finden sich in einer separaten Datei **import_beispiel_errors.xlsx** und nicht in der Datei, die wir eingelesen haben.
+The first two rows can be copied into a new worksheet and transposed. This gives you a mapping table that assigns the original column label to each variable name.
 
-![Typo in Kategorie](img/excel_07.png)
-
-<br>
-
-Typos wie O (Buchstabe O) statt 0 (Ziffer 0) kann man erkennen.
-
-![Typo in Kategorie](img/excel_08.png)
+![Mapping table](img/excel_04.png)
 
 <br>
 
-Insbesondere Eingabefehler bei Datumsfeldern sind manchmal schwer zu finden. Die Filterung kann das im Vorweg erleichtern.
+In the data table, the first row is deleted, and the column headers are consistent.
 
-![Typo in Datumsfeld](img/excel_09.png)
+
+![Table ready for import](img/excel_05a.png)
+
+
+### Plausibility check of the columns
+
+It is advisable to do a first plausibility check in Excel itself, since many errors during import can be prevented by correct data.
+
+The easiest way is to first apply a filter to all columns and look at the filter result.
+
+For categorical variables such as the patient identifier USUBJID, you see a uniform structure when scrolling.
+
+![Excel table with filter](img/excel_06.png)
 
 <br>
 
-Dann kann man sich gezielt diese Zeilen anzeigen lassen und den Fehler korrigieren.
+For categorical variables with a defined set of values, you see deviations from this set of values. The deviations can be found in a separate file **import_beispiel_errors.xlsx** and not in the file we imported.
 
-Zu überlegen ist dabei, ob man diese Korrekturen mitschreibt, um ggf. später einen Nachweis über diese zu führen (Stichwort Audit-Trail und Reproduzierbarkeit).
+![Typo in category](img/excel_07.png)
+
+<br>
+
+Typos such as O (letter O) instead of 0 (digit 0) can be detected.
+
+![Typo in category](img/excel_08.png)
+
+<br>
+
+Input errors in date fields in particular are sometimes hard to find. Filtering can make this easier in advance.
+
+![Typo in date field](img/excel_09.png)
+
+<br>
+
+Then you can display these rows specifically and correct the error.
+
+It is worth considering whether to document these corrections in order to be able to provide evidence of them later if necessary (keywords: audit trail and reproducibility).
 
 
 ## Import
 
-Der Import erfolgt mit der Funktion 'read_excel' aus dem Paket 'read_xl'.
+The import is performed with the function 'read_excel' from the package 'readxl'.
 
 
--  path: Dateipfad und -name
--  col_types: Gezielte Zuweisung von Variablentypen, wenn die Automatik sie nicht korrekt erkennt. Man kann diese Option probehalber auch weglassen.
+-  path: file path and name
+-  col_types: targeted assignment of variable types if the automatic detection does not recognize them correctly. You can also omit this option on a trial basis.
 
 
-### Import mit automatischer Erkennung
+### Import with automatic detection
 
 ```{r}
 
@@ -176,9 +174,9 @@ str(ds)
 ```
 
 
-### Import mit Typ-Zuweisung
+### Import with type assignment
 
-Der Score wird als Text eingelesen und nach dem Import umgewandelt.
+The score is read as text and converted after the import.
 
 ```{r}
 
@@ -190,12 +188,12 @@ str(ds)
 
 ```
 
-Das kann sinnvoll sein, wenn man verhindern möchte, dass er als Zahl betrachtet und numerisch ausgewertet wird. Es kann sich um die Kodierung eines Items handeln, die noch in Text umgewandelt werden muss.
+This can be useful if you want to prevent the score from being treated as a number and evaluated numerically. It may be the coding of an item that still has to be converted into text.
 
 
-### Importergebnis
+### Import result
 
-Die Variable ds enthält die eingelesenen Daten.
+The variable ds contains the imported data.
 
 ```{r}
 
@@ -203,11 +201,11 @@ ds
 
 ```
 
-Über das Einlesen der Uhrzeit als Text kann man diskutieren. Das hängt von dem ursprünglichen Datentyp in der Exceltabelle ab. Wenn dort die Zelle als Datum formatiert ist, kann es zu einem anderen Importergebnis kommen. Der Datumswert wird auf das Bezugsdatum gesetzt. Die Stunden bleiben erhalten und können weiter verarbeitet werden.
+Reading the time as text is debatable. This depends on the original data type in the Excel table. If the cell is formatted as a date there, the import result can be different. The date value is set to the reference date. The hours are retained and can be processed further.
 
-Das Package **lubridate** ermöglicht die Nutzung vieler spezieller Text- und Datumsformate und liefert hierzu die notwendigen Funktionen.
+The package **lubridate** enables the use of many special text and date formats and provides the necessary functions for this.
 
-Hier wird der Text in ein Uhrzeit/Perioden-Objekt umgewandelt, so dass man damit rechnen kann.
+Here the text is converted into a time/period object so that you can calculate with it.
 
 
 ```{r, warning = FALSE}
@@ -229,13 +227,13 @@ lubridate::hm(ds$STDTC[1]) + lubridate::hm(ds$STDTC[2])
 ```
 
 
-## Hilfsprogramme und Hilfsfunktionen
+## Helper programs and helper functions
 
-### Variablennamen auf Gültigkeit checken
+### Checking variable names for validity
 
-#### Doppelte Variablennamen
+#### Duplicate variable names
 
-Check auf doppelte Variablennamen
+Check for duplicate variable names
 
 
 ```{r}
@@ -251,9 +249,9 @@ check %>%
 ```
 
 
-#### Ungültige Variablennamen
+#### Invalid variable names
 
-Check auf ungültige Variablennamen
+Check for invalid variable names
 
 ```{r}
 
@@ -269,7 +267,7 @@ check %>%
 ```
 
 
-### Verbundene Zellen erkennen
+### Detecting merged cells
 
 
 ```{r}
@@ -294,7 +292,7 @@ check
 ```
 
 
-### Datentypen pro Spalte
+### Data types per column
 
 
 ```{r}
@@ -315,7 +313,7 @@ check %>%
 ```
 
 
-### Kommentare in Zellen
+### Comments in cells
 
 
 ```{r}
@@ -328,11 +326,11 @@ check
 
 ```
 
-### Hintergrundfarben in Zellen
+### Background colors in cells
 
-Vordergrund- und Hintergrundfarbe beziehen sich auf zweifarbige Muster.
+Foreground and background color refer to two-color patterns.
 
-Wenn der Hintergrund einfarbig gefüllt wird, steht diese Farbe in der Vordergrundfarbe.
+If the background is filled with a solid color, this color is stored in the foreground color.
 
 
 ```{r}
@@ -346,9 +344,9 @@ check
 ```
 
 
-### Schriftfarben in Zellen
+### Font colors in cells
 
-Die Funktion gibt die Zellen zurück, deren Schrift nicht der Standardfarbe entsprechen.
+The function returns the cells whose font does not correspond to the standard color.
 
 ```{r}
 
@@ -367,7 +365,7 @@ check %>%
 ```
 
 
-### Excel Fehlerwerte
+### Excel error values
 
 ```{r}
 
@@ -382,7 +380,7 @@ check
 ```
 
 
-### Zahlen- oder Datumsspalten als Text
+### Number or date columns as text
 
 ```{r}
 
@@ -403,7 +401,7 @@ check %>%
 ```
 
 
-## Führende Nullen in Zellen
+## Leading zeros in cells
 
 ```{r}
 
@@ -423,9 +421,9 @@ check %>%
 ```
 
 
-### Leerspalten und Leerzeilen
+### Empty columns and empty rows
 
-#### Leerzeilen
+#### Empty rows
 
 
 ```{r}
@@ -453,7 +451,7 @@ leere_zeilen
 ```
 
 
-#### Leerspalten
+#### Empty columns
 
 ```{r}
 
@@ -487,9 +485,9 @@ leere_spalten
 ```
 
 
-### Leerzeichen und Umbrüche
+### Spaces and line breaks
 
-#### Leerzeichen
+#### Spaces
 
 
 ```{r}
@@ -507,7 +505,7 @@ check
 ```
 
 
-#### Umbrüche in der Zelle 
+#### Line breaks within the cell 
 
 
 ```{r}
@@ -525,11 +523,11 @@ check
 ```
 
 
-## Noch nicht geprüfte Fehlermöglichkeiten
+## Error possibilities not yet checked
 
-- Formeln: feststellen, welche Zellen Formeln enthalten. Beim Import kann nur das gespeicherte Formelergebnis verfügbar sein; außerdem kann es veraltet sein, wenn Excel die Formel nicht neu berechnet hat.
-- Ausgeblendete Inhalte: prüfen, ob relevante Sheets, Zeilen oder Spalten ausgeblendet sind. Sie können beim Import trotzdem mit eingelesen werden.
-- Inhalte außerhalb des erwarteten Tabellenbereichs: einzelne Werte, Kommentare oder Formatierungen weit rechts oder unten können den erkannten Datenbereich vergrößern.
-- Leerzeichen und unsichtbare Zeichen: führende oder nachgestellte Leerzeichen, geschützte Leerzeichen und Zeilenumbrüche in Namen oder Werten erschweren Vergleiche und Zusammenführungen.
-- Uneinheitliche Datums- und Zahlenformate: zum Beispiel unterschiedliche Dezimal- und Tausendertrennzeichen oder Datumsangaben, die je nach Gebietsschema anders gelesen werden.
-- Formate, die Werte nur optisch verändern: etwa benutzerdefinierte Zahlenformate, die führende Nullen anzeigen oder Werte skalieren, obwohl der gespeicherte Zellwert anders lautet.
+- Formulas: determine which cells contain formulas. During import, only the stored formula result may be available; moreover, it can be outdated if Excel has not recalculated the formula.
+- Hidden content: check whether relevant sheets, rows, or columns are hidden. They can still be read in during import.
+- Content outside the expected table area: individual values, comments, or formatting far to the right or below can enlarge the detected data area.
+- Spaces and invisible characters: leading or trailing spaces, non-breaking spaces, and line breaks in names or values make comparisons and merges difficult.
+- Inconsistent date and number formats: for example, different decimal and thousands separators or date values that are read differently depending on the locale.
+- Formats that only change values visually: for example, custom number formats that display leading zeros or scale values although the stored cell value is different.
