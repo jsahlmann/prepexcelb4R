@@ -7,4 +7,5 @@
 ^\.tmp_
 ^ab_excel_import\.html$
 ^LICENSE\.md$
+^AGENTS\.md$
 ~\$
