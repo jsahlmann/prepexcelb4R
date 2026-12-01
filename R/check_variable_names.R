@@ -1,13 +1,13 @@
 check_variable_names <- function(file, sheet = 1, variable_row = 1) {
  if (!requireNamespace("readxl", quietly = TRUE)) {
-  stop("Bitte installieren Sie zuerst das Paket 'readxl'.")
+   stop("Please install the package 'readxl' first.")
  }
 
  if (length(variable_row) != 1 ||
      is.na(variable_row) ||
      variable_row < 1 ||
      variable_row != as.integer(variable_row)) {
-  stop("'variable_row' muss eine positive ganze Zahl sein.")
+   stop("'variable_row' must be a positive integer.")
  }
 
  daten <- readxl::read_excel(
@@ -36,8 +36,8 @@ check_variable_names <- function(file, sheet = 1, variable_row = 1) {
   check.names = FALSE
  )
 
- message("Ungültige Variablennamen: ", length(unique(namen[ungueltig])))
- message("Doppelte Variablennamen: ", length(unique(namen[doppelt])))
+  message("Invalid variable names: ", length(unique(namen[ungueltig])))
+  message("Duplicate variable names: ", length(unique(namen[doppelt])))
 
  ergebnis
 }

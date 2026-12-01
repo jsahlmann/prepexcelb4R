@@ -3,14 +3,14 @@
 
 check_merged_cells <- function(file, sheet = 1, variable_row = 1) {
  if (!requireNamespace("openxlsx", quietly = TRUE)) {
-  stop("Bitte installieren Sie zuerst das Paket 'openxlsx'.")
+   stop("Please install the package 'openxlsx' first.")
  }
 
  if (length(variable_row) != 1 ||
      is.na(variable_row) ||
      variable_row < 1 ||
      variable_row != as.integer(variable_row)) {
-  stop("'variable_row' muss eine positive ganze Zahl sein.")
+   stop("'variable_row' must be a positive integer.")
  }
 
  wb <- openxlsx::loadWorkbook(file)
@@ -20,13 +20,13 @@ check_merged_cells <- function(file, sheet = 1, variable_row = 1) {
   if (length(sheet) != 1 || is.na(sheet) ||
       sheet < 1 || sheet > length(sheet_namen) ||
       sheet != as.integer(sheet)) {
-   stop("'sheet' muss ein gültiger Sheet-Name oder eine gültige Sheet-Nummer sein.")
+    stop("'sheet' must be a valid sheet name or a valid sheet number.")
   }
   sheet_index <- as.integer(sheet)
  } else {
   sheet_index <- match(sheet, sheet_namen)
   if (is.na(sheet_index)) {
-   stop("Das angegebene Sheet wurde in der Exceldatei nicht gefunden.")
+    stop("The specified sheet was not found in the Excel file.")
   }
  }
 
@@ -49,8 +49,8 @@ check_merged_cells <- function(file, sheet = 1, variable_row = 1) {
    )[[1]]
 
    if (length(zelladressen) == 0) {
-    stop(
-     "Der verbundene Zellbereich konnte nicht gelesen werden: ",
+     stop(
+      "The merged cell range could not be read: ",
      bereich
     )
    }
@@ -71,9 +71,9 @@ check_merged_cells <- function(file, sheet = 1, variable_row = 1) {
    )
   )
  }
- message("Verbundene Zellbereiche: ", nrow(ergebnis))
- message(
-  "Verbindungen in der Variablenzeile: ",
+  message("Merged cell ranges: ", nrow(ergebnis))
+  message(
+   "Merges in the variable row: ",
   sum(ergebnis$Variablenzeile_betroffen)
  )
 

@@ -3,7 +3,7 @@
 
 check_font_colors <- function(file, sheet) {
  if (!requireNamespace("tidyxl", quietly = TRUE)) {
-  stop("Bitte installieren Sie zuerst das Paket 'tidyxl'.")
+   stop("Please install the package 'tidyxl' first.")
  }
 
  zellen <- tidyxl::xlsx_cells(file, sheet = sheet)
@@ -76,7 +76,7 @@ check_font_colors <- function(file, sheet) {
   stringsAsFactors = FALSE
  )
 
- message("Zellen mit expliziter Schriftfarbe: ", nrow(ergebnis))
+  message("Cells with explicit font color: ", nrow(ergebnis))
 
  ergebnis
 }

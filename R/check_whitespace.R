@@ -5,21 +5,21 @@ check_whitespace <- function(
   file, sheet, variable_row, data_start_row = variable_row + 1
 ) {
  if (!requireNamespace("tidyxl", quietly = TRUE)) {
-  stop("Bitte installieren Sie zuerst das Paket 'tidyxl'.")
+   stop("Please install the package 'tidyxl' first.")
  }
 
  if (length(variable_row) != 1 ||
      is.na(variable_row) ||
      variable_row < 1 ||
      variable_row != as.integer(variable_row)) {
-  stop("'variable_row' muss eine positive ganze Zahl sein.")
+   stop("'variable_row' must be a positive integer.")
  }
 
  if (length(data_start_row) != 1 ||
      is.na(data_start_row) ||
      data_start_row <= variable_row ||
      data_start_row != as.integer(data_start_row)) {
-  stop("'data_start_row' muss eine ganze Zahl nach der Variablenzeile sein.")
+   stop("'data_start_row' must be an integer after the variable row.")
  }
 
  zellen <- tidyxl::xlsx_cells(file, sheet = sheet)
@@ -116,7 +116,7 @@ check_whitespace <- function(
   rownames(ergebnis) <- NULL
  }
 
- message("Zellen mit auffälligen Leerzeichen: ", nrow(ergebnis))
+  message("Cells with conspicuous whitespace: ", nrow(ergebnis))
 
  ergebnis
 }

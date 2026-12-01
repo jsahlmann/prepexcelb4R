@@ -3,27 +3,27 @@
 
 .read_check_area <- function(file, sheet, variable_row, data_start_row) {
  if (!requireNamespace("tidyxl", quietly = TRUE)) {
-  stop("Bitte installieren Sie zuerst das Paket 'tidyxl'.")
+   stop("Please install the package 'tidyxl' first.")
  }
 
  if (length(variable_row) != 1 ||
      is.na(variable_row) ||
      variable_row < 1 ||
      variable_row != as.integer(variable_row)) {
-  stop("'variable_row' muss eine positive ganze Zahl sein.")
+   stop("'variable_row' must be a positive integer.")
  }
 
  if (length(data_start_row) != 1 ||
      is.na(data_start_row) ||
      data_start_row <= variable_row ||
      data_start_row != as.integer(data_start_row)) {
-  stop("'data_start_row' muss eine ganze Zahl nach der Variablenzeile sein.")
+   stop("'data_start_row' must be an integer after the variable row.")
  }
 
  zellen <- tidyxl::xlsx_cells(file, sheet = sheet)
 
  if (nrow(zellen) == 0) {
-  stop("Im angegebenen Sheet wurden keine Zellen gefunden.")
+   stop("No cells were found in the specified sheet.")
  }
 
  # Werte, Fehler und Formeln zählen als Inhalt.
@@ -38,7 +38,7 @@
  )
 
  if (length(kopf_idx) == 0) {
-  stop("In der angegebenen Variablenzeile wurden keine Namen gefunden.")
+   stop("No names were found in the specified variable row.")
  }
 
  spalten <- seq(

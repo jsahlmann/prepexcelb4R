@@ -3,7 +3,7 @@
 
 check_excel_errors <- function(file, sheet) {
  if (!requireNamespace("tidyxl", quietly = TRUE)) {
-  stop("Bitte installieren Sie zuerst das Paket 'tidyxl'.")
+   stop("Please install the package 'tidyxl' first.")
  }
 
  zellen <- tidyxl::xlsx_cells(file, sheet = sheet)
@@ -17,7 +17,7 @@ check_excel_errors <- function(file, sheet) {
   stringsAsFactors = FALSE
  )
 
- message("Excel-Fehlerwerte gefunden: ", nrow(ergebnis))
+  message("Excel error values found: ", nrow(ergebnis))
 
  ergebnis
 }

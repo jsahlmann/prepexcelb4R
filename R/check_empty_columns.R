@@ -41,7 +41,7 @@ check_empty_columns <- function(
   stringsAsFactors = FALSE
  )
 
- message("Vollständig leere Spalten im Datenbereich: ", nrow(ergebnis))
+  message("Completely empty columns in the data area: ", nrow(ergebnis))
 
  ergebnis
 }

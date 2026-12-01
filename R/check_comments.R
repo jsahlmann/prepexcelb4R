@@ -3,7 +3,7 @@
 
 check_comments <- function(file, sheet = 1) {
  if (!requireNamespace("openxlsx", quietly = TRUE)) {
-  stop("Bitte installieren Sie zuerst das Paket 'openxlsx'.")
+   stop("Please install the package 'openxlsx' first.")
  }
 
  wb <- openxlsx::loadWorkbook(file)
@@ -13,13 +13,13 @@ check_comments <- function(file, sheet = 1) {
   if (length(sheet) != 1 || is.na(sheet) ||
       sheet < 1 || sheet > length(sheet_namen) ||
       sheet != as.integer(sheet)) {
-   stop("'sheet' muss ein gültiger Sheet-Name oder eine gültige Sheet-Nummer sein.")
+    stop("'sheet' must be a valid sheet name or a valid sheet number.")
   }
   sheet_index <- as.integer(sheet)
  } else {
   sheet_index <- match(sheet, sheet_namen)
   if (is.na(sheet_index)) {
-   stop("Das angegebene Sheet wurde in der Exceldatei nicht gefunden.")
+    stop("The specified sheet was not found in the Excel file.")
   }
  }
 
@@ -59,7 +59,7 @@ check_comments <- function(file, sheet = 1) {
    stringsAsFactors = FALSE
   ) }
 
- message("Kommentare im Sheet: ", nrow(ergebnis))
+  message("Comments in the sheet: ", nrow(ergebnis))
 
  ergebnis
 }

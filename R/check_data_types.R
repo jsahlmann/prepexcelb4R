@@ -4,25 +4,25 @@
 check_data_types <- function(file, sheet, variable_row = 1,
                              data_start_row = 2) {
  if (!requireNamespace("readxl", quietly = TRUE)) {
-  stop("Bitte installieren Sie zuerst das Paket 'readxl'.")
+   stop("Please install the package 'readxl' first.")
  }
 
  if (length(variable_row) != 1 ||
      is.na(variable_row) ||
      variable_row < 1 ||
      variable_row != as.integer(variable_row)) {
-  stop("'variable_row' muss eine positive ganze Zahl sein.")
+   stop("'variable_row' must be a positive integer.")
  }
 
  if (length(data_start_row) != 1 ||
      is.na(data_start_row) ||
      data_start_row < 1 ||
      data_start_row != as.integer(data_start_row)) {
-  stop("'data_start_row' muss eine positive ganze Zahl sein.")
+   stop("'data_start_row' must be a positive integer.")
  }
 
  if (data_start_row <= variable_row) {
-  stop("'data_start_row' muss nach der Variablenzeile liegen.")
+   stop("'data_start_row' must be after the variable row.")
  }
 
  daten <- readxl::read_excel(
@@ -106,8 +106,8 @@ check_data_types <- function(file, sheet, variable_row = 1,
  ergebnis <- do.call(rbind, ergebnis)
  rownames(ergebnis) <- NULL
 
- message(
-  "Variablen mit mehr als einem Datentyp: ",
+  message(
+   "Variables with more than one data type: ",
   sum(ergebnis$Mehrere_Typen)
  )
 
