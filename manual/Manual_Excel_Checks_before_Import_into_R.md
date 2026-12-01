@@ -11,11 +11,11 @@ install.packages(c("readxl", "openxlsx", "tidyxl"))
 For the examples, you can define the file path and sheet once:
 
 ```r
-datei <- "C:/Daten/import_beispiel.xlsx"
+file <- "C:/Daten/import_beispiel.xlsx"
 sheet <- "Tabelle1"
 ```
 
-For functions with `variablenzeile`, specify the Excel row containing the column names. `datenabzeile` refers to the first data row. Where no default value is given, the parameter is required in the function.
+For functions with `variable_row`, specify the Excel row containing the column names. `data_start_row` refers to the first data row. Where no default value is given, the parameter is required in the function.
 
 # Checks
 
@@ -24,7 +24,7 @@ For functions with `variablenzeile`, specify the Excel row containing the column
 `check_variable_names()` counts invalid R names and duplicate names. The output contains one row per Excel column as well as flags for invalid and duplicate names.
 
 ```r
-check_variable_names(datei, sheet, variablenzeile = 1)
+check_variable_names(file, sheet, variable_row = 1)
 ```
 
 ## Finding merged cells
@@ -32,7 +32,7 @@ check_variable_names(datei, sheet, variablenzeile = 1)
 `check_merged_cells()` lists the merged cell ranges in the sheet and marks whether a range touches the variable row. The check uses `openxlsx`.
 
 ```r
-check_merged_cells(datei, sheet, variablenzeile = 1)
+check_merged_cells(file, sheet, variable_row = 1)
 ```
 
 ## Checking for different data types per variable
@@ -41,9 +41,9 @@ check_merged_cells(datei, sheet, variablenzeile = 1)
 
 ```r
 check_data_types(
-  datei, sheet,
-  variablenzeile = 1,
-  datenabzeile = 2
+  file, sheet,
+  variable_row = 1,
+  data_start_row = 2
 )
 ```
 
@@ -52,7 +52,7 @@ check_data_types(
 `check_comments()` lists the cell address, author, and comment text. The author is output separately from the comment text.
 
 ```r
-check_comments(datei, sheet)
+check_comments(file, sheet)
 ```
 
 ## Finding deviating cell fills
@@ -60,7 +60,7 @@ check_comments(datei, sheet)
 `check_background_colors()` finds cells with a direct fill and outputs the cell address, fill description, foreground color, and background color. With a solid fill, `fgColor` corresponds to the visible cell color. Conditional formatting is not detected.
 
 ```r
-check_background_colors(datei, sheet)
+check_background_colors(file, sheet)
 ```
 
 ## Finding font colors
@@ -68,7 +68,7 @@ check_background_colors(datei, sheet)
 `check_font_colors()` lists cells with an explicit font color. If you only want to see deviations from black, you can subsequently filter black entries out of the result.
 
 ```r
-check_font_colors(datei, sheet)
+check_font_colors(file, sheet)
 ```
 
 ## Finding Excel error values
@@ -76,7 +76,7 @@ check_font_colors(datei, sheet)
 `check_excel_errors()` shows cell addresses and stored Excel error values such as `#N/A`, `#VALUE!`, or `#REF!`. Text that merely looks like an error value is not recognized as an Excel error.
 
 ```r
-check_excel_errors(datei, sheet)
+check_excel_errors(file, sheet)
 ```
 
 ## Checking numbers and dates stored as text
@@ -85,9 +85,9 @@ check_excel_errors(datei, sheet)
 
 ```r
 check_numbers_dates_as_text(
-  datei, sheet,
-  variablenzeile = 1,
-  datenabzeile = 2
+  file, sheet,
+  variable_row = 1,
+  data_start_row = 2
 )
 ```
 
@@ -97,9 +97,9 @@ check_numbers_dates_as_text(
 
 ```r
 check_leading_zeros(
-  datei, sheet,
-  variablenzeile = 1,
-  datenabzeile = 2
+  file, sheet,
+  variable_row = 1,
+  data_start_row = 2
 )
 ```
 
@@ -109,9 +109,9 @@ check_leading_zeros(
 
 ```r
 check_empty_rows(
-  datei, sheet,
-  variablenzeile = 1,
-  datenabzeile = 2
+  file, sheet,
+  variable_row = 1,
+  data_start_row = 2
 )
 ```
 
@@ -121,9 +121,9 @@ check_empty_rows(
 
 ```r
 check_empty_columns(
-  datei, sheet,
-  variablenzeile = 1,
-  datenabzeile = 2
+  file, sheet,
+  variable_row = 1,
+  data_start_row = 2
 )
 ```
 
@@ -135,9 +135,9 @@ For both empty checks, the shared helper function `.read_check_area()` must be d
 
 ```r
 check_whitespace(
-  datei, sheet,
-  variablenzeile = 1,
-  datenabzeile = 2
+  file, sheet,
+  variable_row = 1,
+  data_start_row = 2
 )
 ```
 
@@ -147,9 +147,9 @@ check_whitespace(
 
 ```r
 check_line_breaks(
-  datei, sheet,
-  variablenzeile = 1,
-  datenabzeile = 2
+  file, sheet,
+  variable_row = 1,
+  data_start_row = 2
 )
 ```
 

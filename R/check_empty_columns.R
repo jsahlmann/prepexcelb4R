@@ -1,12 +1,12 @@
 check_empty_columns <- function(
-  datei, sheet, variablenzeile, datenabzeile = variablenzeile + 1
+  file, sheet, variable_row, data_start_row = variable_row + 1
 ) {
  bereich <- .read_check_area(
-  datei, sheet, variablenzeile, datenabzeile
+  file, sheet, variable_row, data_start_row
  )
 
  kopf_idx <- which(
-  bereich$zellen$row == variablenzeile &
+  bereich$zellen$row == variable_row &
    bereich$zellen$col %in% bereich$spalten &
    bereich$inhalt
  )
@@ -21,11 +21,11 @@ check_empty_columns <- function(
   }
  }, character(1))
 
- pruefende <- max(variablenzeile, bereich$datenende)
+ pruefende <- max(variable_row, bereich$datenende)
 
  spalten_mit_inhalt <- unique(
   bereich$zellen$col[
-   bereich$zellen$row >= variablenzeile &
+   bereich$zellen$row >= variable_row &
     bereich$zellen$row <= pruefende &
     bereich$zellen$col %in% bereich$spalten &
     bereich$inhalt

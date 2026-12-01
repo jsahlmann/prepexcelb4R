@@ -1,19 +1,19 @@
 # Einmalig installieren, falls noch nicht vorhanden:
 # install.packages("openxlsx")
 
-check_merged_cells <- function(datei, sheet = 1, variablenzeile = 1) {
+check_merged_cells <- function(file, sheet = 1, variable_row = 1) {
  if (!requireNamespace("openxlsx", quietly = TRUE)) {
   stop("Bitte installieren Sie zuerst das Paket 'openxlsx'.")
  }
 
- if (length(variablenzeile) != 1 ||
-     is.na(variablenzeile) ||
-     variablenzeile < 1 ||
-     variablenzeile != as.integer(variablenzeile)) {
-  stop("'variablenzeile' muss eine positive ganze Zahl sein.")
+ if (length(variable_row) != 1 ||
+     is.na(variable_row) ||
+     variable_row < 1 ||
+     variable_row != as.integer(variable_row)) {
+  stop("'variable_row' muss eine positive ganze Zahl sein.")
  }
 
- wb <- openxlsx::loadWorkbook(datei)
+ wb <- openxlsx::loadWorkbook(file)
  sheet_namen <- names(wb)
 
  if (is.numeric(sheet)) {
@@ -65,7 +65,7 @@ check_merged_cells <- function(datei, sheet = 1, variablenzeile = 1) {
    Variablenzeile_betroffen = vapply(
     zeilen,
     function(z) {
-     variablenzeile >= min(z) && variablenzeile <= max(z)
+     variable_row >= min(z) && variable_row <= max(z)
     },
     logical(1)
    )

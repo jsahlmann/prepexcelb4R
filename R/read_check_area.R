@@ -1,26 +1,26 @@
 # Einmalig installieren, falls noch nicht vorhanden:
 # install.packages("tidyxl")
 
-.read_check_area <- function(datei, sheet, variablenzeile, datenabzeile) {
+.read_check_area <- function(file, sheet, variable_row, data_start_row) {
  if (!requireNamespace("tidyxl", quietly = TRUE)) {
   stop("Bitte installieren Sie zuerst das Paket 'tidyxl'.")
  }
 
- if (length(variablenzeile) != 1 ||
-     is.na(variablenzeile) ||
-     variablenzeile < 1 ||
-     variablenzeile != as.integer(variablenzeile)) {
-  stop("'variablenzeile' muss eine positive ganze Zahl sein.")
+ if (length(variable_row) != 1 ||
+     is.na(variable_row) ||
+     variable_row < 1 ||
+     variable_row != as.integer(variable_row)) {
+  stop("'variable_row' muss eine positive ganze Zahl sein.")
  }
 
- if (length(datenabzeile) != 1 ||
-     is.na(datenabzeile) ||
-     datenabzeile <= variablenzeile ||
-     datenabzeile != as.integer(datenabzeile)) {
-  stop("'datenabzeile' muss eine ganze Zahl nach der Variablenzeile sein.")
+ if (length(data_start_row) != 1 ||
+     is.na(data_start_row) ||
+     data_start_row <= variable_row ||
+     data_start_row != as.integer(data_start_row)) {
+  stop("'data_start_row' muss eine ganze Zahl nach der Variablenzeile sein.")
  }
 
- zellen <- tidyxl::xlsx_cells(datei, sheet = sheet)
+ zellen <- tidyxl::xlsx_cells(file, sheet = sheet)
 
  if (nrow(zellen) == 0) {
   stop("Im angegebenen Sheet wurden keine Zellen gefunden.")
@@ -33,7 +33,7 @@
   (!is.na(zellen$formula) & nzchar(zellen$formula))
 
  kopf_idx <- which(
-  zellen$row == variablenzeile &
+  zellen$row == variable_row &
    inhalt
  )
 
@@ -47,7 +47,7 @@
  )
 
  daten_idx <- which(
-  zellen$row >= datenabzeile &
+  zellen$row >= data_start_row &
    zellen$col %in% spalten &
    inhalt
  )
@@ -55,7 +55,7 @@
  datenende <- if (length(daten_idx) > 0) {
   max(zellen$row[daten_idx])
  } else {
-  datenabzeile - 1
+  data_start_row - 1
  }
 
  list(

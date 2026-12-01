@@ -1,13 +1,13 @@
 # Einmalig installieren, falls noch nicht vorhanden:
 # install.packages("tidyxl")
 
-check_font_colors <- function(datei, sheet) {
+check_font_colors <- function(file, sheet) {
  if (!requireNamespace("tidyxl", quietly = TRUE)) {
   stop("Bitte installieren Sie zuerst das Paket 'tidyxl'.")
  }
 
- zellen <- tidyxl::xlsx_cells(datei, sheet = sheet)
- formate <- tidyxl::xlsx_formats(datei)
+ zellen <- tidyxl::xlsx_cells(file, sheet = sheet)
+ formate <- tidyxl::xlsx_formats(file)
 
  schriftfarbe_auslesen <- function(schrift, id) {
   farbe <- schrift$color

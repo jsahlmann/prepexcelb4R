@@ -1,19 +1,19 @@
-check_variable_names <- function(datei, sheet = 1, variablenzeile = 1) {
+check_variable_names <- function(file, sheet = 1, variable_row = 1) {
  if (!requireNamespace("readxl", quietly = TRUE)) {
   stop("Bitte installieren Sie zuerst das Paket 'readxl'.")
  }
 
- if (length(variablenzeile) != 1 ||
-     is.na(variablenzeile) ||
-     variablenzeile < 1 ||
-     variablenzeile != as.integer(variablenzeile)) {
-  stop("'variablenzeile' muss eine positive ganze Zahl sein.")
+ if (length(variable_row) != 1 ||
+     is.na(variable_row) ||
+     variable_row < 1 ||
+     variable_row != as.integer(variable_row)) {
+  stop("'variable_row' muss eine positive ganze Zahl sein.")
  }
 
  daten <- readxl::read_excel(
-  path = datei,
+  path = file,
   sheet = sheet,
-  skip = variablenzeile - 1,
+  skip = variable_row - 1,
   .name_repair = "minimal"
  )
 

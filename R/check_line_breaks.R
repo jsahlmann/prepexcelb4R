@@ -1,25 +1,25 @@
 check_line_breaks <- function(
-  datei, sheet, variablenzeile, datenabzeile = variablenzeile + 1
+  file, sheet, variable_row, data_start_row = variable_row + 1
 ) {
  if (!requireNamespace("tidyxl", quietly = TRUE)) {
   stop("Bitte installieren Sie zuerst das Paket 'tidyxl'.")
  }
 
- if (length(variablenzeile) != 1 ||
-     is.na(variablenzeile) ||
-     variablenzeile < 1 ||
-     variablenzeile != as.integer(variablenzeile)) {
-  stop("'variablenzeile' muss eine positive ganze Zahl sein.")
+ if (length(variable_row) != 1 ||
+     is.na(variable_row) ||
+     variable_row < 1 ||
+     variable_row != as.integer(variable_row)) {
+  stop("'variable_row' muss eine positive ganze Zahl sein.")
  }
 
- if (length(datenabzeile) != 1 ||
-     is.na(datenabzeile) ||
-     datenabzeile <= variablenzeile ||
-     datenabzeile != as.integer(datenabzeile)) {
-  stop("'datenabzeile' muss eine ganze Zahl nach der Variablenzeile sein.")
+ if (length(data_start_row) != 1 ||
+     is.na(data_start_row) ||
+     data_start_row <= variable_row ||
+     data_start_row != as.integer(data_start_row)) {
+  stop("'data_start_row' muss eine ganze Zahl nach der Variablenzeile sein.")
  }
 
- zellen <- tidyxl::xlsx_cells(datei, sheet = sheet)
+ zellen <- tidyxl::xlsx_cells(file, sheet = sheet)
 
  if (nrow(zellen) == 0) {
   return(data.frame(
@@ -32,7 +32,7 @@ check_line_breaks <- function(
 
  pruef_idx <- which(
   zellen$data_type == "character" &
-   (zellen$row == variablenzeile | zellen$row >= datenabzeile) &
+   (zellen$row == variable_row | zellen$row >= data_start_row) &
    !is.na(zellen$character) &
    grepl("[\r\n]", zellen$character)
  )
@@ -57,7 +57,7 @@ check_line_breaks <- function(
    }
 
    kopf_idx <- which(
-    zellen$row == variablenzeile &
+    zellen$row == variable_row &
      zellen$col == zellen$col[i] &
      !is.na(zellen$content) &
      nzchar(zellen$content)

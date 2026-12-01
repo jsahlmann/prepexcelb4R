@@ -1,35 +1,35 @@
 # Einmalig installieren, falls noch nicht vorhanden:
 # install.packages("readxl")
 
-check_data_types <- function(datei, sheet, variablenzeile = 1,
-                             datenabzeile = 2) {
+check_data_types <- function(file, sheet, variable_row = 1,
+                             data_start_row = 2) {
  if (!requireNamespace("readxl", quietly = TRUE)) {
   stop("Bitte installieren Sie zuerst das Paket 'readxl'.")
  }
 
- if (length(variablenzeile) != 1 ||
-     is.na(variablenzeile) ||
-     variablenzeile < 1 ||
-     variablenzeile != as.integer(variablenzeile)) {
-  stop("'variablenzeile' muss eine positive ganze Zahl sein.")
+ if (length(variable_row) != 1 ||
+     is.na(variable_row) ||
+     variable_row < 1 ||
+     variable_row != as.integer(variable_row)) {
+  stop("'variable_row' muss eine positive ganze Zahl sein.")
  }
 
- if (length(datenabzeile) != 1 ||
-     is.na(datenabzeile) ||
-     datenabzeile < 1 ||
-     datenabzeile != as.integer(datenabzeile)) {
-  stop("'datenabzeile' muss eine positive ganze Zahl sein.")
+ if (length(data_start_row) != 1 ||
+     is.na(data_start_row) ||
+     data_start_row < 1 ||
+     data_start_row != as.integer(data_start_row)) {
+  stop("'data_start_row' muss eine positive ganze Zahl sein.")
  }
 
- if (datenabzeile <= variablenzeile) {
-  stop("'datenabzeile' muss nach der Variablenzeile liegen.")
+ if (data_start_row <= variable_row) {
+  stop("'data_start_row' muss nach der Variablenzeile liegen.")
  }
 
  daten <- readxl::read_excel(
-  path = datei,
+  path = file,
   sheet = sheet,
   range = readxl::cell_limits(
-   c(variablenzeile, 1),
+   c(variable_row, 1),
    c(NA, NA)
   ),
   col_names = TRUE,
@@ -39,7 +39,7 @@ check_data_types <- function(datei, sheet, variablenzeile = 1,
 
  # In der eingelesenen Tabelle entspricht die erste Datenzeile
  # der Excel-Zeile direkt unter der Variablenzeile.
- erste_datenzeile <- datenabzeile - variablenzeile
+ erste_datenzeile <- data_start_row - variable_row
 
  if (erste_datenzeile <= nrow(daten)) {
   daten <- daten[erste_datenzeile:nrow(daten), , drop = FALSE]

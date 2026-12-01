@@ -1,20 +1,20 @@
 check_empty_rows <- function(
-  datei, sheet, variablenzeile, datenabzeile = variablenzeile + 1
+  file, sheet, variable_row, data_start_row = variable_row + 1
 ) {
  bereich <- .read_check_area(
-  datei, sheet, variablenzeile, datenabzeile
+  file, sheet, variable_row, data_start_row
  )
 
- if (bereich$datenende < datenabzeile) {
+ if (bereich$datenende < data_start_row) {
   leere_zeilen <- integer()
  } else {
-  alle_zeilen <- seq(datenabzeile, bereich$datenende)
+  alle_zeilen <- seq(data_start_row, bereich$datenende)
 
   zeilen_mit_inhalt <- unique(
    bereich$zellen$row[
     bereich$zellen$col %in% bereich$spalten &
      bereich$inhalt &
-     bereich$zellen$row >= datenabzeile &
+     bereich$zellen$row >= data_start_row &
      bereich$zellen$row <= bereich$datenende
    ]
   )

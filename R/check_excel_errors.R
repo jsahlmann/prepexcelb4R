@@ -1,12 +1,12 @@
 # Einmalig installieren, falls noch nicht vorhanden:
 # install.packages("tidyxl")
 
-check_excel_errors <- function(datei, sheet) {
+check_excel_errors <- function(file, sheet) {
  if (!requireNamespace("tidyxl", quietly = TRUE)) {
   stop("Bitte installieren Sie zuerst das Paket 'tidyxl'.")
  }
 
- zellen <- tidyxl::xlsx_cells(datei, sheet = sheet)
+ zellen <- tidyxl::xlsx_cells(file, sheet = sheet)
 
  fehlerwerte <- as.character(zellen$error)
  treffer <- !is.na(fehlerwerte) & nzchar(trimws(fehlerwerte))

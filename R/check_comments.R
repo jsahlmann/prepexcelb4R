@@ -1,12 +1,12 @@
 # Einmalig installieren, falls noch nicht vorhanden:
 # install.packages("openxlsx")
 
-check_comments <- function(datei, sheet = 1) {
+check_comments <- function(file, sheet = 1) {
  if (!requireNamespace("openxlsx", quietly = TRUE)) {
   stop("Bitte installieren Sie zuerst das Paket 'openxlsx'.")
  }
 
- wb <- openxlsx::loadWorkbook(datei)
+ wb <- openxlsx::loadWorkbook(file)
  sheet_namen <- names(wb)
 
  if (is.numeric(sheet)) {
