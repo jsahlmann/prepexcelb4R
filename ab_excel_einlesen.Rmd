@@ -1,0 +1,535 @@
+---
+title: "Arbeitsblatt: Excel-Tabelle einlesen"
+subtitle: "Version 2.0"
+author: "JSA"
+date: "2026-11-30"
+output:
+  html_document:
+    toc: true
+    toc_depth: 5
+params:
+  pgm: ab_excel_einlesen.Rmd
+  project: excel2R
+---
+
+
+```{r setup, include=FALSE}
+
+knitr::opts_chunk$set(echo = TRUE)
+options(width = 120)
+library(tidyverse)
+library(tidyxl)
+
+```
+
+
+# Einleitung
+
+Dieses Arbeitsblatt zeigt die Vorbereitungen, die notwendig sind, um eine Excel-Tabelle ohne großen Aufwand in R einzulesen.
+
+Eine Excel-Tabelle bezieht sich dabei auf die rechteckige Struktur auf einem Arbeitsblatt. Eine Excel-Datei kann mehrere Arbeitsblätter (oder Registerkarten) haben. Diese können getrennt angesprochen werden.
+
+Über die Formatierung der Excel-Tabelle sollte man sich vor der Datenerfassung Gedanken machen. Manches kann man beim Import beheben, aber nicht alles.
+
+Es ist immer eine gute Idee, eine Excel-Tabelle mit Spieldaten zu füllen und diese dann zu importieren, um zu sehen, ob die Erfassung der Daten einfach von der Hand geht.
+
+Im Anhang finden sich Hilfsprogramme, um einzelne Aspekte der Excel-Tabelle automatisch zu prüfen.
+
+
+# Voraussetzungen
+
+## Programme
+
+R und RStudio sind installiert. Anleitungen dazu finden sich im Internet und werden an dieser Stelle nicht wiederholt.
+
+Die Nummern der Versionen ändern sich regelmäßig.
+
+Weitere Informationen finden sich unter
+
+-   [R](https://www.r-project.org)
+-   [RStudio](https://rstudio.com)
+
+
+## Packages
+
+Das R-Paket **readxl** kann zum Import von Excel-Dateien genutzt werden. 
+
+Es ist das Paket, das der Import-Wizard von RStudio benutzt.
+
+Es wird im folgenden Text verwendet und muss installiert sein.
+
+Installation mit dem Befehl 'install.packages("readxl")'. Der Befehl wird in der Konsole (Teilfenster links unten in der Standardeinstellung von RStudio) ausgeführt. Er ist für die aktuelle R-Version nur einmal notwendig.
+
+Der Befehl 'library' bereitet das installierte Paket zur Nutzung vor. Er lädt das Paket. Er muss für jede neue Session (Programmstart) wiederholt werden.
+
+```{r}
+
+# install.packages("readxl")
+
+library(readxl)
+
+```
+
+
+# Arbeitsschritte
+
+## Vorbereiten der Exceldatei
+
+Die Originaldatei sieht wie folgt aus:
+
+![Originaldatei](img/excel_01.png)
+
+
+### Überprüfung von Annahmen
+
+- Die Exceltabelle hat die Spaltenüberschriften/Variablennamen in der ersten Zeile und nur in einer Zeile.
+- Es gibt keine verbundenen Zellen.
+- Farben und andere Formatierungen haben keinen informationstragenden Charakter.
+- Innerhalb einer Zelle gibt es keine hart kodierten Zeilenumbrüche (<ALT> + <Enter>) in einer Zelle.
+- Am unteren Ende der Tabelle gibt es keine zusammenfassenden Funktionen oder Textzeilen mit Zusatzinformationen, die von den Rohdaten unabhängig sind.
+
+Wenn diese Annahmen nicht erfüllt sind, kann es zum fehlerhaften Import oder zum Abbruch des Imports kommen.
+
+Ein Abbruch ist weniger problematisch als ein unbemerktes fehlerhaftes Einlesen.
+
+
+### Anpassung der Variablennamen/Spaltenüberschriften
+
+Die Variablennamen sollten so angepasst werden, dass sie keine Leerzeichen und Sonderzeichen enthalten und so kurz sind, dass man sie als Variablenbezeichnung im R-Programm ohne unnötigen Aufwand schreiben und lesen kann.
+
+Hierzu wird eine Leerzeile nach der ersten Zeile eingefügt.
+
+![Leerzeile eingefügt](img/excel_02.png)
+
+<br>
+
+In diese Zeile werden sinnvolle Variablennamen eingetragen, die die Spalte in den Programmen identifizieren.
+
+![Tabelle mit neuen Variablennamen](img/excel_03.png)
+
+<br>
+
+Die ersten beiden Zeilen können in ein neues Tabellenblatt kopiert und transponiert werden. Damit erhält man eine Zuordnungstabelle, die jedem Variablennamen das ursprüngliche Spaltenlabel zuordnet.
+
+![Zuordnungstabelle](img/excel_04.png)
+
+<br>
+
+In der Datentabelle wird die erste Zeile gelöscht, und die Spaltenüberschriften sind stimmig.
+
+
+![Importfertige Tabelle](img/excel_05a.png)
+
+
+### Plausibilitätscheck der Spalten
+
+Es bietet sich an, einen ersten Plausibilitätscheck noch in Excel selbst zu machen, da viele Fehler beim Importieren durch korrekte Daten verhindert werden können.
+
+Am einfachsten ist es, wenn man zunächst alle Spalten mit einem Filter versieht und sich das Filterergebnis anschaut.
+
+Bei kategoriellen Variablen wie dem Patientenidentifier USUBJID sieht man eine gleichmäßige Struktur beim Scrollen.
+
+![Excel-Tabelle mit Filter](img/excel_06.png)
+
+<br>
+
+Bei kategoriellen Variablen mit einer definierten Wertemenge sieht man Abweichungen von dieser Wertemenge. Die Abweichungen finden sich in einer separaten Datei **import_beispiel_errors.xlsx** und nicht in der Datei, die wir eingelesen haben.
+
+![Typo in Kategorie](img/excel_07.png)
+
+<br>
+
+Typos wie O (Buchstabe O) statt 0 (Ziffer 0) kann man erkennen.
+
+![Typo in Kategorie](img/excel_08.png)
+
+<br>
+
+Insbesondere Eingabefehler bei Datumsfeldern sind manchmal schwer zu finden. Die Filterung kann das im Vorweg erleichtern.
+
+![Typo in Datumsfeld](img/excel_09.png)
+
+<br>
+
+Dann kann man sich gezielt diese Zeilen anzeigen lassen und den Fehler korrigieren.
+
+Zu überlegen ist dabei, ob man diese Korrekturen mitschreibt, um ggf. später einen Nachweis über diese zu führen (Stichwort Audit-Trail und Reproduzierbarkeit).
+
+
+## Import
+
+Der Import erfolgt mit der Funktion 'read_excel' aus dem Paket 'read_xl'.
+
+
+-  path: Dateipfad und -name
+-  col_types: Gezielte Zuweisung von Variablentypen, wenn die Automatik sie nicht korrekt erkennt. Man kann diese Option probehalber auch weglassen.
+
+
+### Import mit automatischer Erkennung
+
+```{r}
+
+ds <- read_excel(path = "files/import_beispiel.xlsx")
+
+str(ds)
+
+```
+
+
+### Import mit Typ-Zuweisung
+
+Der Score wird als Text eingelesen und nach dem Import umgewandelt.
+
+```{r}
+
+ds <- read_excel(path = "files/import_beispiel.xlsx", 
+    col_types = c("text", "date", "text", 
+        "numeric", "numeric", "text", "text"))
+
+str(ds)
+
+```
+
+Das kann sinnvoll sein, wenn man verhindern möchte, dass er als Zahl betrachtet und numerisch ausgewertet wird. Es kann sich um die Kodierung eines Items handeln, die noch in Text umgewandelt werden muss.
+
+
+### Importergebnis
+
+Die Variable ds enthält die eingelesenen Daten.
+
+```{r}
+
+ds
+
+```
+
+Über das Einlesen der Uhrzeit als Text kann man diskutieren. Das hängt von dem ursprünglichen Datentyp in der Exceltabelle ab. Wenn dort die Zelle als Datum formatiert ist, kann es zu einem anderen Importergebnis kommen. Der Datumswert wird auf das Bezugsdatum gesetzt. Die Stunden bleiben erhalten und können weiter verarbeitet werden.
+
+Das Package **lubridate** ermöglicht die Nutzung vieler spezieller Text- und Datumsformate und liefert hierzu die notwendigen Funktionen.
+
+Hier wird der Text in ein Uhrzeit/Perioden-Objekt umgewandelt, so dass man damit rechnen kann.
+
+
+```{r, warning = FALSE}
+
+# install.packages("lubridate")
+
+library(lubridate)
+
+head(ds$STDTC)
+
+class(ds$STDTC)
+
+head(lubridate::hm(ds$STDTC))
+
+class(lubridate::hm(ds$STDTC))
+
+lubridate::hm(ds$STDTC[1]) + lubridate::hm(ds$STDTC[2]) 
+
+```
+
+
+## Hilfsprogramme und Hilfsfunktionen
+
+### Variablennamen auf Gültigkeit checken
+
+#### Doppelte Variablennamen
+
+Check auf doppelte Variablennamen
+
+
+```{r}
+
+source("R/check_variablennamen.R")
+
+check <- check_variablennamen("files/import_beispiel_doppelte_spalte.xlsx", "Tabelle1")
+check
+
+check %>%
+ filter(Doppelt)
+
+```
+
+
+#### Ungültige Variablennamen
+
+Check auf ungültige Variablennamen
+
+```{r}
+
+source("R/check_variablennamen.R")
+
+check <- check_variablennamen("files/import_beispiel_header_ungueltig.xlsx", "Tabelle1")
+
+check
+
+check %>%
+ filter(Ungueltig)
+
+```
+
+
+### Verbundene Zellen erkennen
+
+
+```{r}
+
+source("R/check_verbundene_zellen.R")
+
+check <- check_verbundene_zellen("files/import_beispiel_zellen_verbunden.xlsx", "Tabelle1", 1)
+
+check
+
+```
+
+
+```{r}
+
+source("R/check_verbundene_zellen.R")
+
+check <- check_verbundene_zellen("files/import_beispiel_zellen_verbunden_zeile_1.xlsx", "Tabelle1", 1)
+
+check
+
+```
+
+
+### Datentypen pro Spalte
+
+
+```{r}
+
+source("R/check_datentypen.R")
+
+check <- check_datentypen(
+  "files/import_beispiel_errors.xlsx",
+  "Tabelle1",
+  variablenzeile = 1,
+  datenabzeile = 2
+)
+
+check
+
+check %>%
+ filter(Mehrere_Typen)
+```
+
+
+### Kommentare in Zellen
+
+
+```{r}
+
+source("R/check_kommentare.R")
+
+check <- check_kommentare("files/import_beispiel_kommentar.xlsx", "Tabelle1")
+
+check
+
+```
+
+### Hintergrundfarben in Zellen
+
+Vordergrund- und Hintergrundfarbe beziehen sich auf zweifarbige Muster.
+
+Wenn der Hintergrund einfarbig gefüllt wird, steht diese Farbe in der Vordergrundfarbe.
+
+
+```{r}
+
+source("R/check_hintergrundfarben.R")
+
+check <- check_hintergrundfarben("files/import_beispiel_farbig.xlsx", "Tabelle1")
+
+check
+
+```
+
+
+### Schriftfarben in Zellen
+
+Die Funktion gibt die Zellen zurück, deren Schrift nicht der Standardfarbe entsprechen.
+
+```{r}
+
+source("R/check_schriftfarben.R")
+
+check <- check_schriftfarben("files/import_beispiel_schriftfarbe.xlsx", "Tabelle1")
+
+check %>%
+ filter(stringr::str_detect(string = Schriftfarbe, 
+                            pattern = "FF000000",
+                            negate = TRUE))
+
+check %>%
+ count(Schriftfarbe)
+
+```
+
+
+### Excel Fehlerwerte
+
+```{r}
+
+source("R/check_excel_fehler.R")
+
+check <- check_excel_fehler("files/import_beispiel_excel_fehler.xlsx", "Tabelle1")
+check
+
+
+
+
+```
+
+
+### Zahlen- oder Datumsspalten als Text
+
+```{r}
+
+source("R/check_zahlen_daten_als_text.R")
+
+check <- check_zahlen_daten_als_text(
+  "files/import_beispiel_zahlen_als_text.xlsx",
+  "Tabelle1",
+  variablenzeile = 1,
+  datenabzeile = 2
+)
+
+check
+
+check %>%
+ filter(Verdacht)
+
+```
+
+
+## Führende Nullen in Zellen
+
+```{r}
+
+source("R/check_fuehrende_nullen.R")
+
+check <- check_fuehrende_nullen(
+  "files/import_beispiel_fuehrende_nullen.xlsx",
+  "Tabelle1",
+  variablenzeile = 1
+)
+
+check
+
+check %>%
+ filter(Verdacht)
+
+```
+
+
+### Leerspalten und Leerzeilen
+
+#### Leerzeilen
+
+
+```{r}
+
+source("R/lese_pruefbereich.R")
+source("R/check_leerzeilen.R")
+
+leere_zeilen <- check_leerzeilen(
+  "files/import_beispiel_leerzeile.xlsx",
+  "Tabelle1",
+  variablenzeile = 1
+)
+
+leere_zeilen
+
+
+leere_zeilen <- check_leerzeilen(
+  "files/import_beispiel_leerzeilen.xlsx",
+  "Tabelle1",
+  variablenzeile = 1
+)
+
+leere_zeilen
+
+```
+
+
+#### Leerspalten
+
+```{r}
+
+source("R/lese_pruefbereich.R")
+source("R/check_leerspalten.R")
+
+leere_spalten <- check_leerspalten(
+  "files/import_beispiel_leerspalte.xlsx",
+  "Tabelle1",
+  variablenzeile = 1
+)
+
+leere_spalten
+
+leere_spalten <- check_leerspalten(
+  "files/import_beispiel_leerspalten.xlsx",
+  "Tabelle1",
+  variablenzeile = 1
+)
+
+leere_spalten
+
+leere_spalten <- check_leerspalten(
+  "files/import_beispiel_leerspalte_mit_ueberschrift.xlsx",
+  "Tabelle1",
+  variablenzeile = 1
+)
+
+leere_spalten
+
+```
+
+
+### Leerzeichen und Umbrüche
+
+#### Leerzeichen
+
+
+```{r}
+
+source("R/check_leerzeichen.R")
+
+check <- check_leerzeichen(
+  "files/import_beispiel_leerzeichen_2.xlsx",
+  "Tabelle1",
+  variablenzeile = 1
+)
+
+check
+
+```
+
+
+#### Umbrüche in der Zelle 
+
+
+```{r}
+
+source("R/check_zellumbrueche.R")
+
+check <- check_zellumbrueche(
+  "files/import_beispiel_leerzeichen_2.xlsx",
+  "Tabelle1",
+  variablenzeile = 1
+)
+
+check
+
+```
+
+
+## Noch nicht geprüfte Fehlermöglichkeiten
+
+- Formeln: feststellen, welche Zellen Formeln enthalten. Beim Import kann nur das gespeicherte Formelergebnis verfügbar sein; außerdem kann es veraltet sein, wenn Excel die Formel nicht neu berechnet hat.
+- Ausgeblendete Inhalte: prüfen, ob relevante Sheets, Zeilen oder Spalten ausgeblendet sind. Sie können beim Import trotzdem mit eingelesen werden.
+- Inhalte außerhalb des erwarteten Tabellenbereichs: einzelne Werte, Kommentare oder Formatierungen weit rechts oder unten können den erkannten Datenbereich vergrößern.
+- Leerzeichen und unsichtbare Zeichen: führende oder nachgestellte Leerzeichen, geschützte Leerzeichen und Zeilenumbrüche in Namen oder Werten erschweren Vergleiche und Zusammenführungen.
+- Uneinheitliche Datums- und Zahlenformate: zum Beispiel unterschiedliche Dezimal- und Tausendertrennzeichen oder Datumsangaben, die je nach Gebietsschema anders gelesen werden.
+- Formate, die Werte nur optisch verändern: etwa benutzerdefinierte Zahlenformate, die führende Nullen anzeigen oder Werte skalieren, obwohl der gespeicherte Zellwert anders lautet.

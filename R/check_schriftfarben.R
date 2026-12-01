@@ -1,0 +1,82 @@
+# Einmalig installieren, falls noch nicht vorhanden:
+# install.packages("tidyxl")
+
+check_schriftfarben <- function(datei, sheet) {
+ if (!requireNamespace("tidyxl", quietly = TRUE)) {
+  stop("Bitte installieren Sie zuerst das Paket 'tidyxl'.")
+ }
+
+ zellen <- tidyxl::xlsx_cells(datei, sheet = sheet)
+ formate <- tidyxl::xlsx_formats(datei)
+
+ schriftfarbe_auslesen <- function(schrift, id) {
+  farbe <- schrift$color
+
+  if (is.null(farbe) || length(id) != 1 || is.na(id)) {
+   return(NA_character_)
+  }
+
+  referenz <- farbe$rgb
+  if (is.null(referenz)) referenz <- farbe$theme
+  if (is.null(referenz)) referenz <- farbe$indexed
+
+  if (is.null(referenz)) {
+   return(NA_character_)
+  }
+
+  index <- if (is.numeric(id)) {
+   as.integer(id)
+  } else {
+   match(as.character(id), names(referenz))
+  }
+
+  if (is.na(index) || index < 1 || index > length(referenz)) {
+   return(NA_character_)
+  }
+
+  farbangaben <- character()
+
+  for (art in c("rgb", "theme", "indexed")) {
+   werte <- farbe[[art]]
+
+   if (!is.null(werte) && index <= length(werte) &&
+       !is.na(werte[index])) {
+    farbangaben <- c(farbangaben, paste0(art, "=", werte[index]))
+   }
+  }
+
+  if (length(farbangaben) == 0) {
+   return(NA_character_)
+  }
+
+  paste(farbangaben, collapse = "; ")
+ }
+
+ schriftfarben <- vapply(seq_len(nrow(zellen)), function(i) {
+  farbe <- schriftfarbe_auslesen(
+   formate$local$font,
+   zellen$local_format_id[i]
+  )
+
+  if (!is.na(farbe)) {
+   return(farbe)
+  }
+
+  schriftfarbe_auslesen(
+   formate$style$font,
+   zellen$style_format[i]
+  )
+ }, character(1))
+
+ treffer <- !is.na(schriftfarben)
+
+ ergebnis <- data.frame(
+  Zelladresse = zellen$address[treffer],
+  Schriftfarbe = schriftfarben[treffer],
+  stringsAsFactors = FALSE
+ )
+
+ message("Zellen mit expliziter Schriftfarbe: ", nrow(ergebnis))
+
+ ergebnis
+}
