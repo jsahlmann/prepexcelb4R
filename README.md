@@ -169,12 +169,12 @@ extract_codings(file, sheet, coding_row = 2)
 
 ## Extracting codings in long format
 
-`extract_codings_long()` reads a codebook in long format from an Excel file: the first row contains the variable names, the following rows contain the code and the label separated by `->`, for example `1 -> female`. The number of rows can differ between variables. Variables of a data frame with a coding are converted to factors; the coded variables are moved to the front of the data frame, each followed by its factor column with the suffix `_fct`.
+`extract_codings_long()` reads a codebook in long format from an Excel file: the first row contains the variable names, the following rows contain the code and the label separated by a separator (default `->`), for example `1 -> female`. The number of rows can differ between variables. Variables of a data frame with a coding are converted to factors; the coded variables are moved to the front of the data frame, each followed by its factor column with the suffix `_fct`.
 
-Entries without `->` are ignored. Codes that occur more than once for the same variable lead to an error.
+Code and label are trimmed on both sides. Entries without the separator are ignored. The separator is interpreted literally, not as a regular expression. Codes that occur more than once for the same variable lead to an error.
 
 ```r
-extract_codings_long(data, file, sheet)
+extract_codings_long(data, file, sheet, separator = "->")
 ```
 
 # Notes on usage

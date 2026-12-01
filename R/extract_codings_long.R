@@ -2,19 +2,23 @@
 #'
 #' Reads a codebook in long format from an Excel file: the first row
 #' contains the variable names, the following rows contain the code
-#' and the label separated by "->", for example "1 -> female". The
-#' number of rows can differ between variables. Variables of the data
-#' frame with a coding are converted to factors. The coded variables
-#' are moved to the front of the data frame, each followed by its
-#' factor column with the suffix "_fct".
+#' and the label separated by a separator (default "->"), for example
+#' "1 -> female". The number of rows can differ between variables.
+#' Variables of the data frame with a coding are converted to factors.
+#' The coded variables are moved to the front of the data frame, each
+#' followed by its factor column with the suffix "_fct".
 #'
-#' Entries without "->" are ignored. Codes that occur more than once
-#' for the same variable lead to an error, because they would produce
-#' invalid factors.
+#' Code and label are trimmed on both sides to remove leading and
+#' trailing white spaces. Entries without the separator are ignored.
+#' The separator is interpreted literally, not as a regular
+#' expression. Codes that occur more than once for the same variable
+#' lead to an error, because they would produce invalid factors.
 #'
 #' @param data Data frame with the variables to be converted.
 #' @param file Path to the Excel file with the codebook.
 #' @param sheet Sheet name or sheet number of the codebook.
+#' @param separator Character string that separates the code and the
+#'   label in an entry.
 #'
 #' @return A data frame in which the coded variables are converted to
 #'   factors. The coded variables are moved to the front of the data
@@ -34,7 +38,13 @@
 #' extract_codings_long(data, codebook, "Tabelle1")
 #' @importFrom rlang .data
 #' @export
-extract_codings_long <- function(data, file, sheet = 1) {
+extract_codings_long <- function(data, file, sheet = 1, separator = "->") {
+ if (length(separator) != 1 ||
+     is.na(separator) ||
+     !nzchar(separator)) {
+  stop("'separator' must be a non-empty character string.")
+ }
+
  # Read the codebook as text so that codes and labels are preserved.
  cb <- readxl::read_excel(
   file,
@@ -62,14 +72,14 @@ extract_codings_long <- function(data, file, sheet = 1) {
   ) |>
   dplyr::filter(
    !is.na(.data$eintrag),
-   stringr::str_detect(.data$eintrag, "->")
+   stringr::str_detect(.data$eintrag, stringr::fixed(separator))
   ) |>
   dplyr::mutate(
    code = stringr::str_trim(
-    stringr::str_split_fixed(.data$eintrag, "->", 2)[, 1]
+    stringr::str_split_fixed(.data$eintrag, stringr::fixed(separator), 2)[, 1]
    ),
    label = stringr::str_trim(
-    stringr::str_split_fixed(.data$eintrag, "->", 2)[, 2]
+    stringr::str_split_fixed(.data$eintrag, stringr::fixed(separator), 2)[, 2]
    )
   )
 

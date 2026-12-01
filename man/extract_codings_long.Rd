@@ -4,7 +4,7 @@
 \alias{extract_codings_long}
 \title{Extract codings in long format and convert variables to factors}
 \usage{
-extract_codings_long(data, file, sheet = 1)
+extract_codings_long(data, file, sheet = 1, separator = "->")
 }
 \arguments{
 \item{data}{Data frame with the variables to be converted.}
@@ -12,6 +12,9 @@ extract_codings_long(data, file, sheet = 1)
 \item{file}{Path to the Excel file with the codebook.}
 
 \item{sheet}{Sheet name or sheet number of the codebook.}
+
+\item{separator}{Character string that separates the code and the
+label in an entry.}
 }
 \value{
 A data frame in which the coded variables are converted to
@@ -22,16 +25,18 @@ A data frame in which the coded variables are converted to
 \description{
 Reads a codebook in long format from an Excel file: the first row
 contains the variable names, the following rows contain the code
-and the label separated by "->", for example "1 -> female". The
-number of rows can differ between variables. Variables of the data
-frame with a coding are converted to factors. The coded variables
-are moved to the front of the data frame, each followed by its
-factor column with the suffix "_fct".
+and the label separated by a separator (default "->"), for example
+"1 -> female". The number of rows can differ between variables.
+Variables of the data frame with a coding are converted to factors.
+The coded variables are moved to the front of the data frame, each
+followed by its factor column with the suffix "_fct".
 }
 \details{
-Entries without "->" are ignored. Codes that occur more than once
-for the same variable lead to an error, because they would produce
-invalid factors.
+Code and label are trimmed on both sides to remove leading and
+trailing white spaces. Entries without the separator are ignored.
+The separator is interpreted literally, not as a regular
+expression. Codes that occur more than once for the same variable
+lead to an error, because they would produce invalid factors.
 }
 \examples{
 codebook <- system.file("extdata", "codes_without_data_long.xlsx",
