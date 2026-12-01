@@ -167,6 +167,16 @@ Codes must be numeric, and labels must not contain commas or semicolons. Variabl
 extract_codings(file, sheet, coding_row = 2)
 ```
 
+## Extracting codings in long format
+
+`extract_codings_long()` reads a codebook in long format from an Excel file: the first row contains the variable names, the following rows contain the code and the label separated by `->`, for example `1 -> female`. The number of rows can differ between variables. Variables of a data frame with a coding are converted to factors; the coded variables are moved to the front of the data frame, each followed by its factor column with the suffix `_fct`.
+
+Entries without `->` are ignored. Codes that occur more than once for the same variable lead to an error.
+
+```r
+extract_codings_long(data, file, sheet)
+```
+
 # Notes on usage
 
 The functions are checks, not automatic corrections. Review hits on their merits before making a change: for example, leading zeros in identifiers can be important, comments can contain explanatory information, and spaces in free text can be intentional.

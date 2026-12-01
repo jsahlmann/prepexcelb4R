@@ -1,50 +1,106 @@
-extract_codings_long <- function(dat1, path1 = "data/codebook.xlsx") {
- # Codebook als Text einlesen, damit Codes und Labels erhalten bleiben
- cb <- read_excel(path1,
-                  sheet = "Codierung",
-                  col_names = FALSE,
-                  col_types = "text"
+#' Extract codings in long format and convert variables to factors
+#'
+#' Reads a codebook in long format from an Excel file: the first row
+#' contains the variable names, the following rows contain the code
+#' and the label separated by "->", for example "1 -> female". The
+#' number of rows can differ between variables. Variables of the data
+#' frame with a coding are converted to factors. The coded variables
+#' are moved to the front of the data frame, each followed by its
+#' factor column with the suffix "_fct".
+#'
+#' Entries without "->" are ignored. Codes that occur more than once
+#' for the same variable lead to an error, because they would produce
+#' invalid factors.
+#'
+#' @param data Data frame with the variables to be converted.
+#' @param file Path to the Excel file with the codebook.
+#' @param sheet Sheet name or sheet number of the codebook.
+#'
+#' @return A data frame in which the coded variables are converted to
+#'   factors. The coded variables are moved to the front of the data
+#'   frame, each followed by its factor column with the suffix `_fct`.
+#'   Variables without a coding remain unchanged.
+#'
+#' @examples
+#' codebook <- system.file("extdata", "codes_without_data_long.xlsx",
+#'                         package = "prepexcelb4R")
+#' data <- data.frame(
+#'   Id = c("ID_001", "ID_002"),
+#'   Gender = c("1", "2"),
+#'   Age = c(32, 23),
+#'   Side = c("1", "2"),
+#'   Surditas = c("1", "2")
+#' )
+#' extract_codings_long(data, codebook, "Tabelle1")
+#' @importFrom rlang .data
+#' @export
+extract_codings_long <- function(data, file, sheet = 1) {
+ # Read the codebook as text so that codes and labels are preserved.
+ cb <- readxl::read_excel(
+  file,
+  sheet = sheet,
+  col_names = FALSE,
+  col_types = "text",
+  .name_repair = "minimal"
  )
 
- # Variablennamen aus Zeile 1
- variablen <- cb %>%
-  slice(1) %>%
-  unlist(use.names = FALSE) %>%
+ # Variable names from row 1.
+ variablen <- unlist(cb[1, ], use.names = FALSE) |>
   as.character()
 
- # Kodierungen ab Zeile 3 ins lange Format bringen und zerlegen
- kodierungen <- cb %>%
-  slice(-(1:2)) %>%
-  set_names(variablen) %>%
-  pivot_longer(
-   cols = everything(),
+ # Substitute name for columns without a header entry.
+ fehlt <- is.na(variablen) | !nzchar(trimws(variablen))
+ variablen[fehlt] <- paste0("Column_", which(fehlt))
+
+ # Codings from row 2 on into long format and split them.
+ kodierungen <- cb[-1, ] |>
+  rlang::set_names(variablen) |>
+  tidyr::pivot_longer(
+   cols = dplyr::everything(),
    names_to = "variable",
    values_to = "eintrag"
-  ) %>%
-  filter(!is.na(eintrag), str_detect(eintrag, "->")) %>%
-  mutate(
-   code = str_trim(str_split_fixed(eintrag, "->", 2)[, 1]),
-   label = str_trim(str_split_fixed(eintrag, "->", 2)[, 2])
+  ) |>
+  dplyr::filter(
+   !is.na(.data$eintrag),
+   stringr::str_detect(.data$eintrag, "->")
+  ) |>
+  dplyr::mutate(
+   code = stringr::str_trim(
+    stringr::str_split_fixed(.data$eintrag, "->", 2)[, 1]
+   ),
+   label = stringr::str_trim(
+    stringr::str_split_fixed(.data$eintrag, "->", 2)[, 2]
+   )
   )
 
- # Codes und Labels je Variable in ihrer Tabellenreihenfolge sammeln
- definitionen <- kodierungen %>%
-  group_by(variable) %>%
-  summarise(
-   codes = list(code),
-   labels = list(label),
+ # Duplicated codes within a variable would produce invalid factors.
+ if (anyDuplicated(paste(kodierungen$variable, kodierungen$code)) > 0) {
+  stop("Duplicated codes within a variable in the codebook.")
+ }
+
+ # Codes and labels per variable in table order.
+ definitionen <- kodierungen |>
+  dplyr::group_by(.data$variable) |>
+  dplyr::summarise(
+   codes = list(.data$code),
+   labels = list(.data$label),
    .groups = "drop"
   )
 
- # Im Datensatz vorhandene Variablen, für die es Kodierungen gibt
- code_vars <- intersect(definitionen$variable, names(dat1))
+ # Variables of the data frame for which codings exist.
+ code_vars <- intersect(definitionen$variable, names(data))
 
- dat_neu <- dat1 %>%
-  mutate(
-   across(
-    all_of(code_vars),
+ # Without coded variables the data frame remains unchanged.
+ if (length(code_vars) == 0) {
+  return(data)
+ }
+
+ data |>
+  dplyr::mutate(
+   dplyr::across(
+    dplyr::all_of(code_vars),
     ~ {
-     i <- match(cur_column(), definitionen$variable)
+     i <- match(dplyr::cur_column(), definitionen$variable)
 
      factor(
       as.character(.x),
@@ -54,13 +110,12 @@ extract_codings_long <- function(dat1, path1 = "data/codebook.xlsx") {
     },
     .names = "{.col}_fct"
    )
-  ) %>%
-  select(
-   !!!syms(as.vector(rbind(
+  ) |>
+  dplyr::select(
+   !!!rlang::syms(as.vector(rbind(
     code_vars,
     paste0(code_vars, "_fct")
    ))),
-   everything()
+   dplyr::everything()
   )
- dat_neu
 }

@@ -11,16 +11,20 @@ Description: Checks for structural and formatting problems in Excel files
     conspicuous whitespace, and line breaks within cells.
 License: CC BY-NC 4.0 + file LICENSE
 Encoding: UTF-8
+Depends:
+    R (>= 4.1.0)
 Imports:
+    dplyr,
     openxlsx,
     readxl,
+    rlang,
+    stringr,
+    tidyr,
     tidyxl
 Suggests:
-    dplyr,
     knitr,
     lubridate,
     rmarkdown,
-    stringr,
     testthat (>= 3.0.0)
 VignetteBuilder: knitr
 Config/roxygen2/version: 8.1.1
