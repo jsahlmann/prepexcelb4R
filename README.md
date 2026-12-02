@@ -1,4 +1,4 @@
-![Package prepexcelb4R](man/figures/logo.png){width=10%}
+<img src="man/figures/logo.png" alt="Project logo for prepexcelb4R" width="96">
 
 # Package **prepexcelb4R**
 
@@ -11,7 +11,8 @@ The functions use the packages `readxl`, `openxlsx`, and `tidyxl`. These are ins
 Install the package from the source directory:
 
 ```r
-install.packages("path/to/prepexcelb4R", repos = NULL, type = "source")
+library(devtools)
+install_github("jsahlmann/prepexcelb4R")
 ```
 
 After `library(prepexcelb4R)` all check functions are available.
