@@ -1,0 +1,278 @@
+# Package **prepexcelb4R**
+
+![Project logo for prepexcelb4R](reference/figures/logo.png)
+
+**prepexcelb4R** is an R package with checks for structural and
+formatting problems in Excel files before importing them into R. The
+examples use a file with the sheet “Tabelle1” and variable names in
+row 1. Adjust the file path, sheet, and row numbers to match your file.
+
+# Prerequisites
+
+The functions use the packages `readxl`, `openxlsx`, and `tidyxl`. These
+are installed automatically together with the package.
+
+Install the package from the source directory:
+
+``` r
+
+library(devtools)
+install_github("jsahlmann/prepexcelb4R")
+```
+
+After
+[`library(prepexcelb4R)`](https://jsahlmann.github.io/prepexcelb4R/) all
+check functions are available.
+
+The package comes with example files. For the examples, you can define
+the file path and sheet once:
+
+``` r
+
+file <- system.file("extdata", "import_beispiel.xlsx", package = "prepexcelb4R")
+sheet <- "Tabelle1"
+```
+
+For functions with `variable_row`, specify the Excel row containing the
+column names. `data_start_row` refers to the first data row. Where no
+default value is given, the parameter is required in the function.
+
+# Checks
+
+## Checking variable names
+
+[`check_variable_names()`](https://jsahlmann.github.io/prepexcelb4R/reference/check_variable_names.md)
+counts invalid R names and duplicate names. The output contains one row
+per Excel column as well as flags for invalid and duplicate names.
+
+``` r
+
+check_variable_names(file, sheet, variable_row = 1)
+```
+
+## Finding merged cells
+
+[`check_merged_cells()`](https://jsahlmann.github.io/prepexcelb4R/reference/check_merged_cells.md)
+lists the merged cell ranges in the sheet and marks whether a range
+touches the variable row. The check uses `openxlsx`.
+
+``` r
+
+check_merged_cells(file, sheet, variable_row = 1)
+```
+
+## Checking for different data types per variable
+
+[`check_data_types()`](https://jsahlmann.github.io/prepexcelb4R/reference/check_data_types.md)
+counts, per variable, the non-empty values of the detected types, such
+as text, numeric values, date values, and logical values.
+`Multiple_Types` is TRUE if a column contains more than one type.
+
+``` r
+
+check_data_types(
+  file, sheet,
+  variable_row = 1,
+  data_start_row = 2
+)
+```
+
+## Reading comments
+
+[`check_comments()`](https://jsahlmann.github.io/prepexcelb4R/reference/check_comments.md)
+lists the cell address, author, and comment text. The author is output
+separately from the comment text.
+
+``` r
+
+check_comments(file, sheet)
+```
+
+## Finding deviating cell fills
+
+[`check_background_colors()`](https://jsahlmann.github.io/prepexcelb4R/reference/check_background_colors.md)
+finds cells with a direct fill and outputs the cell address, fill
+description, foreground color, and background color. With a solid fill,
+`fgColor` corresponds to the visible cell color. Conditional formatting
+is not detected.
+
+``` r
+
+check_background_colors(file, sheet)
+```
+
+## Finding font colors
+
+[`check_font_colors()`](https://jsahlmann.github.io/prepexcelb4R/reference/check_font_colors.md)
+lists cells with an explicit font color. If you only want to see
+deviations from black, you can subsequently filter black entries out of
+the result.
+
+``` r
+
+check_font_colors(file, sheet)
+```
+
+## Finding Excel error values
+
+[`check_excel_errors()`](https://jsahlmann.github.io/prepexcelb4R/reference/check_excel_errors.md)
+shows cell addresses and stored Excel error values such as `#N/A`,
+`#VALUE!`, or `#REF!`. Text that merely looks like an error value is not
+recognized as an Excel error.
+
+``` r
+
+check_excel_errors(file, sheet)
+```
+
+## Checking numbers and dates stored as text
+
+[`check_numbers_dates_as_text()`](https://jsahlmann.github.io/prepexcelb4R/reference/check_numbers_dates_as_text.md)
+searches column by column for text values that look like numbers or
+common date formats. The output contains the number of hits, a suspicion
+flag, and examples. These are hints for manual review; identifiers such
+as “00123” may be text intentionally.
+
+``` r
+
+check_numbers_dates_as_text(
+  file, sheet,
+  variable_row = 1,
+  data_start_row = 2
+)
+```
+
+## Checking leading zeros
+
+[`check_leading_zeros()`](https://jsahlmann.github.io/prepexcelb4R/reference/check_leading_zeros.md)
+distinguishes text values such as “00123” from numeric cells with a
+format such as `00000`, which only displays zeros in Excel. The output
+summarizes the hits per variable.
+
+``` r
+
+check_leading_zeros(
+  file, sheet,
+  variable_row = 1,
+  data_start_row = 2
+)
+```
+
+## Finding empty rows
+
+[`check_empty_rows()`](https://jsahlmann.github.io/prepexcelb4R/reference/check_empty_rows.md)
+finds completely empty rows within the data area, limited to the columns
+between the first and last header. Empty trailing rows after the last
+content cannot be detected without knowing the end of the table.
+
+``` r
+
+check_empty_rows(
+  file, sheet,
+  variable_row = 1,
+  data_start_row = 2
+)
+```
+
+## Finding completely empty columns
+
+[`check_empty_columns()`](https://jsahlmann.github.io/prepexcelb4R/reference/check_empty_columns.md)
+lists the columns that are completely empty both in the variable row and
+in the data area. The result contains the Excel column number; if no
+column name is present, a substitute name such as `Column_3` appears.
+
+``` r
+
+check_empty_columns(
+  file, sheet,
+  variable_row = 1,
+  data_start_row = 2
+)
+```
+
+For both empty checks, the shared helper function `.read_check_area()`
+is called internally.
+
+## Finding conspicuous whitespace
+
+[`check_whitespace()`](https://jsahlmann.github.io/prepexcelb4R/reference/check_whitespace.md)
+checks variable names and text values for leading or trailing spaces as
+well as non-breaking spaces. The result contains the cell address,
+variable, cell content, and the issue found.
+
+``` r
+
+check_whitespace(
+  file, sheet,
+  variable_row = 1,
+  data_start_row = 2
+)
+```
+
+## Finding line breaks in cells
+
+[`check_line_breaks()`](https://jsahlmann.github.io/prepexcelb4R/reference/check_line_breaks.md)
+finds line breaks within variable names or text values. In the result,
+line breaks in the cell content are made visible as `<LF>` or `<CR>`.
+
+``` r
+
+check_line_breaks(
+  file, sheet,
+  variable_row = 1,
+  data_start_row = 2
+)
+```
+
+# Helper functions for codebooks
+
+## Extracting variable codings
+
+[`extract_codings()`](https://jsahlmann.github.io/prepexcelb4R/reference/extract_codings.md)
+reads coding information from an Excel file in which the first row
+contains the variable names and a later row contains the codings, for
+example `1=female, 2=male, 3=diverse`. The result is a data frame in
+long format with the columns `Variable`, `Code`, `Label`, and
+`Duplicate`.
+
+Codes must be numeric, and labels must not contain commas or semicolons.
+Variables without a coding are not included in the result. Codes that
+occur more than once for the same variable are flagged in `Duplicate`.
+
+``` r
+
+extract_codings(file, sheet, coding_row = 2)
+```
+
+## Extracting codings in long format
+
+[`extract_codings_long()`](https://jsahlmann.github.io/prepexcelb4R/reference/extract_codings_long.md)
+reads a codebook in long format from an Excel file: the first row
+contains the variable names, the following rows contain the code and the
+label separated by a separator (default `->`), for example
+`1 -> female`. The number of rows can differ between variables.
+Variables of a data frame with a coding are converted to factors; the
+coded variables are moved to the front of the data frame, each followed
+by its factor column with the suffix `_fct`.
+
+Code and label are trimmed on both sides. Entries without the separator
+are ignored. The separator is interpreted literally, not as a regular
+expression. Codes that occur more than once for the same variable lead
+to an error.
+
+``` r
+
+extract_codings_long(data, file, sheet, separator = "->")
+```
+
+# Notes on usage
+
+The functions are checks, not automatic corrections. Review hits on
+their merits before making a change: for example, leading zeros in
+identifiers can be important, comments can contain explanatory
+information, and spaces in free text can be intentional.
+
+A typical workflow is to first check structural issues such as variable
+names, merged cells, and empty rows or columns. Afterwards, data types,
+Excel error values, text numbers, leading zeros, and cell formatting and
+text characters can be reviewed.
