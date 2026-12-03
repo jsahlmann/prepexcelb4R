@@ -73,32 +73,55 @@
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">file</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"extdata"</span>, <span class="st">"import_beispiel.xlsx"</span>, package <span class="op">=</span> <span class="st">"prepexcelb4R"</span><span class="op">)</span></span>
 <span><span class="va">sheet</span> <span class="op">&lt;-</span> <span class="st">"Tabelle1"</span></span></code></pre></div>
+<p>You can also define the path to the Excel file with relative path depending on your project structure.</p>
 <p>For functions with <code>variable_row</code>, specify the Excel row containing the column names. <code>data_start_row</code> refers to the first data row. Where no default value is given, the parameter is required in the function.</p>
+</div>
+<div class="section level1">
+<h1 id="quickstart">Quickstart<a class="anchor" aria-label="anchor" href="#quickstart"></a>
+</h1>
+<p>If you want to perform a quick check of your Excel spreadsheet, use the function <code><a href="reference/check_all.html">check_all()</a></code>.</p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="reference/check_all.html">check_all</a></span><span class="op">(</span></span>
+<span>  <span class="va">file</span>, </span>
+<span>  <span class="va">sheet</span>,</span>
+<span>  variable_row <span class="op">=</span> <span class="fl">1</span>,</span>
+<span>  data_start_row <span class="op">=</span> <span class="fl">2</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<p>You get an the result of some tests in tabular form which give you a good overview whether there are any problems with the import.</p>
+<p>For each of the tests which show a failed test result, you can use the specific test for the detail as an iterative process during the editing of the Excel spreadsheet.</p>
+<p>If you are not sure which sheets contain data and how they can be referenced, use the <code>check_contents()</code> function.</p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">check_contents</span><span class="op">(</span></span>
+<span>  <span class="va">file</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<p>This function returns a data frame with the sheet name, the sheet number and the range which containts data.</p>
 </div>
 <div class="section level1">
 <h1 id="checks">Checks<a class="anchor" aria-label="anchor" href="#checks"></a>
 </h1>
+<p>With the following functions you can check individual aspects of your Excel spreadsheet.</p>
 <div class="section level2">
 <h2 id="checking-variable-names">Checking variable names<a class="anchor" aria-label="anchor" href="#checking-variable-names"></a>
 </h2>
 <p><code><a href="reference/check_variable_names.html">check_variable_names()</a></code> counts invalid R names and duplicate names. The output contains one row per Excel column as well as flags for invalid and duplicate names.</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/check_variable_names.html">check_variable_names</a></span><span class="op">(</span><span class="va">file</span>, <span class="va">sheet</span>, variable_row <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="finding-merged-cells">Finding merged cells<a class="anchor" aria-label="anchor" href="#finding-merged-cells"></a>
 </h2>
 <p><code><a href="reference/check_merged_cells.html">check_merged_cells()</a></code> lists the merged cell ranges in the sheet and marks whether a range touches the variable row. The check uses <code>openxlsx</code>.</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/check_merged_cells.html">check_merged_cells</a></span><span class="op">(</span><span class="va">file</span>, <span class="va">sheet</span>, variable_row <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="checking-for-different-data-types-per-variable">Checking for different data types per variable<a class="anchor" aria-label="anchor" href="#checking-for-different-data-types-per-variable"></a>
 </h2>
 <p><code><a href="reference/check_data_types.html">check_data_types()</a></code> counts, per variable, the non-empty values of the detected types, such as text, numeric values, date values, and logical values. <code>Multiple_Types</code> is TRUE if a column contains more than one type.</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/check_data_types.html">check_data_types</a></span><span class="op">(</span></span>
-<span>  <span class="va">file</span>, <span class="va">sheet</span>,</span>
+<span>  <span class="va">file</span>, </span>
+<span>  <span class="va">sheet</span>,</span>
 <span>  variable_row <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>  data_start_row <span class="op">=</span> <span class="fl">2</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -107,35 +130,35 @@
 <h2 id="reading-comments">Reading comments<a class="anchor" aria-label="anchor" href="#reading-comments"></a>
 </h2>
 <p><code><a href="reference/check_comments.html">check_comments()</a></code> lists the cell address, author, and comment text. The author is output separately from the comment text.</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/check_comments.html">check_comments</a></span><span class="op">(</span><span class="va">file</span>, <span class="va">sheet</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="finding-deviating-cell-fills">Finding deviating cell fills<a class="anchor" aria-label="anchor" href="#finding-deviating-cell-fills"></a>
 </h2>
 <p><code><a href="reference/check_background_colors.html">check_background_colors()</a></code> finds cells with a direct fill and outputs the cell address, fill description, foreground color, and background color. With a solid fill, <code>fgColor</code> corresponds to the visible cell color. Conditional formatting is not detected.</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/check_background_colors.html">check_background_colors</a></span><span class="op">(</span><span class="va">file</span>, <span class="va">sheet</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="finding-font-colors">Finding font colors<a class="anchor" aria-label="anchor" href="#finding-font-colors"></a>
 </h2>
 <p><code><a href="reference/check_font_colors.html">check_font_colors()</a></code> lists cells with an explicit font color. If you only want to see deviations from black, you can subsequently filter black entries out of the result.</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/check_font_colors.html">check_font_colors</a></span><span class="op">(</span><span class="va">file</span>, <span class="va">sheet</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="finding-excel-error-values">Finding Excel error values<a class="anchor" aria-label="anchor" href="#finding-excel-error-values"></a>
 </h2>
 <p><code><a href="reference/check_excel_errors.html">check_excel_errors()</a></code> shows cell addresses and stored Excel error values such as <code>#N/A</code>, <code>#VALUE!</code>, or <code>#REF!</code>. Text that merely looks like an error value is not recognized as an Excel error.</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/check_excel_errors.html">check_excel_errors</a></span><span class="op">(</span><span class="va">file</span>, <span class="va">sheet</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="checking-numbers-and-dates-stored-as-text">Checking numbers and dates stored as text<a class="anchor" aria-label="anchor" href="#checking-numbers-and-dates-stored-as-text"></a>
 </h2>
 <p><code><a href="reference/check_numbers_dates_as_text.html">check_numbers_dates_as_text()</a></code> searches column by column for text values that look like numbers or common date formats. The output contains the number of hits, a suspicion flag, and examples. These are hints for manual review; identifiers such as “00123” may be text intentionally.</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/check_numbers_dates_as_text.html">check_numbers_dates_as_text</a></span><span class="op">(</span></span>
 <span>  <span class="va">file</span>, <span class="va">sheet</span>,</span>
 <span>  variable_row <span class="op">=</span> <span class="fl">1</span>,</span>
@@ -146,7 +169,7 @@
 <h2 id="checking-leading-zeros">Checking leading zeros<a class="anchor" aria-label="anchor" href="#checking-leading-zeros"></a>
 </h2>
 <p><code><a href="reference/check_leading_zeros.html">check_leading_zeros()</a></code> distinguishes text values such as “00123” from numeric cells with a format such as <code>00000</code>, which only displays zeros in Excel. The output summarizes the hits per variable.</p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/check_leading_zeros.html">check_leading_zeros</a></span><span class="op">(</span></span>
 <span>  <span class="va">file</span>, <span class="va">sheet</span>,</span>
 <span>  variable_row <span class="op">=</span> <span class="fl">1</span>,</span>
@@ -157,7 +180,7 @@
 <h2 id="finding-empty-rows">Finding empty rows<a class="anchor" aria-label="anchor" href="#finding-empty-rows"></a>
 </h2>
 <p><code><a href="reference/check_empty_rows.html">check_empty_rows()</a></code> finds completely empty rows within the data area, limited to the columns between the first and last header. Empty trailing rows after the last content cannot be detected without knowing the end of the table.</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/check_empty_rows.html">check_empty_rows</a></span><span class="op">(</span></span>
 <span>  <span class="va">file</span>, <span class="va">sheet</span>,</span>
 <span>  variable_row <span class="op">=</span> <span class="fl">1</span>,</span>
@@ -168,7 +191,7 @@
 <h2 id="finding-completely-empty-columns">Finding completely empty columns<a class="anchor" aria-label="anchor" href="#finding-completely-empty-columns"></a>
 </h2>
 <p><code><a href="reference/check_empty_columns.html">check_empty_columns()</a></code> lists the columns that are completely empty both in the variable row and in the data area. The result contains the Excel column number; if no column name is present, a substitute name such as <code>Column_3</code> appears.</p>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/check_empty_columns.html">check_empty_columns</a></span><span class="op">(</span></span>
 <span>  <span class="va">file</span>, <span class="va">sheet</span>,</span>
 <span>  variable_row <span class="op">=</span> <span class="fl">1</span>,</span>
@@ -180,7 +203,7 @@
 <h2 id="finding-conspicuous-whitespace">Finding conspicuous whitespace<a class="anchor" aria-label="anchor" href="#finding-conspicuous-whitespace"></a>
 </h2>
 <p><code><a href="reference/check_whitespace.html">check_whitespace()</a></code> checks variable names and text values for leading or trailing spaces as well as non-breaking spaces. The result contains the cell address, variable, cell content, and the issue found.</p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/check_whitespace.html">check_whitespace</a></span><span class="op">(</span></span>
 <span>  <span class="va">file</span>, <span class="va">sheet</span>,</span>
 <span>  variable_row <span class="op">=</span> <span class="fl">1</span>,</span>
@@ -191,7 +214,7 @@
 <h2 id="finding-line-breaks-in-cells">Finding line breaks in cells<a class="anchor" aria-label="anchor" href="#finding-line-breaks-in-cells"></a>
 </h2>
 <p><code><a href="reference/check_line_breaks.html">check_line_breaks()</a></code> finds line breaks within variable names or text values. In the result, line breaks in the cell content are made visible as <code>&lt;LF&gt;</code> or <code>&lt;CR&gt;</code>.</p>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/check_line_breaks.html">check_line_breaks</a></span><span class="op">(</span></span>
 <span>  <span class="va">file</span>, <span class="va">sheet</span>,</span>
 <span>  variable_row <span class="op">=</span> <span class="fl">1</span>,</span>
@@ -207,7 +230,7 @@
 </h2>
 <p><code><a href="reference/extract_codings.html">extract_codings()</a></code> reads coding information from an Excel file in which the first row contains the variable names and a later row contains the codings, for example <code>1=female, 2=male, 3=diverse</code>. The result is a data frame in long format with the columns <code>Variable</code>, <code>Code</code>, <code>Label</code>, and <code>Duplicate</code>.</p>
 <p>Codes must be numeric, and labels must not contain commas or semicolons. Variables without a coding are not included in the result. Codes that occur more than once for the same variable are flagged in <code>Duplicate</code>.</p>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/extract_codings.html">extract_codings</a></span><span class="op">(</span><span class="va">file</span>, <span class="va">sheet</span>, coding_row <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
@@ -215,7 +238,7 @@
 </h2>
 <p><code><a href="reference/extract_codings_long.html">extract_codings_long()</a></code> reads a codebook in long format from an Excel file: the first row contains the variable names, the following rows contain the code and the label separated by a separator (default <code>-&gt;</code>), for example <code>1 -&gt; female</code>. The number of rows can differ between variables. Variables of a data frame with a coding are converted to factors; the coded variables are moved to the front of the data frame, each followed by its factor column with the suffix <code>_fct</code>.</p>
 <p>Code and label are trimmed on both sides. Entries without the separator are ignored. The separator is interpreted literally, not as a regular expression. Codes that occur more than once for the same variable lead to an error.</p>
-<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/extract_codings_long.html">extract_codings_long</a></span><span class="op">(</span><span class="va">data</span>, <span class="va">file</span>, <span class="va">sheet</span>, separator <span class="op">=</span> <span class="st">"-&gt;"</span><span class="op">)</span></span></code></pre></div>
 </div>
 </div>
@@ -224,6 +247,11 @@
 </h1>
 <p>The functions are checks, not automatic corrections. Review hits on their merits before making a change: for example, leading zeros in identifiers can be important, comments can contain explanatory information, and spaces in free text can be intentional.</p>
 <p>A typical workflow is to first check structural issues such as variable names, merged cells, and empty rows or columns. Afterwards, data types, Excel error values, text numbers, leading zeros, and cell formatting and text characters can be reviewed.</p>
+</div>
+<div class="section level1">
+<h1 id="registred-trademarks">Registred trademarks<a class="anchor" aria-label="anchor" href="#registred-trademarks"></a>
+</h1>
+<p>Microsoft and Excel are registered trademarks of Microsoft Corporation.</p>
 </div>
 
   </main><aside class="col-md-3"><div class="license">

@@ -33,11 +33,53 @@ file <- system.file("extdata", "import_beispiel.xlsx", package = "prepexcelb4R")
 sheet <- "Tabelle1"
 ```
 
+You can also define the path to the Excel file with relative path
+depending on your project structure.
+
 For functions with `variable_row`, specify the Excel row containing the
 column names. `data_start_row` refers to the first data row. Where no
 default value is given, the parameter is required in the function.
 
+# Quickstart
+
+If you want to perform a quick check of your Excel spreadsheet, use the
+function
+[`check_all()`](https://jsahlmann.github.io/prepexcelb4R/reference/check_all.md).
+
+``` r
+
+check_all(
+  file, 
+  sheet,
+  variable_row = 1,
+  data_start_row = 2
+)
+```
+
+You get an the result of some tests in tabular form which give you a
+good overview whether there are any problems with the import.
+
+For each of the tests which show a failed test result, you can use the
+specific test for the detail as an iterative process during the editing
+of the Excel spreadsheet.
+
+If you are not sure which sheets contain data and how they can be
+referenced, use the `check_contents()` function.
+
+``` r
+
+check_contents(
+  file
+)
+```
+
+This function returns a data frame with the sheet name, the sheet number
+and the range which containts data.
+
 # Checks
+
+With the following functions you can check individual aspects of your
+Excel spreadsheet.
 
 ## Checking variable names
 
@@ -71,7 +113,8 @@ as text, numeric values, date values, and logical values.
 ``` r
 
 check_data_types(
-  file, sheet,
+  file, 
+  sheet,
   variable_row = 1,
   data_start_row = 2
 )
@@ -276,3 +319,7 @@ A typical workflow is to first check structural issues such as variable
 names, merged cells, and empty rows or columns. Afterwards, data types,
 Excel error values, text numbers, leading zeros, and cell formatting and
 text characters can be reviewed.
+
+# Registred trademarks
+
+Microsoft and Excel are registered trademarks of Microsoft Corporation.

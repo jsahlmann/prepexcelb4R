@@ -63,7 +63,8 @@
     
     
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://jsahlmann.github.io/prepexcelb4R/">prepexcelb4R</a></span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://jsahlmann.github.io/prepexcelb4R/">prepexcelb4R</a></span><span class="op">)</span></span></code></pre></div>
 <div class="section level2">
 <h2 id="how-to-start">How to start<a class="anchor" aria-label="anchor" href="#how-to-start"></a>
 </h2>
@@ -183,7 +184,16 @@ by a number.</p>
 </h2>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span></span>
-<span><span class="fu"><a href="../reference/check_all.html">check_all</a></span><span class="op">(</span><span class="va">my_file</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu">prepexcelb4R</span><span class="fu">::</span><span class="fu"><a href="../reference/check_all.html">check_all</a></span><span class="op">(</span><span class="va">my_file</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Merged cell ranges: 0</span></span>
+<span><span class="co">#&gt; Merges in the variable row: 0</span></span>
+<span><span class="co">#&gt; Invalid variable names: 0</span></span>
+<span><span class="co">#&gt; Duplicate variable names: 0</span></span>
+<span><span class="co">#&gt; Variables with more than one data type: 0</span></span>
+<span><span class="co">#&gt;   ok not_ok          check action</span></span>
+<span><span class="co">#&gt; 2 OK          Merged cells   None</span></span>
+<span><span class="co">#&gt; 3 OK        Variable names   None</span></span>
+<span><span class="co">#&gt; 4 OK        Multiple types   None</span></span></code></pre></div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>
