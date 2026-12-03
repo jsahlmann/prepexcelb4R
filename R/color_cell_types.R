@@ -2,6 +2,19 @@
 #'
 #' The first occupied row is treated as the header. Formulas use the type
 #' of their saved result, or a separate fill when there is no saved result.
+#'
+#' \tabular{ll}{
+#'   \strong{Cell content} \tab \strong{Appearance} \cr
+#'   Header \tab \if{html}{\out{<span style="background-color:#243B53;color:#FFFFFF;padding:0 0.4em;font-weight:bold;">Aa</span> }}Dark navy with bold white text \cr
+#'   Text \tab \if{html}{\out{<span style="background-color:#FFE0A3;color:#17212B;padding:0 0.4em;">Aa</span> }}Pale amber \cr
+#'   Number \tab \if{html}{\out{<span style="background-color:#ACDCF3;color:#17212B;padding:0 0.4em;">Aa</span> }}Light blue \cr
+#'   Excel date or date-time \tab \if{html}{\out{<span style="background-color:#D8C6ED;color:#17212B;padding:0 0.4em;">Aa</span> }}Lavender \cr
+#'   Logical (TRUE or FALSE) \tab \if{html}{\out{<span style="background-color:#A6DEC9;color:#17212B;padding:0 0.4em;">Aa</span> }}Mint \cr
+#'   Excel error \tab \if{html}{\out{<span style="background-color:#F19C85;color:#17212B;padding:0 0.4em;">Aa</span> }}Coral \cr
+#'   Formula without a saved result \tab \if{html}{\out{<span style="background-color:#D9DDE2;color:#17212B;padding:0 0.4em;">Aa</span> }}Light gray
+#' }
+#'
+#'
 #' @param file Path to an .xlsx or .xlsm workbook.
 #' @param sheet One worksheet name or one-based worksheet position.
 #' @return Invisibly, the absolute path of the new workbook. Repeated calls

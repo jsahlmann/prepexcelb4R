@@ -6,8 +6,6 @@
 #'   `sheet`, `sheetnumber`,`path`, `filename`, `colnum`,
 #'   `rownum`, `upperleft`, and `lowerright`.
 #'
-#' @examples
-#'
 #' @export
 check_contents <- function(file) {
  file <- normalizePath(file, winslash = "/", mustWork = TRUE)
