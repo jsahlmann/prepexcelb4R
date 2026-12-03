@@ -5,3 +5,5 @@
 .Rproj.user/
 *.Rproj
 *.html
+inst/doc
+docs
