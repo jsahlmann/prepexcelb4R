@@ -84,13 +84,39 @@
 <span><span class="va">my_first_data_row</span> <span class="op">&lt;-</span> <span class="fl">2</span></span></code></pre></div>
 </div>
 <div class="section level3">
-<h3 id="first-checks">First checks<a class="anchor" aria-label="anchor" href="#first-checks"></a>
+<h3 id="check-all">Check all<a class="anchor" aria-label="anchor" href="#check-all"></a>
+</h3>
+<p>The function check_all() gives a global overview of the most
+important checks.</p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span></span>
+<span><span class="fu">prepexcelb4R</span><span class="fu">::</span><span class="fu"><a href="../reference/check_all.html">check_all</a></span><span class="op">(</span><span class="va">my_file</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Merged cell ranges: 0</span></span>
+<span><span class="co">#&gt; Merges in the variable row: 0</span></span>
+<span><span class="co">#&gt; Invalid variable names: 0</span></span>
+<span><span class="co">#&gt; Duplicate variable names: 0</span></span>
+<span><span class="co">#&gt; Variables with more than one data type: 0</span></span>
+<span><span class="co">#&gt;   ok not_ok          check action</span></span>
+<span><span class="co">#&gt; 2 OK          Merged cells   None</span></span>
+<span><span class="co">#&gt; 3 OK        Variable names   None</span></span>
+<span><span class="co">#&gt; 4 OK        Multiple types   None</span></span></code></pre></div>
+<p>Those checks which show a suspect result, can be examined with the
+following checks.</p>
+</div>
+</div>
+<div class="section level2">
+<h2 id="checks-for-single-aspects">Checks for single aspects<a class="anchor" aria-label="anchor" href="#checks-for-single-aspects"></a>
+</h2>
+<p>The sequence of the following individual tests is the same as in the
+global table in <code><a href="../reference/check_all.html">check_all()</a></code>.</p>
+<div class="section level3">
+<h3 id="merged-cells">Merged cells<a class="anchor" aria-label="anchor" href="#merged-cells"></a>
 </h3>
 <div class="section level4">
-<h4 id="look-for-merged-cells">Look for merged cells<a class="anchor" aria-label="anchor" href="#look-for-merged-cells"></a>
+<h4 id="check">Check<a class="anchor" aria-label="anchor" href="#check"></a>
 </h4>
 <p>First, you have a look whether there are any merged cells.</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span></span>
 <span><span class="va">result</span> <span class="op">&lt;-</span> <span class="fu">prepexcelb4R</span><span class="fu">::</span><span class="fu"><a href="../reference/check_merged_cells.html">check_merged_cells</a></span><span class="op">(</span>file <span class="op">=</span> <span class="va">my_file</span>,</span>
 <span>                                 sheet <span class="op">=</span> <span class="fl">1</span>,</span>
@@ -104,7 +130,7 @@
 <span><span class="co">#&gt; &lt;0 rows&gt; (or 0-length row.names)</span></span></code></pre></div>
 <p>If there are no merged cells, you get a data frame with zero rows as
 a result.</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span></span>
 <span><span class="va">my_file_with_problems</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"extdata"</span>, <span class="st">"import_beispiel_zellen_verbunden.xlsx"</span>, </span>
 <span>                                     package <span class="op">=</span> <span class="st">"prepexcelb4R"</span><span class="op">)</span> </span>
@@ -120,7 +146,7 @@ a result.</p>
 <span><span class="co">#&gt; 1 &lt;mergeCell ref="D4:E4"/&gt;        4      4                 FALSE</span></span></code></pre></div>
 <p>If there are any merged cells, you get a row for each merged cell
 range.</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span></span>
 <span><span class="va">my_file_with_problems</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"extdata"</span>, <span class="st">"import_beispiel_zellen_verbunden_zeile_1.xlsx"</span>, </span>
 <span>                                     package <span class="op">=</span> <span class="st">"prepexcelb4R"</span><span class="op">)</span> </span>
@@ -139,19 +165,24 @@ range.</p>
 in the last column of the data frame will be set to TRUE.</p>
 </div>
 <div class="section level4">
-<h4 id="fix-merged-cells">Fix merged cells<a class="anchor" aria-label="anchor" href="#fix-merged-cells"></a>
+<h4 id="fix">Fix<a class="anchor" aria-label="anchor" href="#fix"></a>
 </h4>
-<p>If you have merged cells in your spreadsheet, remove them and fill
-the cells which are available now with data, if necessary.</p>
+<p>If you have merged cells in your spreadsheet, remove them directly in
+the Excel program and fill the cells which are available now with data,
+if necessary.</p>
 </div>
+</div>
+<div class="section level3">
+<h3 id="file-names">File names<a class="anchor" aria-label="anchor" href="#file-names"></a>
+</h3>
 <div class="section level4">
-<h4 id="check-file-names">Check file names<a class="anchor" aria-label="anchor" href="#check-file-names"></a>
+<h4 id="check-1">Check<a class="anchor" aria-label="anchor" href="#check-1"></a>
 </h4>
 <p>There are certain assumptions for valid variable names.</p>
 <p>A syntactically valid name consists of letters, numbers and the dot
 or underline characters and starts with a letter or the dot not followed
 by a number.</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span></span>
 <span><span class="va">result</span> <span class="op">&lt;-</span> <span class="fu">prepexcelb4R</span><span class="fu">::</span><span class="fu"><a href="../reference/check_variable_names.html">check_variable_names</a></span><span class="op">(</span>file <span class="op">=</span> <span class="va">my_file</span>,</span>
 <span>                                 sheet <span class="op">=</span> <span class="fl">1</span>,</span>
@@ -168,32 +199,64 @@ by a number.</p>
 <span><span class="co">#&gt; 5        5  WEIGHT   FALSE     FALSE           1</span></span>
 <span><span class="co">#&gt; 6        6   STDTC   FALSE     FALSE           1</span></span>
 <span><span class="co">#&gt; 7        7   SCORE   FALSE     FALSE           1</span></span></code></pre></div>
+<p>The function returns a data frame with a row for each column and an
+indicator which shows whether the variable name is invalid or
+duplicated.</p>
 </div>
 <div class="section level4">
-<h4 id="fix-file-names">Fix file names<a class="anchor" aria-label="anchor" href="#fix-file-names"></a>
+<h4 id="fix-1">Fix<a class="anchor" aria-label="anchor" href="#fix-1"></a>
 </h4>
+<p>Edit the variable names directly in Excel and repeat the function
+until all variable names are valid and unique.</p>
 </div>
+</div>
+<div class="section level3">
+<h3 id="column-data-types">Column data types<a class="anchor" aria-label="anchor" href="#column-data-types"></a>
+</h3>
+<p>Es is very easy in Excel to get columns with different data types.
+During the import different data types will be casted to the most
+general type, usually character.</p>
+<p>Information might get lost in this process.</p>
 <div class="section level4">
-<h4 id="check-column-data-types">Check column data types<a class="anchor" aria-label="anchor" href="#check-column-data-types"></a>
+<h4 id="check-2">Check<a class="anchor" aria-label="anchor" href="#check-2"></a>
 </h4>
-</div>
-</div>
-</div>
-<div class="section level2">
-<h2 id="check-all">Check all<a class="anchor" aria-label="anchor" href="#check-all"></a>
-</h2>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<p>Check the data types of each column with the following function.</p>
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span></span>
-<span><span class="fu">prepexcelb4R</span><span class="fu">::</span><span class="fu"><a href="../reference/check_all.html">check_all</a></span><span class="op">(</span><span class="va">my_file</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Merged cell ranges: 0</span></span>
-<span><span class="co">#&gt; Merges in the variable row: 0</span></span>
-<span><span class="co">#&gt; Invalid variable names: 0</span></span>
-<span><span class="co">#&gt; Duplicate variable names: 0</span></span>
+<span><span class="va">result</span> <span class="op">&lt;-</span> <span class="fu">prepexcelb4R</span><span class="fu">::</span><span class="fu"><a href="../reference/check_data_types.html">check_data_types</a></span><span class="op">(</span>file <span class="op">=</span> <span class="va">my_file</span>,</span>
+<span>                                 sheet <span class="op">=</span> <span class="fl">1</span>,</span>
+<span>                                 variable_row <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Variables with more than one data type: 0</span></span>
-<span><span class="co">#&gt;   ok not_ok          check action</span></span>
-<span><span class="co">#&gt; 2 OK          Merged cells   None</span></span>
-<span><span class="co">#&gt; 3 OK        Variable names   None</span></span>
-<span><span class="co">#&gt; 4 OK        Multiple types   None</span></span></code></pre></div>
+<span></span>
+<span><span class="va">result</span></span>
+<span><span class="co">#&gt;   Variable Count_Logical Count_Numeric Count_Date Count_Text Count_Other</span></span>
+<span><span class="co">#&gt; 1  USUBJID             0             0          0         10           0</span></span>
+<span><span class="co">#&gt; 2   ICFDTC             0             0         10          0           0</span></span>
+<span><span class="co">#&gt; 3   ACTTRT             0             0          0         10           0</span></span>
+<span><span class="co">#&gt; 4   HEIGHT             0            10          0          0           0</span></span>
+<span><span class="co">#&gt; 5   WEIGHT             0            10          0          0           0</span></span>
+<span><span class="co">#&gt; 6    STDTC             0             0          0         10           0</span></span>
+<span><span class="co">#&gt; 7    SCORE             0            10          0          0           0</span></span>
+<span><span class="co">#&gt;   Multiple_Types</span></span>
+<span><span class="co">#&gt; 1          FALSE</span></span>
+<span><span class="co">#&gt; 2          FALSE</span></span>
+<span><span class="co">#&gt; 3          FALSE</span></span>
+<span><span class="co">#&gt; 4          FALSE</span></span>
+<span><span class="co">#&gt; 5          FALSE</span></span>
+<span><span class="co">#&gt; 6          FALSE</span></span>
+<span><span class="co">#&gt; 7          FALSE</span></span></code></pre></div>
+</div>
+<div class="section level4">
+<h4 id="fix-2">Fix<a class="anchor" aria-label="anchor" href="#fix-2"></a>
+</h4>
+<p>If you are not sure which cells have which data type, you can use the
+function <code>color_cell_types()</code> which writes a copy the Excel
+spreadsheet with different backgroup colors for each data type of the
+cells.</p>
+<p>After you identified the incorrect cells and edited them you can
+rerun the function until each column shows only one data type.</p>
+</div>
+</div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

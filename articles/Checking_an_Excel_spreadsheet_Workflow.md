@@ -24,9 +24,38 @@ my_header_row <- 1
 my_first_data_row <- 2
 ```
 
-### First checks
+### Check all
 
-#### Look for merged cells
+The function check_all() gives a global overview of the most important
+checks.
+
+``` r
+
+
+prepexcelb4R::check_all(my_file)
+#> Merged cell ranges: 0
+#> Merges in the variable row: 0
+#> Invalid variable names: 0
+#> Duplicate variable names: 0
+#> Variables with more than one data type: 0
+#>   ok not_ok          check action
+#> 2 OK          Merged cells   None
+#> 3 OK        Variable names   None
+#> 4 OK        Multiple types   None
+```
+
+Those checks which show a suspect result, can be examined with the
+following checks.
+
+## Checks for single aspects
+
+The sequence of the following individual tests is the same as in the
+global table in
+[`check_all()`](https://jsahlmann.github.io/prepexcelb4R/reference/check_all.md).
+
+### Merged cells
+
+#### Check
 
 First, you have a look whether there are any merged cells.
 
@@ -88,12 +117,15 @@ result
 If the row with the variable names is affected, the respective flag in
 the last column of the data frame will be set to TRUE.
 
-#### Fix merged cells
+#### Fix
 
-If you have merged cells in your spreadsheet, remove them and fill the
-cells which are available now with data, if necessary.
+If you have merged cells in your spreadsheet, remove them directly in
+the Excel program and fill the cells which are available now with data,
+if necessary.
 
-#### Check file names
+### File names
+
+#### Check
 
 There are certain assumptions for valid variable names.
 
@@ -121,23 +153,59 @@ result
 #> 7        7   SCORE   FALSE     FALSE           1
 ```
 
-#### Fix file names
+The function returns a data frame with a row for each column and an
+indicator which shows whether the variable name is invalid or
+duplicated.
 
-#### Check column data types
+#### Fix
 
-## Check all
+Edit the variable names directly in Excel and repeat the function until
+all variable names are valid and unique.
+
+### Column data types
+
+Es is very easy in Excel to get columns with different data types.
+During the import different data types will be casted to the most
+general type, usually character.
+
+Information might get lost in this process.
+
+#### Check
+
+Check the data types of each column with the following function.
 
 ``` r
 
 
-prepexcelb4R::check_all(my_file)
-#> Merged cell ranges: 0
-#> Merges in the variable row: 0
-#> Invalid variable names: 0
-#> Duplicate variable names: 0
+result <- prepexcelb4R::check_data_types(file = my_file,
+                                 sheet = 1,
+                                 variable_row = 1)
 #> Variables with more than one data type: 0
-#>   ok not_ok          check action
-#> 2 OK          Merged cells   None
-#> 3 OK        Variable names   None
-#> 4 OK        Multiple types   None
+
+result
+#>   Variable Count_Logical Count_Numeric Count_Date Count_Text Count_Other
+#> 1  USUBJID             0             0          0         10           0
+#> 2   ICFDTC             0             0         10          0           0
+#> 3   ACTTRT             0             0          0         10           0
+#> 4   HEIGHT             0            10          0          0           0
+#> 5   WEIGHT             0            10          0          0           0
+#> 6    STDTC             0             0          0         10           0
+#> 7    SCORE             0            10          0          0           0
+#>   Multiple_Types
+#> 1          FALSE
+#> 2          FALSE
+#> 3          FALSE
+#> 4          FALSE
+#> 5          FALSE
+#> 6          FALSE
+#> 7          FALSE
 ```
+
+#### Fix
+
+If you are not sure which cells have which data type, you can use the
+function `color_cell_types()` which writes a copy the Excel spreadsheet
+with different backgroup colors for each data type of the cells.
+
+After you identified the incorrect cells and edited them you can rerun
+the function until each column shows only one data type.
