@@ -40,9 +40,28 @@ my_first_data_row <- 2
 ```
 
 
-### First checks
+### Check all
 
-#### Look for merged cells
+The function check_all() gives a global overview of the most important checks.
+
+```{r, eval = TRUE}
+
+prepexcelb4R::check_all(my_file)
+
+```
+
+
+Those checks which show a suspect result, can be examined with the following checks.
+
+
+## Checks for single aspects
+
+The sequence of the following individual tests is the same as in the global table in `check_all()`.
+
+
+### Merged cells
+
+#### Check
 
 First, you have a look whether there are any merged cells.
 
@@ -89,12 +108,14 @@ result
 If the row with the variable names is affected, the respective flag in the last column of the data frame will be set to TRUE.
 
 
-#### Fix merged cells
+#### Fix
 
-If you have  merged cells in your spreadsheet, remove them and fill the cells which are available now with data, if necessary.
+If you have  merged cells in your spreadsheet, remove them directly in the Excel program and fill the cells which are available now with data, if necessary.
 
 
-#### Check file names
+### File names
+
+#### Check
 
 There are certain assumptions for valid variable names.
 
@@ -110,19 +131,44 @@ result
 
 ```
 
-#### Fix file names
+The function returns a data frame with a row for each column and an indicator which shows whether the variable name is invalid or duplicated.
 
 
-#### Check column data types
+#### Fix
+
+Edit the variable names directly in Excel and repeat the function until all variable names are valid and unique.
 
 
-## Check all
+### Column data types
 
-```{r, eval = TRUE}
+Es is very easy in Excel to get columns with different data types. During the import different data types will be casted to the most general type, usually character.
 
-prepexcelb4R::check_all(my_file)
+Information might get lost in this process.
+
+
+#### Check
+
+Check the data types of each column with the following function.
+
+```{r}
+
+result <- prepexcelb4R::check_data_types(file = my_file,
+                                 sheet = 1,
+                                 variable_row = 1)
+
+result
 
 ```
+
+
+
+#### Fix
+
+If you are not sure which cells have which data type, you can use the function `color_cell_types()` which writes a copy the Excel spreadsheet with different backgroup colors for each data type of the cells.
+
+After you identified the incorrect cells and edited them you can rerun the function until each column shows only one data type.
+
+
 
 
 
