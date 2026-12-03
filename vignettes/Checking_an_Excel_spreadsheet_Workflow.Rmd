@@ -15,7 +15,9 @@ knitr::opts_chunk$set(
 ```
 
 ```{r setup}
+
 library(prepexcelb4R)
+
 ```
 
 
@@ -116,9 +118,9 @@ result
 
 ## Check all
 
-```{r, eval = FALSE}
+```{r, eval = TRUE}
 
-check_all(my_file)
+prepexcelb4R::check_all(my_file)
 
 ```
 

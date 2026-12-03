@@ -49,7 +49,7 @@ check_all <- function(file, sheet = 1, variable_row = 1, data_start_row = 2) {
                                             sheet = sheet,
                                             variable_row = variable_row)
 
- if (nrow(result |> dplyr::filter(Invalid | Duplicate)) == 0) {
+ if (nrow(result |> dplyr::filter(.data$Invalid | .data$Duplicate)) == 0) {
   r1 <- data.frame("ok" = "OK",
                    "not_ok" = "",
                    "check" = "Variable names",
@@ -71,7 +71,7 @@ check_all <- function(file, sheet = 1, variable_row = 1, data_start_row = 2) {
                                           variable_row = variable_row,
                                           data_start_row = data_start_row)
 
- if (nrow(result |> dplyr::filter(Multiple_Types)) == 0) {
+ if (nrow(result |> dplyr::filter(.data$Multiple_Types)) == 0) {
   r1 <- data.frame("ok" = "OK",
                    "not_ok" = "",
                    "check" = "Multiple types",
