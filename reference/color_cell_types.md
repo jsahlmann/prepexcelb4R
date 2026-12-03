@@ -23,3 +23,16 @@ color_cell_types(file, sheet = 1)
 
 Invisibly, the absolute path of the new workbook. Repeated calls for the
 same file replace its \_colored copy.
+
+## Details
+
+|                                |                                   |
+|--------------------------------|-----------------------------------|
+| **Cell content**               | **Appearance**                    |
+| Header                         | Aa Dark navy with bold white text |
+| Text                           | Aa Pale amber                     |
+| Number                         | Aa Light blue                     |
+| Excel date or date-time        | Aa Lavender                       |
+| Logical (TRUE or FALSE)        | Aa Mint                           |
+| Excel error                    | Aa Coral                          |
+| Formula without a saved result | Aa Light gray                     |
