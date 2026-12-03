@@ -8,6 +8,8 @@
   : Find cells with deviating background fill
 - [`check_comments()`](https://jsahlmann.github.io/prepexcelb4R/reference/check_comments.md)
   : Read cell comments
+- [`check_contents()`](https://jsahlmann.github.io/prepexcelb4R/reference/check_contents.md)
+  : Displays the contents of an Excel file
 - [`check_data_types()`](https://jsahlmann.github.io/prepexcelb4R/reference/check_data_types.md)
   : Check data types per column
 - [`check_empty_columns()`](https://jsahlmann.github.io/prepexcelb4R/reference/check_empty_columns.md)
@@ -30,6 +32,8 @@
   : Check variable names
 - [`check_whitespace()`](https://jsahlmann.github.io/prepexcelb4R/reference/check_whitespace.md)
   : Find conspicuous whitespace
+- [`color_cell_types()`](https://jsahlmann.github.io/prepexcelb4R/reference/color_cell_types.md)
+  : Color worksheet cells by their Excel data type
 - [`extract_codings()`](https://jsahlmann.github.io/prepexcelb4R/reference/extract_codings.md)
   : Extract variable codings from an Excel file
 - [`extract_codings_long()`](https://jsahlmann.github.io/prepexcelb4R/reference/extract_codings_long.md)

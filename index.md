@@ -64,7 +64,9 @@ specific test for the detail as an iterative process during the editing
 of the Excel spreadsheet.
 
 If you are not sure which sheets contain data and how they can be
-referenced, use the `check_contents()` function.
+referenced, use the
+[`check_contents()`](https://jsahlmann.github.io/prepexcelb4R/reference/check_contents.md)
+function.
 
 ``` r
 

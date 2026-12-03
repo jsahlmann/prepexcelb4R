@@ -204,8 +204,10 @@ result
 #### Fix
 
 If you are not sure which cells have which data type, you can use the
-function `color_cell_types()` which writes a copy the Excel spreadsheet
-with different backgroup colors for each data type of the cells.
+function
+[`color_cell_types()`](https://jsahlmann.github.io/prepexcelb4R/reference/color_cell_types.md)
+which writes a copy the Excel spreadsheet with different backgroup
+colors for each data type of the cells.
 
 After you identified the incorrect cells and edited them you can rerun
 the function until each column shows only one data type.
