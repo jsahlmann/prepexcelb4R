@@ -28,8 +28,8 @@ check_all(file, sheet = 1, variable_row = 1, data_start_row = 2)
 
 ## Value
 
-A data frame with one row per check and the columns \`ok\`, \`not_ok\`,
-\`check\`, and \`action\`.
+A data frame with one row per check and the columns \`Ok\`, \`Not_Ok\`,
+\`Check\`, and \`Action\`.
 
 ## Details
 
@@ -47,8 +47,8 @@ check_all(file, "Tabelle1")
 #> Invalid variable names: 0
 #> Duplicate variable names: 1
 #> Variables with more than one data type: 0
-#>   ok not_ok          check                 action
-#> 2 OK          Merged cells                   None
-#> 3    Not OK Variable names Repair variable names.
-#> 4 OK        Multiple types                   None
+#>   Ok Not_Ok          Check                 Action
+#> 1 OK          Merged cells                   None
+#> 2    Not OK Variable names Repair variable names.
+#> 3 OK        Multiple types                   None
 ```

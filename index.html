@@ -244,6 +244,46 @@
 </div>
 </div>
 <div class="section level1">
+<h1 id="overview-checks-and-further-helpers">Overview checks and further helpers<a class="anchor" aria-label="anchor" href="#overview-checks-and-further-helpers"></a>
+</h1>
+<div class="section level2">
+<h2 id="combined-checklist">Combined checklist<a class="anchor" aria-label="anchor" href="#combined-checklist"></a>
+</h2>
+<p><code><a href="reference/check_all.html">check_all()</a></code> performs the checks for merged cells, variable names, and multiple data types in one run. The result is a checklist with one row per check and the columns <code>Ok</code>, <code>Not_Ok</code>, <code>Check</code>, and <code>Action</code>.</p>
+<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="reference/check_all.html">check_all</a></span><span class="op">(</span><span class="va">file</span>, <span class="va">sheet</span>, variable_row <span class="op">=</span> <span class="fl">1</span>, data_start_row <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level2">
+<h2 id="contents-of-a-workbook">Contents of a workbook<a class="anchor" aria-label="anchor" href="#contents-of-a-workbook"></a>
+</h2>
+<p><code><a href="reference/check_contents.html">check_contents()</a></code> shows, for every sheet of the workbook, the number of used columns and rows as well as the upper left and lower right used cells. Values and formulas count as used.</p>
+<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="reference/check_contents.html">check_contents</a></span><span class="op">(</span><span class="va">file</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level2">
+<h2 id="coloring-cells-by-data-type">Coloring cells by data type<a class="anchor" aria-label="anchor" href="#coloring-cells-by-data-type"></a>
+</h2>
+<p><code><a href="reference/color_cell_types.html">color_cell_types()</a></code> writes a copy of the workbook named <code>&lt;original&gt;_colored.xlsx</code> in which the cells are colored by their Excel data type: header (dark navy), text (pale amber), number (light blue), date (lavender), logical (mint), Excel error (coral), and formula without a saved result (light gray). Only <code>.xlsx</code> workbooks are supported.</p>
+<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="reference/color_cell_types.html">color_cell_types</a></span><span class="op">(</span><span class="va">file</span>, <span class="va">sheet</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level2">
+<h2 id="data-entry-workbook-from-a-codebook">Data entry workbook from a codebook<a class="anchor" aria-label="anchor" href="#data-entry-workbook-from-a-codebook"></a>
+</h2>
+<p><code><a href="reference/make_entry_workbook.html">make_entry_workbook()</a></code> generates an Excel workbook for data entry with validation rules from a codebook data frame: dropdown lists for categories, range checks for numbers, dates, and times, required-value flags, duplicate-key flags, and date-order checks. The workbook contains the sheets <code>Data</code>, <code>Codebook</code>, and a hidden <code>Lists</code> sheet. Dates and datetimes are displayed in ISO format (YYYY-MM-DD); decimal bounds accept <code>.</code> or <code>,</code> as decimal separator.</p>
+<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="reference/make_entry_workbook.html">make_entry_workbook</a></span><span class="op">(</span><span class="va">codebook</span>, <span class="va">file</span>, n_entries <span class="op">=</span> <span class="fl">1000</span>, overwrite <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>                    key <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/character.html" class="external-link">character</a></span><span class="op">(</span><span class="op">)</span>, date_order <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level2">
+<h2 id="git-history-of-consulting-projects">Git history of consulting projects<a class="anchor" aria-label="anchor" href="#git-history-of-consulting-projects"></a>
+</h2>
+<p><code><a href="reference/get_git_commits.html">get_git_commits()</a></code> is a helper for consulting cases: it searches a folder recursively for git repositories and returns the commit history since a start date. It is not an Excel check.</p>
+<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="reference/get_git_commits.html">get_git_commits</a></span><span class="op">(</span><span class="va">start_path</span>, <span class="va">start_date</span><span class="op">)</span></span></code></pre></div>
+</div>
+</div>
+<div class="section level1">
 <h1 id="notes-on-usage">Notes on usage<a class="anchor" aria-label="anchor" href="#notes-on-usage"></a>
 </h1>
 <p>The functions are checks, not automatic corrections. Review hits on their merits before making a change: for example, leading zeros in identifiers can be important, comments can contain explanatory information, and spaces in free text can be intentional.</p>

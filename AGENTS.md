@@ -7,11 +7,21 @@ problems in Excel files before the data are imported into R, plus helper
 functions to extract variable codings from Excel codebooks.
 
 - 13 check functions (`check_*`) that inspect Excel files
+- [`check_all()`](https://jsahlmann.github.io/prepexcelb4R/reference/check_all.md)
+  (combined checklist),
+  [`check_contents()`](https://jsahlmann.github.io/prepexcelb4R/reference/check_contents.md)
+  (workbook overview),
+  [`color_cell_types()`](https://jsahlmann.github.io/prepexcelb4R/reference/color_cell_types.md)
+  (colored copy by data type),
+  [`make_entry_workbook()`](https://jsahlmann.github.io/prepexcelb4R/reference/make_entry_workbook.md)
+  (data entry workbook with validation)
 - 2 coding helpers:
   [`extract_codings()`](https://jsahlmann.github.io/prepexcelb4R/reference/extract_codings.md)
   (codes in a coding row) and
   [`extract_codings_long()`](https://jsahlmann.github.io/prepexcelb4R/reference/extract_codings_long.md)
   (codebook in long format, converts data variables to factors)
+- [`get_git_commits()`](https://jsahlmann.github.io/prepexcelb4R/reference/get_git_commits.md)
+  — non-Excel helper for consulting documentation
 - Internal helper `.read_check_area()` (do not export)
 
 ## Environment
@@ -91,3 +101,9 @@ to close Excel before building.
   [`extract_codings_long()`](https://jsahlmann.github.io/prepexcelb4R/reference/extract_codings_long.md))
 - dplyr verbs fail on tibbles with `""` names from
   `.name_repair = "minimal"` — use base subsetting in that case
+- `.Rbuildignore` patterns are unanchored Perl regexes for roxygen2’s
+  file listing: a pattern like `.git` also excludes any file whose path
+  contains e.g. `_git` (this once hid `R/get_git_commits.R` from
+  roxygenise and the build). Always anchor patterns with `^`/`$`
+- R code must be ASCII-only (`R CMD check` warning otherwise); use
+  English messages or `\uxxxx` escapes

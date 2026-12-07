@@ -310,6 +310,75 @@ to an error.
 extract_codings_long(data, file, sheet, separator = "->")
 ```
 
+# Overview checks and further helpers
+
+## Combined checklist
+
+[`check_all()`](https://jsahlmann.github.io/prepexcelb4R/reference/check_all.md)
+performs the checks for merged cells, variable names, and multiple data
+types in one run. The result is a checklist with one row per check and
+the columns `Ok`, `Not_Ok`, `Check`, and `Action`.
+
+``` r
+
+check_all(file, sheet, variable_row = 1, data_start_row = 2)
+```
+
+## Contents of a workbook
+
+[`check_contents()`](https://jsahlmann.github.io/prepexcelb4R/reference/check_contents.md)
+shows, for every sheet of the workbook, the number of used columns and
+rows as well as the upper left and lower right used cells. Values and
+formulas count as used.
+
+``` r
+
+check_contents(file)
+```
+
+## Coloring cells by data type
+
+[`color_cell_types()`](https://jsahlmann.github.io/prepexcelb4R/reference/color_cell_types.md)
+writes a copy of the workbook named `<original>_colored.xlsx` in which
+the cells are colored by their Excel data type: header (dark navy), text
+(pale amber), number (light blue), date (lavender), logical (mint),
+Excel error (coral), and formula without a saved result (light gray).
+Only `.xlsx` workbooks are supported.
+
+``` r
+
+color_cell_types(file, sheet)
+```
+
+## Data entry workbook from a codebook
+
+[`make_entry_workbook()`](https://jsahlmann.github.io/prepexcelb4R/reference/make_entry_workbook.md)
+generates an Excel workbook for data entry with validation rules from a
+codebook data frame: dropdown lists for categories, range checks for
+numbers, dates, and times, required-value flags, duplicate-key flags,
+and date-order checks. The workbook contains the sheets `Data`,
+`Codebook`, and a hidden `Lists` sheet. Dates and datetimes are
+displayed in ISO format (YYYY-MM-DD); decimal bounds accept `.` or `,`
+as decimal separator.
+
+``` r
+
+make_entry_workbook(codebook, file, n_entries = 1000, overwrite = FALSE,
+                    key = character(), date_order = list())
+```
+
+## Git history of consulting projects
+
+[`get_git_commits()`](https://jsahlmann.github.io/prepexcelb4R/reference/get_git_commits.md)
+is a helper for consulting cases: it searches a folder recursively for
+git repositories and returns the commit history since a start date. It
+is not an Excel check.
+
+``` r
+
+get_git_commits(start_path, start_date)
+```
+
 # Notes on usage
 
 The functions are checks, not automatic corrections. Review hits on

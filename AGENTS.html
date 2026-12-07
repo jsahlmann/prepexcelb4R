@@ -41,7 +41,11 @@
 <h2 id="project-overview">Project Overview<a class="anchor" aria-label="anchor" href="#project-overview"></a></h2>
 <p>R package <strong>prepexcelb4R</strong>: checks for structural and formatting problems in Excel files before the data are imported into R, plus helper functions to extract variable codings from Excel codebooks.</p>
 <ul><li>13 check functions (<code>check_*</code>) that inspect Excel files</li>
+<li>
+<code><a href="reference/check_all.html">check_all()</a></code> (combined checklist), <code><a href="reference/check_contents.html">check_contents()</a></code> (workbook overview), <code><a href="reference/color_cell_types.html">color_cell_types()</a></code> (colored copy by data type), <code><a href="reference/make_entry_workbook.html">make_entry_workbook()</a></code> (data entry workbook with validation)</li>
 <li>2 coding helpers: <code><a href="reference/extract_codings.html">extract_codings()</a></code> (codes in a coding row) and <code><a href="reference/extract_codings_long.html">extract_codings_long()</a></code> (codebook in long format, converts data variables to factors)</li>
+<li>
+<code><a href="reference/get_git_commits.html">get_git_commits()</a></code> — non-Excel helper for consulting documentation</li>
 <li>Internal helper <code>.read_check_area()</code> (do not export)</li>
 </ul></div>
 <div class="section level2">
@@ -113,6 +117,10 @@
 <li>
 <code><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind()</a></code> on zero-length vectors can produce unexpected results — guard empty selections explicitly (see <code><a href="reference/extract_codings_long.html">extract_codings_long()</a></code>)</li>
 <li>dplyr verbs fail on tibbles with <code>""</code> names from <code>.name_repair = "minimal"</code> — use base subsetting in that case</li>
+<li>
+<code>.Rbuildignore</code> patterns are unanchored Perl regexes for roxygen2’s file listing: a pattern like <code>.git</code> also excludes any file whose path contains e.g. <code>_git</code> (this once hid <code>R/get_git_commits.R</code> from roxygenise and the build). Always anchor patterns with <code>^</code>/<code>$</code>
+</li>
+<li>R code must be ASCII-only (<code>R CMD check</code> warning otherwise); use English messages or <code>\uxxxx</code> escapes</li>
 </ul></div>
 </div>
 

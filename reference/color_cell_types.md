@@ -13,7 +13,7 @@ color_cell_types(file, sheet = 1)
 
 - file:
 
-  Path to an .xlsx or .xlsm workbook.
+  Path to an .xlsx workbook.
 
 - sheet:
 
@@ -36,3 +36,14 @@ same file replace its \_colored copy.
 | Logical (TRUE or FALSE)        | Aa Mint                           |
 | Excel error                    | Aa Coral                          |
 | Formula without a saved result | Aa Light gray                     |
+
+## Examples
+
+``` r
+file <- system.file("extdata", "import_beispiel.xlsx",
+                    package = "prepexcelb4R")
+tmp <- file.path(tempdir(), "import_beispiel.xlsx")
+file.copy(file, tmp)
+#> [1] TRUE
+color_cell_types(tmp, "Tabelle1")
+```

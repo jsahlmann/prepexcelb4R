@@ -38,10 +38,10 @@ prepexcelb4R::check_all(my_file)
 #> Invalid variable names: 0
 #> Duplicate variable names: 0
 #> Variables with more than one data type: 0
-#>   ok not_ok          check action
-#> 2 OK          Merged cells   None
-#> 3 OK        Variable names   None
-#> 4 OK        Multiple types   None
+#>   Ok Not_Ok          Check Action
+#> 1 OK          Merged cells   None
+#> 2 OK        Variable names   None
+#> 3 OK        Multiple types   None
 ```
 
 Those checks which show a suspect result, can be examined with the

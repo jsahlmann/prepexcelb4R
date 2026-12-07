@@ -53,7 +53,7 @@ of their saved result, or a separate fill when there is no saved result.</p>
 
 
 <dl><dt id="arg-file">file<a class="anchor" aria-label="anchor" href="#arg-file"></a></dt>
-<dd><p>Path to an .xlsx or .xlsm workbook.</p></dd>
+<dd><p>Path to an .xlsx workbook.</p></dd>
 
 
 <dt id="arg-sheet">sheet<a class="anchor" aria-label="anchor" href="#arg-sheet"></a></dt>
@@ -70,6 +70,16 @@ of their saved result, or a separate fill when there is no saved result.</p>
 
 <table class="table table"><tr><td><strong>Cell content</strong></td><td><strong>Appearance</strong></td></tr><tr><td>Header</td><td><span style="background-color:#243B53;color:#FFFFFF;padding:0 0.4em;font-weight:bold;">Aa</span> Dark navy with bold white text</td></tr><tr><td>Text</td><td><span style="background-color:#FFE0A3;color:#17212B;padding:0 0.4em;">Aa</span> Pale amber</td></tr><tr><td>Number</td><td><span style="background-color:#ACDCF3;color:#17212B;padding:0 0.4em;">Aa</span> Light blue</td></tr><tr><td>Excel date or date-time</td><td><span style="background-color:#D8C6ED;color:#17212B;padding:0 0.4em;">Aa</span> Lavender</td></tr><tr><td>Logical (TRUE or FALSE)</td><td><span style="background-color:#A6DEC9;color:#17212B;padding:0 0.4em;">Aa</span> Mint</td></tr><tr><td>Excel error</td><td><span style="background-color:#F19C85;color:#17212B;padding:0 0.4em;">Aa</span> Coral</td></tr><tr><td>Formula without a saved result</td><td><span style="background-color:#D9DDE2;color:#17212B;padding:0 0.4em;">Aa</span> Light gray</td></tr></table></div>
 
+    <div class="section level2">
+    <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">file</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"extdata"</span>, <span class="st">"import_beispiel.xlsx"</span>,</span></span>
+<span class="r-in"><span>                    package <span class="op">=</span> <span class="st">"prepexcelb4R"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">tmp</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir</a></span><span class="op">(</span><span class="op">)</span>, <span class="st">"import_beispiel.xlsx"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/files.html" class="external-link">file.copy</a></span><span class="op">(</span><span class="va">file</span>, <span class="va">tmp</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] TRUE</span>
+<span class="r-in"><span><span class="fu">color_cell_types</span><span class="op">(</span><span class="va">tmp</span>, <span class="st">"Tabelle1"</span><span class="op">)</span></span></span>
+</code></pre></div>
+    </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>
 
