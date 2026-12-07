@@ -366,6 +366,9 @@ Microsoft and Excel are registered trademarks of Microsoft Corporation.
   : Extract variable codings from an Excel file
 - [`extract_codings_long()`](https://jsahlmann.github.io/prepexcelb4R/reference/extract_codings_long.md)
   : Extract codings in long format and convert variables to factors
+- [`make_entry_workbook()`](https://jsahlmann.github.io/prepexcelb4R/reference/make_entry_workbook.md)
+  : Generate Excel spreadsheet from codebook for data entry with
+  constraints.
 
 # Articles
 
@@ -373,5 +376,7 @@ Microsoft and Excel are registered trademarks of Microsoft Corporation.
 
 - [Checking an Excel spreadsheet -
   Workflow](https://jsahlmann.github.io/prepexcelb4R/articles/Checking_an_Excel_spreadsheet_Workflow.md):
+- [Create an Excel data-entry workbook from a
+  codebook](https://jsahlmann.github.io/prepexcelb4R/articles/Create_Excel_Spreadsheet_for_Data_Entry.md):
 - [Worksheet: Reading an Excel
   Table](https://jsahlmann.github.io/prepexcelb4R/articles/prepexcelb4R.md):

@@ -38,3 +38,6 @@
   : Extract variable codings from an Excel file
 - [`extract_codings_long()`](https://jsahlmann.github.io/prepexcelb4R/reference/extract_codings_long.md)
   : Extract codings in long format and convert variables to factors
+- [`make_entry_workbook()`](https://jsahlmann.github.io/prepexcelb4R/reference/make_entry_workbook.md)
+  : Generate Excel spreadsheet from codebook for data entry with
+  constraints.
