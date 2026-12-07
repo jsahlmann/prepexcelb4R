@@ -92,15 +92,20 @@ important checks.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span></span>
 <span><span class="fu">prepexcelb4R</span><span class="fu">::</span><span class="fu"><a href="../reference/check_all.html">check_all</a></span><span class="op">(</span><span class="va">my_file</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Merged cell ranges: 0</span></span>
-<span><span class="co">#&gt; Merges in the variable row: 0</span></span>
-<span><span class="co">#&gt; Invalid variable names: 0</span></span>
-<span><span class="co">#&gt; Duplicate variable names: 0</span></span>
-<span><span class="co">#&gt; Variables with more than one data type: 0</span></span>
-<span><span class="co">#&gt;   Ok Not_Ok          Check Action</span></span>
-<span><span class="co">#&gt; 1 OK          Merged cells   None</span></span>
-<span><span class="co">#&gt; 2 OK        Variable names   None</span></span>
-<span><span class="co">#&gt; 3 OK        Multiple types   None</span></span></code></pre></div>
+<span><span class="co">#&gt;    Ok Not_Ok Review                    Check Action</span></span>
+<span><span class="co">#&gt; 1  OK                           Merged cells   None</span></span>
+<span><span class="co">#&gt; 2  OK                         Variable names   None</span></span>
+<span><span class="co">#&gt; 3  OK                             Empty rows   None</span></span>
+<span><span class="co">#&gt; 4  OK                          Empty columns   None</span></span>
+<span><span class="co">#&gt; 5  OK                         Multiple types   None</span></span>
+<span><span class="co">#&gt; 6  OK                     Excel error values   None</span></span>
+<span><span class="co">#&gt; 7  OK               Numbers or dates as text   None</span></span>
+<span><span class="co">#&gt; 8  OK                          Leading zeros   None</span></span>
+<span><span class="co">#&gt; 9  OK                             Whitespace   None</span></span>
+<span><span class="co">#&gt; 10 OK                            Line breaks   None</span></span>
+<span><span class="co">#&gt; 11 OK                               Comments   None</span></span>
+<span><span class="co">#&gt; 12 OK                      Background colors   None</span></span>
+<span><span class="co">#&gt; 13 OK                            Font colors   None</span></span></code></pre></div>
 <p>Those checks which show a suspect result, can be examined with the
 following checks.</p>
 </div>

@@ -33,15 +33,20 @@ checks.
 
 
 prepexcelb4R::check_all(my_file)
-#> Merged cell ranges: 0
-#> Merges in the variable row: 0
-#> Invalid variable names: 0
-#> Duplicate variable names: 0
-#> Variables with more than one data type: 0
-#>   Ok Not_Ok          Check Action
-#> 1 OK          Merged cells   None
-#> 2 OK        Variable names   None
-#> 3 OK        Multiple types   None
+#>    Ok Not_Ok Review                    Check Action
+#> 1  OK                           Merged cells   None
+#> 2  OK                         Variable names   None
+#> 3  OK                             Empty rows   None
+#> 4  OK                          Empty columns   None
+#> 5  OK                         Multiple types   None
+#> 6  OK                     Excel error values   None
+#> 7  OK               Numbers or dates as text   None
+#> 8  OK                          Leading zeros   None
+#> 9  OK                             Whitespace   None
+#> 10 OK                            Line breaks   None
+#> 11 OK                               Comments   None
+#> 12 OK                      Background colors   None
+#> 13 OK                            Font colors   None
 ```
 
 Those checks which show a suspect result, can be examined with the

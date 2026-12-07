@@ -249,7 +249,9 @@
 <div class="section level2">
 <h2 id="combined-checklist">Combined checklist<a class="anchor" aria-label="anchor" href="#combined-checklist"></a>
 </h2>
-<p><code><a href="reference/check_all.html">check_all()</a></code> performs the checks for merged cells, variable names, and multiple data types in one run. The result is a checklist with one row per check and the columns <code>Ok</code>, <code>Not_Ok</code>, <code>Check</code>, and <code>Action</code>.</p>
+<p><code><a href="reference/check_all.html">check_all()</a></code> performs all 13 checks in one run. The result is a checklist with one row per check and the columns <code>Ok</code>, <code>Not_Ok</code>, <code>Review</code>, <code>Check</code>, and <code>Action</code>; exactly one status column is filled per row.</p>
+<p>Checks whose findings break the import or corrupt the data are marked <code>Not OK</code>: merged cells, invalid or duplicate variable names, empty rows, empty columns, multiple data types per column, Excel error values, and line breaks within cells.</p>
+<p>Checks whose findings may be intentional are marked <code>Review</code>: numbers or dates as text, leading zeros, whitespace, comments, background colors, and font colors (black does not count). The checklist gives a global signal per check without the details; run the individual check functions to see the details.</p>
 <div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/check_all.html">check_all</a></span><span class="op">(</span><span class="va">file</span>, <span class="va">sheet</span>, variable_row <span class="op">=</span> <span class="fl">1</span>, data_start_row <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></code></pre></div>
 </div>

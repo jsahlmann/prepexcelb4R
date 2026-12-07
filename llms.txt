@@ -315,9 +315,20 @@ extract_codings_long(data, file, sheet, separator = "->")
 ## Combined checklist
 
 [`check_all()`](https://jsahlmann.github.io/prepexcelb4R/reference/check_all.md)
-performs the checks for merged cells, variable names, and multiple data
-types in one run. The result is a checklist with one row per check and
-the columns `Ok`, `Not_Ok`, `Check`, and `Action`.
+performs all 13 checks in one run. The result is a checklist with one
+row per check and the columns `Ok`, `Not_Ok`, `Review`, `Check`, and
+`Action`; exactly one status column is filled per row.
+
+Checks whose findings break the import or corrupt the data are marked
+`Not OK`: merged cells, invalid or duplicate variable names, empty rows,
+empty columns, multiple data types per column, Excel error values, and
+line breaks within cells.
+
+Checks whose findings may be intentional are marked `Review`: numbers or
+dates as text, leading zeros, whitespace, comments, background colors,
+and font colors (black does not count). The checklist gives a global
+signal per check without the details; run the individual check functions
+to see the details.
 
 ``` r
 
@@ -400,7 +411,7 @@ Microsoft and Excel are registered trademarks of Microsoft Corporation.
 ## All functions
 
 - [`check_all()`](https://jsahlmann.github.io/prepexcelb4R/reference/check_all.md)
-  : Perform several checks and return a checklist with the results
+  : Perform all checks and return a checklist with the results
 - [`check_background_colors()`](https://jsahlmann.github.io/prepexcelb4R/reference/check_background_colors.md)
   : Find cells with deviating background fill
 - [`check_comments()`](https://jsahlmann.github.io/prepexcelb4R/reference/check_comments.md)

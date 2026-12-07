@@ -3,7 +3,7 @@
 ## All functions
 
 - [`check_all()`](https://jsahlmann.github.io/prepexcelb4R/reference/check_all.md)
-  : Perform several checks and return a checklist with the results
+  : Perform all checks and return a checklist with the results
 - [`check_background_colors()`](https://jsahlmann.github.io/prepexcelb4R/reference/check_background_colors.md)
   : Find cells with deviating background fill
 - [`check_comments()`](https://jsahlmann.github.io/prepexcelb4R/reference/check_comments.md)

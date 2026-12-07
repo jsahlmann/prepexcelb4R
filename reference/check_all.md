@@ -1,6 +1,6 @@
-# Perform several checks and return a checklist with the results
+# Perform all checks and return a checklist with the results
 
-Performs:
+Performs all available checks and returns one row per check:
 
 ## Usage
 
@@ -29,12 +29,21 @@ check_all(file, sheet = 1, variable_row = 1, data_start_row = 2)
 ## Value
 
 A data frame with one row per check and the columns \`Ok\`, \`Not_Ok\`,
-\`Check\`, and \`Action\`.
+\`Review\`, \`Check\`, and \`Action\`. Exactly one of \`Ok\`,
+\`Not_Ok\`, and \`Review\` is filled per row.
 
 ## Details
 
-\- Check for merged cells - Check for valid variable names - Check for
-multiple data types per column
+\- Merged cells - Variable names - Empty rows - Empty columns - Multiple
+data types per column - Excel error values - Numbers or dates as text -
+Leading zeros - Whitespace - Line breaks - Comments - Background
+colors - Font colors
+
+Checks whose findings break the import or corrupt the data are marked
+\`Not OK\`. Checks whose findings may be intentional, such as leading
+zeros in identifiers or explanatory comments, are marked \`Review\`. The
+checklist gives a global signal per check without the details; run the
+individual check functions to see the details.
 
 ## Examples
 
@@ -42,13 +51,18 @@ multiple data types per column
 file <- system.file("extdata", "import_beispiel_doppelte_spalte.xlsx",
                     package = "prepexcelb4R")
 check_all(file, "Tabelle1")
-#> Merged cell ranges: 0
-#> Merges in the variable row: 0
-#> Invalid variable names: 0
-#> Duplicate variable names: 1
-#> Variables with more than one data type: 0
-#>   Ok Not_Ok          Check                 Action
-#> 1 OK          Merged cells                   None
-#> 2    Not OK Variable names Repair variable names.
-#> 3 OK        Multiple types                   None
+#>    Ok Not_Ok Review                    Check                 Action
+#> 1  OK                           Merged cells                   None
+#> 2     Not OK                  Variable names Repair variable names.
+#> 3  OK                             Empty rows                   None
+#> 4  OK                          Empty columns                   None
+#> 5  OK                         Multiple types                   None
+#> 6  OK                     Excel error values                   None
+#> 7  OK               Numbers or dates as text                   None
+#> 8  OK                          Leading zeros                   None
+#> 9  OK                             Whitespace                   None
+#> 10 OK                            Line breaks                   None
+#> 11 OK                               Comments                   None
+#> 12 OK                      Background colors                   None
+#> 13 OK                            Font colors                   None
 ```
