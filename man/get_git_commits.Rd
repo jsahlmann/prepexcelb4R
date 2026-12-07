@@ -4,15 +4,15 @@
 \alias{get_git_commits}
 \title{Search all git repos recursively in a specified path and return the history}
 \usage{
-get_git_commits(startpfad, startdatum)
+get_git_commits(start_path, start_date)
 }
 \arguments{
-\item{startpfad}{Start path for searching}
+\item{start_path}{Start path for searching}
 
-\item{startdatum}{Start date for searching}
+\item{start_date}{Start date for searching}
 }
 \value{
-Data frame with the variables "repository", "commit", "autor", "email", "datum", "betreff"
+Data frame with the variables "repository", "commit", "author", "email", "date", "subject"
 }
 \description{
 Search all git repos recursively in a specified path and return the history
@@ -32,7 +32,7 @@ if (nzchar(Sys.which("git"))) {
                    "commit", "-m", shQuote("First commit")),
                    stdout = TRUE, stderr = TRUE))
  commits <- get_git_commits(repo, "2000-01-01")
- commits[, c("autor", "datum", "betreff")]
+ commits[, c("author", "date", "subject")]
  unlink(repo, recursive = TRUE)
 }
 }

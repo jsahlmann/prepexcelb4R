@@ -13,9 +13,7 @@ helper functions to extract variable codings from Excel codebooks.
 - 2 coding helpers: `extract_codings()` (codes in a coding row) and
   `extract_codings_long()` (codebook in long format, converts data
   variables to factors)
-- `get_git_commits()` — non-Excel helper for consulting documentation;
-  parameters (`startpfad`, `startdatum`) and output columns (`autor`,
-  `datum`, `betreff`) are still German (translation pending)
+- `get_git_commits()` — non-Excel helper for consulting documentation
 - Internal helper `.read_check_area()` (do not export)
 
 ## Environment

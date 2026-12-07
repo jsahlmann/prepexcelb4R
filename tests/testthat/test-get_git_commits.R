@@ -18,10 +18,10 @@ test_that("get_git_commits reads commits from a repository", {
 
   res <- get_git_commits(repo, "2000-01-01")
   expect_equal(nrow(res), 1)
-  expect_named(res, c("repository", "commit", "autor", "email",
-                      "datum", "betreff"))
-  expect_equal(res$betreff, "First commit")
-  expect_equal(res$autor, "Tester")
+  expect_named(res, c("repository", "commit", "author", "email",
+                      "date", "subject"))
+  expect_equal(res$subject, "First commit")
+  expect_equal(res$author, "Tester")
   expect_match(res$commit, "^[0-9a-f]{40}$")
 })
 
@@ -33,6 +33,6 @@ test_that("get_git_commits warns and returns an empty frame without repositories
   expect_warning(res <- get_git_commits(empty_dir, "2026-01-01"),
                  "No git repositories were found")
   expect_equal(nrow(res), 0)
-  expect_named(res, c("repository", "commit", "autor", "email",
-                      "datum", "betreff"))
+  expect_named(res, c("repository", "commit", "author", "email",
+                      "date", "subject"))
 })

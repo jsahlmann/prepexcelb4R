@@ -257,7 +257,7 @@ make_entry_workbook(codebook, file, n_entries = 1000, overwrite = FALSE,
 `get_git_commits()` is a helper for consulting cases: it searches a folder recursively for git repositories and returns the commit history since a start date. It is not an Excel check.
 
 ```r
-get_git_commits(startpfad, startdatum)
+get_git_commits(start_path, start_date)
 ```
 
 # Notes on usage
