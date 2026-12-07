@@ -24,10 +24,11 @@ make_entry_workbook(
 
 \item{key}{Set of variables which make a row unique.}
 
-\item{date_order}{Order}
+\item{date_order}{List of variable pairs (earlier, later) whose order
+is checked in the Data sheet.}
 }
 \value{
-File name
+Invisibly, the path of the created workbook.
 }
 \description{
 One codebook row per field. Bounds are inclusive and use "low to high".
@@ -38,4 +39,17 @@ required accepts TRUE/FALSE, yes/no or 1/0; blank or absent means optional.
 key is one single or composite key. Each date_order pair is (earlier, later).
 In Data, highlighted cells indicate a missing required value, duplicate complete
 key, or reversed pair. An empty row is unused. Fix flagged cells before export.
+}
+\examples{
+codebook <- data.frame(
+  variablename = c("USUBJID", "SEX", "WEIGHT", "VISIT"),
+  `cell type` = c("id", "category", "decimal", "date"),
+  coding = c("", "1=male; 2=female", "", ""),
+  range = c("5", "", "40 to 120", "2020-01-01 to 2030-12-31"),
+  required = c(TRUE, TRUE, FALSE, TRUE),
+  check.names = FALSE
+)
+out <- file.path(tempdir(), "entry_workbook.xlsx")
+make_entry_workbook(codebook, out, n_entries = 100, key = "USUBJID")
+unlink(out)
 }

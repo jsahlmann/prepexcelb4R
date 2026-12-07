@@ -3,28 +3,46 @@
 #' @param startpfad Start path for searching
 #' @param startdatum Start date for searching
 #'
-#' @returns Data frame with the variables "repository", "commit", "autor", "email", "datum", "betreff"
+#' @return Data frame with the variables "repository", "commit", "autor", "email", "datum", "betreff"
+#' @examples
+#' if (nzchar(Sys.which("git"))) {
+#'  repo <- file.path(tempdir(), "demo_repo")
+#'  dir.create(repo)
+#'  invisible(system2("git", c("-C", shQuote(repo), "init"),
+#'                    stdout = TRUE, stderr = TRUE))
+#'  writeLines("demo", file.path(repo, "demo.txt"))
+#'  invisible(system2("git", c("-C", shQuote(repo), "add", "demo.txt"),
+#'                    stdout = TRUE, stderr = TRUE))
+#'  invisible(system2("git", c("-C", shQuote(repo),
+#'                    "-c", "user.name=Tester",
+#'                    "-c", "user.email=tester@example.com",
+#'                    "commit", "-m", shQuote("First commit")),
+#'                    stdout = TRUE, stderr = TRUE))
+#'  commits <- get_git_commits(repo, "2000-01-01")
+#'  commits[, c("autor", "datum", "betreff")]
+#'  unlink(repo, recursive = TRUE)
+#' }
 #' @export
 #'
 get_git_commits <- function(startpfad, startdatum) {
- # Eingaben prüfen
+ # Validate the inputs.
  if (!dir.exists(startpfad)) {
-  stop("Der Startpfad existiert nicht: ", startpfad)
+  stop("The start path does not exist: ", startpfad)
  }
 
  startdatum <- as.Date(startdatum)
 
  if (is.na(startdatum)) {
-  stop("Das Startdatum muss in ein Datum umwandelbar sein, z. B. '2026-01-01'.")
+  stop("The start date must be convertible to a date, e.g. '2026-01-01'.")
  }
 
  if (Sys.which("git") == "") {
-  stop("Git wurde nicht gefunden oder ist nicht im PATH verfügbar.")
+  stop("Git was not found or is not available in the PATH.")
  }
 
  startpfad <- normalizePath(startpfad, winslash = "/", mustWork = TRUE)
 
- # Rekursive Suche, wobei interne .git-Verzeichnisse übersprungen werden
+ # Recursive search, skipping internal .git directories.
  finde_repositories <- function(pfad) {
   warteschlange <- pfad
   besucht <- character()
@@ -46,7 +64,7 @@ get_git_commits <- function(startpfad, startdatum) {
 
    besucht <- c(besucht, aktueller_pfad)
 
-   # .git kann ein Verzeichnis oder, z. B. bei Worktrees, eine Datei sein
+   # .git can be a directory or, e.g. for worktrees, a file.
    if (file.exists(file.path(aktueller_pfad, ".git"))) {
     repositories <- c(repositories, aktueller_pfad)
    }
@@ -78,16 +96,23 @@ get_git_commits <- function(startpfad, startdatum) {
  repositories <- finde_repositories(startpfad)
 
  if (length(repositories) == 0L) {
-  warning("Unterhalb des Startpfads wurden keine Git-Repositories gefunden.")
-  return(data.frame())
+  warning("No git repositories were found below the start path.")
+  return(data.frame(
+   repository = character(),
+   commit = character(),
+   autor = character(),
+   email = character(),
+   datum = character(),
+   betreff = character()
+  ))
  }
 
  format_string <- paste(
-  "%H",  # vollständiger Commit-Hash
-  "%an", # Name des Autors
-  "%ae", # E-Mail des Autors
-  "%aI", # Autorendatum im ISO-Format
-  "%s",  # Betreffzeile
+  "%H",  # full commit hash
+  "%an", # author name
+  "%ae", # author email
+  "%aI", # author date in ISO format
+  "%s",  # subject line
   sep = "%x1f"
  )
 
@@ -115,7 +140,7 @@ get_git_commits <- function(startpfad, startdatum) {
    fehlermeldung <- readLines(fehlerdatei, warn = FALSE)
 
    warning(
-    "Git-Log konnte für ", repository, " nicht gelesen werden: ",
+    "Git log could not be read for ", repository, ": ",
     paste(fehlermeldung, collapse = " ")
    )
 
@@ -131,7 +156,7 @@ get_git_commits <- function(startpfad, startdatum) {
   gueltig <- lengths(teile) == 5L
 
   if (!all(gueltig)) {
-   warning("Einige Commits konnten in ", repository, " nicht ausgewertet werden.")
+   warning("Some commits could not be parsed in ", repository, ".")
    teile <- teile[gueltig]
   }
 
@@ -139,15 +164,15 @@ get_git_commits <- function(startpfad, startdatum) {
    return(NULL)
   }
 
-  matrix <- do.call(rbind, teile)
+  mat <- do.call(rbind, teile)
 
   data.frame(
    repository = repository,
-   commit      = matrix[, 1L],
-   autor       = matrix[, 2L],
-   email       = matrix[, 3L],
-   datum       = matrix[, 4L],
-   betreff     = matrix[, 5L],
+   commit      = mat[, 1L],
+   autor       = mat[, 2L],
+   email       = mat[, 3L],
+   datum       = mat[, 4L],
+   betreff     = mat[, 5L],
    stringsAsFactors = FALSE
   )
  }
@@ -170,10 +195,3 @@ get_git_commits <- function(startpfad, startdatum) {
  rownames(ergebnis) <- NULL
  ergebnis
 }
-
- commits <- get_git_commits(
-  startpfad = "C:/Users/sahlmann/Documents/beratung/4973_wesseler",
-  startdatum = "2026-01-01"
- )
-#
-# print(commits)

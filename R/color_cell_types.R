@@ -15,16 +15,23 @@
 #' }
 #'
 #'
-#' @param file Path to an .xlsx or .xlsm workbook.
+#' @param file Path to an .xlsx workbook.
 #' @param sheet One worksheet name or one-based worksheet position.
 #' @return Invisibly, the absolute path of the new workbook. Repeated calls
 #'   for the same file replace its _colored copy.
+#' @examples
+#' file <- system.file("extdata", "import_beispiel.xlsx",
+#'                     package = "prepexcelb4R")
+#' tmp <- file.path(tempdir(), "import_beispiel.xlsx")
+#' file.copy(file, tmp)
+#' color_cell_types(tmp, "Tabelle1")
 #' @export
 color_cell_types <- function(file, sheet = 1) {
   file <- normalizePath(file, winslash = "/", mustWork = TRUE)
   ext <- tools::file_ext(file)
-  if (!tolower(ext) %in% c("xlsx", "xlsm")) {
-    stop("Please supply an .xlsx or .xlsm workbook.")
+  if (!tolower(ext) %in% c("xlsx")) {
+    stop("Please supply an .xlsx workbook. .xlsm is not supported ",
+         "because the colored copy would lose its macros.")
   }
 
   sheets <- tidyxl::xlsx_sheet_names(file)

@@ -2,7 +2,7 @@
 % Please edit documentation in R/check_contents.R
 \name{check_contents}
 \alias{check_contents}
-\title{Displays the contents of an Excel file}
+\title{Display the contents of an Excel file}
 \usage{
 check_contents(file)
 }
@@ -11,9 +11,17 @@ check_contents(file)
 }
 \value{
 A data frame with one row per sheet and the columns
-  `sheet`, `sheetnumber`,`path`, `filename`, `colnum`,
-  `rownum`, `upperleft`, and `lowerright`.
+  `Sheet`, `Sheet_Number`, `Path`, `File_Name`, `Column_Count`,
+  `Row_Count`, `Upper_Left`, and `Lower_Right`.
 }
 \description{
-Displays the contents of an Excel file
+Shows, for every sheet of the workbook, the number of used columns
+and rows as well as the upper left and lower right used cells.
+Values and formulas count as used, including formulas that display
+an empty string.
+}
+\examples{
+file <- system.file("extdata", "import_beispiel.xlsx",
+                    package = "prepexcelb4R")
+check_contents(file)
 }

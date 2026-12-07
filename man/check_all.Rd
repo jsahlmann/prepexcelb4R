@@ -16,8 +16,8 @@ check_all(file, sheet = 1, variable_row = 1, data_start_row = 2)
 \item{data_start_row}{First data row.}
 }
 \value{
-A data frame with one row per check and the columns
-  `ok`, `not_ok`, `check`, and `action`.
+A data frame with one row per check and the columns `Ok`,
+  `Not_Ok`, `Check`, and `Action`.
 }
 \description{
 Performs:
@@ -31,5 +31,4 @@ Performs:
 file <- system.file("extdata", "import_beispiel_doppelte_spalte.xlsx",
                     package = "prepexcelb4R")
 check_all(file, "Tabelle1")
-
 }

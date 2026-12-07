@@ -7,9 +7,15 @@ problems in Excel files before the data are imported into R, plus
 helper functions to extract variable codings from Excel codebooks.
 
 - 13 check functions (`check_*`) that inspect Excel files
+- `check_all()` (combined checklist), `check_contents()` (workbook
+  overview), `color_cell_types()` (colored copy by data type),
+  `make_entry_workbook()` (data entry workbook with validation)
 - 2 coding helpers: `extract_codings()` (codes in a coding row) and
   `extract_codings_long()` (codebook in long format, converts data
   variables to factors)
+- `get_git_commits()` — non-Excel helper for consulting documentation;
+  parameters (`startpfad`, `startdatum`) and output columns (`autor`,
+  `datum`, `betreff`) are still German (translation pending)
 - Internal helper `.read_check_area()` (do not export)
 
 ## Environment
@@ -84,3 +90,9 @@ copied). Ask the user to close Excel before building.
   guard empty selections explicitly (see `extract_codings_long()`)
 - dplyr verbs fail on tibbles with `""` names from
   `.name_repair = "minimal"` — use base subsetting in that case
+- `.Rbuildignore` patterns are unanchored Perl regexes for roxygen2's
+  file listing: a pattern like `.git` also excludes any file whose
+  path contains e.g. `_git` (this once hid `R/get_git_commits.R` from
+  roxygenise and the build). Always anchor patterns with `^`/`$`
+- R code must be ASCII-only (`R CMD check` warning otherwise); use
+  English messages or `\uxxxx` escapes

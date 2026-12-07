@@ -7,7 +7,7 @@
 color_cell_types(file, sheet = 1)
 }
 \arguments{
-\item{file}{Path to an .xlsx or .xlsm workbook.}
+\item{file}{Path to an .xlsx workbook.}
 
 \item{sheet}{One worksheet name or one-based worksheet position.}
 }
@@ -30,4 +30,11 @@ of their saved result, or a separate fill when there is no saved result.
   Excel error \tab \if{html}{\out{<span style="background-color:#F19C85;color:#17212B;padding:0 0.4em;">Aa</span> }}Coral \cr
   Formula without a saved result \tab \if{html}{\out{<span style="background-color:#D9DDE2;color:#17212B;padding:0 0.4em;">Aa</span> }}Light gray
 }
+}
+\examples{
+file <- system.file("extdata", "import_beispiel.xlsx",
+                    package = "prepexcelb4R")
+tmp <- file.path(tempdir(), "import_beispiel.xlsx")
+file.copy(file, tmp)
+color_cell_types(tmp, "Tabelle1")
 }

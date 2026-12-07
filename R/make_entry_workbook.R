@@ -14,9 +14,23 @@
 #' @param n_entries Number of expected entries (rows) for data entry.
 #' @param overwrite Overwrite existing file.
 #' @param key Set of variables which make a row unique.
-#' @param date_order Order
+#' @param date_order List of variable pairs (earlier, later) whose order
+#'   is checked in the Data sheet.
 #'
-#' @returns File name
+#' @return Invisibly, the path of the created workbook.
+#' @examples
+#' codebook <- data.frame(
+#'   variablename = c("USUBJID", "SEX", "WEIGHT", "VISIT"),
+#'   `cell type` = c("id", "category", "decimal", "date"),
+#'   coding = c("", "1=male; 2=female", "", ""),
+#'   range = c("5", "", "40 to 120", "2020-01-01 to 2030-12-31"),
+#'   required = c(TRUE, TRUE, FALSE, TRUE),
+#'   check.names = FALSE
+#' )
+#' out <- file.path(tempdir(), "entry_workbook.xlsx")
+#' make_entry_workbook(codebook, out, n_entries = 100, key = "USUBJID")
+#' unlink(out)
+#' @importFrom utils tail
 #' @export
 #'
 make_entry_workbook <- function(codebook, file, n_entries = 1000L,
@@ -81,11 +95,11 @@ make_entry_workbook <- function(codebook, file, n_entries = 1000L,
     }, numeric(1))
   }
   bounds_for <- function(kind, spec) {
-    lengths <- kind %in% c("id", "text")
-    if (lengths && spec == "") return(c(0, 32767))
+    is_text <- kind %in% c("id", "text")
+    if (is_text && spec == "") return(c(0, 32767))
     if (kind == "time" && spec == "") spec <- "00:00:00 to 23:59:59"
     parts <- strsplit(spec, "[[:space:]]+to[[:space:]]+")[[1]]
-    if (lengths && length(parts) == 1) parts <- rep(parts, 2)
+    if (is_text && length(parts) == 1) parts <- rep(parts, 2)
     if (length(parts) != 2 || any(!nzchar(parts))) stop("Expected an inclusive range.")
     bounds <- switch(kind,
       date = date_number(parts),
@@ -97,8 +111,8 @@ make_entry_workbook <- function(codebook, file, n_entries = 1000L,
       suppressWarnings(as.numeric(parts))
     )
     if (any(!is.finite(bounds)) || bounds[1] > bounds[2]) stop("Invalid or reversed bounds.")
-    if ((lengths || kind == "integer") && any(bounds != trunc(bounds))) stop("Use integer bounds.")
-    if (lengths && (bounds[1] < 0 || bounds[2] > 32767)) stop("Invalid character count.")
+    if ((is_text || kind == "integer") && any(bounds != trunc(bounds))) stop("Use integer bounds.")
+    if (is_text && (bounds[1] < 0 || bounds[2] > 32767)) stop("Invalid character count.")
     bounds
   }
   codes_for <- function(spec, kind) {

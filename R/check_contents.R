@@ -1,11 +1,20 @@
-#' Displays the contents of an Excel file
+#' Display the contents of an Excel file
+#'
+#' Shows, for every sheet of the workbook, the number of used columns
+#' and rows as well as the upper left and lower right used cells.
+#' Values and formulas count as used, including formulas that display
+#' an empty string.
 #'
 #' @param file Path to the Excel file.
 #'
-#' @returns A data frame with one row per sheet and the columns
-#'   `sheet`, `sheetnumber`,`path`, `filename`, `colnum`,
-#'   `rownum`, `upperleft`, and `lowerright`.
+#' @return A data frame with one row per sheet and the columns
+#'   `Sheet`, `Sheet_Number`, `Path`, `File_Name`, `Column_Count`,
+#'   `Row_Count`, `Upper_Left`, and `Lower_Right`.
 #'
+#' @examples
+#' file <- system.file("extdata", "import_beispiel.xlsx",
+#'                     package = "prepexcelb4R")
+#' check_contents(file)
 #' @export
 check_contents <- function(file) {
  file <- normalizePath(file, winslash = "/", mustWork = TRUE)
@@ -16,33 +25,28 @@ check_contents <- function(file) {
  used <- cells[!cells$is_blank | !is.na(cells$formula), ]
 
  result <- data.frame(
-  sheet      = sheets,
-  sheetnumber = seq_along(sheets),
-  path       = rep(dirname(file), length(sheets)),
-  filename   = rep(basename(file), length(sheets)),
-  colnum     = integer(length(sheets)),
-  rownum     = integer(length(sheets)),
-  upperleft  = rep(NA_character_, length(sheets)),
-  lowerright = rep(NA_character_, length(sheets)),
-  row.names  = sheets,
+  Sheet = sheets,
+  Sheet_Number = seq_along(sheets),
+  Path = rep(dirname(file), length(sheets)),
+  File_Name = rep(basename(file), length(sheets)),
+  Column_Count = integer(length(sheets)),
+  Row_Count = integer(length(sheets)),
+  Upper_Left = rep(NA_character_, length(sheets)),
+  Lower_Right = rep(NA_character_, length(sheets)),
   stringsAsFactors = FALSE
  )
 
- for (sheet in sheets) {
-  x <- used[used$sheet == sheet, ]
+ for (i in seq_along(sheets)) {
+  x <- used[used$sheet == sheets[i], ]
   if (nrow(x) == 0L) next
 
-  result[sheet, "colnum"] <- length(unique(x$col))
-  result[sheet, "rownum"] <- length(unique(x$row))
+  result[i, "Column_Count"] <- length(unique(x$col))
+  result[i, "Row_Count"] <- length(unique(x$row))
 
   x <- x[order(x$row, x$col), ]
-  result[sheet, "upperleft"]  <- x$address[1L]
-  result[sheet, "lowerright"] <- x$address[nrow(x)]
+  result[i, "Upper_Left"] <- x$address[1L]
+  result[i, "Lower_Right"] <- x$address[nrow(x)]
  }
 
  result
 }
-
-file <- file.path("inst", "extdata", "import_beispiel.xlsx")
-
-check_contents(file)
