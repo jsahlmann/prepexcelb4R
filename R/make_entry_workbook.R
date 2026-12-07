@@ -3,7 +3,9 @@
 #' One codebook row per field. Bounds are inclusive and use "low to high".
 #' category uses integer codes; category_text preserves text, including "01".
 #' id/text range is an optional character count (5 = exactly 5, 1 to 80 = interval).
-#' integer/decimal/date/datetime require bounds. time defaults to a whole day.
+#' integer/decimal/date/datetime require bounds; decimal bounds accept "." or
+#' "," as decimal separator. time defaults to a whole day. Dates and datetimes
+#' are displayed in ISO format (YYYY-MM-DD).
 #' required accepts TRUE/FALSE, yes/no or 1/0; blank or absent means optional.
 #' key is one single or composite key. Each date_order pair is (earlier, later).
 #' In Data, highlighted cells indicate a missing required value, duplicate complete
@@ -94,6 +96,11 @@ make_entry_workbook <- function(codebook, file, n_entries = 1000L,
       sum(as.numeric(parts) * c(3600, 60, 1)[seq_along(parts)]) / 86400
     }, numeric(1))
   }
+  # Numbers accept "." or "," as decimal separator; thousands
+  # separators are not supported.
+  number_bounds <- function(s) {
+    suppressWarnings(as.numeric(sub(",", ".", s)))
+  }
   bounds_for <- function(kind, spec) {
     is_text <- kind %in% c("id", "text")
     if (is_text && spec == "") return(c(0, 32767))
@@ -108,9 +115,11 @@ make_entry_workbook <- function(codebook, file, n_entries = 1000L,
         if (any(!grepl("^[^ ]+ [^ ]+$", parts))) stop("Use YYYY-MM-DD HH:MM[:SS].")
         date_number(sub(" .*", "", parts)) + clock_number(sub(".* ", "", parts))
       },
-      suppressWarnings(as.numeric(parts))
+      number_bounds(parts)
     )
-    if (any(!is.finite(bounds)) || bounds[1] > bounds[2]) stop("Invalid or reversed bounds.")
+    if (any(!is.finite(bounds)) || bounds[1] > bounds[2]) {
+      stop("Invalid or reversed bounds; use 'low to high', e.g. '0.5 to 1.5'.")
+    }
     if ((is_text || kind == "integer") && any(bounds != trunc(bounds))) stop("Use integer bounds.")
     if (is_text && (bounds[1] < 0 || bounds[2] > 32767)) stop("Invalid character count.")
     bounds
@@ -147,8 +156,8 @@ make_entry_workbook <- function(codebook, file, n_entries = 1000L,
     openxlsx::conditionalFormatting(wb, "Data", cols = j, rows = rows,
                                     type = "expression", rule = formula)
   }
-  formats <- c(id = "@", text = "@", category_text = "@", date = 'dd"."mm"."yyyy',
-               time = "hh:mm:ss", datetime = 'dd"."mm"."yyyy hh:mm:ss')
+  formats <- c(id = "@", text = "@", category_text = "@", date = 'yyyy"-"mm"-"dd',
+               time = "hh:mm:ss", datetime = 'yyyy"-"mm"-"dd hh:mm:ss')
   excel_type <- c(integer = "whole", decimal = "decimal", id = "textLength",
                   text = "textLength", date = "whole", time = "decimal", datetime = "decimal")
 

@@ -41,6 +41,30 @@ test_that("make_entry_workbook keeps padded category_text codes", {
   expect_true("02" %in% as.character(unlist(lists)))
 })
 
+test_that("make_entry_workbook displays dates in ISO format", {
+  codebook <- data.frame(
+    variablename = c("VISIT", "STAMP"),
+    `cell type` = c("date", "datetime"),
+    coding = c("", ""),
+    range = c("2020-01-01 to 2030-12-31",
+              "2020-01-01 00:00 to 2030-12-31 23:59"),
+    check.names = FALSE,
+    stringsAsFactors = FALSE
+  )
+  out <- file.path(tempdir(), "entry_iso.xlsx")
+  on.exit(unlink(out), add = TRUE)
+
+  make_entry_workbook(codebook, out, n_entries = 5)
+
+  wb <- openxlsx::loadWorkbook(out)
+  vals <- vapply(wb$styleObjects, function(s) {
+    paste(s$style$numFmt, collapse = " ")
+  }, character(1))
+  expect_true(any(grepl("yyyy&quot;-&quot;mm&quot;-&quot;dd", vals,
+                        fixed = TRUE)))
+  expect_false(any(grepl("&quot;.&quot;", vals, fixed = TRUE)))
+})
+
 test_that("make_entry_workbook validates inputs", {
   base <- data.frame(
     variablename = "A",
@@ -77,7 +101,14 @@ test_that("make_entry_workbook validates inputs", {
   comma <- base
   comma$`cell type` <- "decimal"
   comma$range <- "0,5 to 1,5"
-  expect_error(make_entry_workbook(comma, out), "Invalid or reversed bounds")
+  out_comma <- file.path(tempdir(), "entry_comma.xlsx")
+  on.exit(unlink(out_comma), add = TRUE)
+  expect_silent(make_entry_workbook(comma, out_comma))
+
+  mixed <- base
+  mixed$`cell type` <- "decimal"
+  mixed$range <- "1,000.5 to 2"
+  expect_error(make_entry_workbook(mixed, out), "Invalid or reversed bounds")
 
   expect_error(make_entry_workbook(base, out, key = "NOPE"), "key columns")
 

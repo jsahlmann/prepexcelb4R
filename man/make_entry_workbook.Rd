@@ -34,7 +34,9 @@ Invisibly, the path of the created workbook.
 One codebook row per field. Bounds are inclusive and use "low to high".
 category uses integer codes; category_text preserves text, including "01".
 id/text range is an optional character count (5 = exactly 5, 1 to 80 = interval).
-integer/decimal/date/datetime require bounds. time defaults to a whole day.
+integer/decimal/date/datetime require bounds; decimal bounds accept "." or
+"," as decimal separator. time defaults to a whole day. Dates and datetimes
+are displayed in ISO format (YYYY-MM-DD).
 required accepts TRUE/FALSE, yes/no or 1/0; blank or absent means optional.
 key is one single or composite key. Each date_order pair is (earlier, later).
 In Data, highlighted cells indicate a missing required value, duplicate complete

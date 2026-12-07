@@ -245,7 +245,7 @@ color_cell_types(file, sheet)
 
 ## Data entry workbook from a codebook
 
-`make_entry_workbook()` generates an Excel workbook for data entry with validation rules from a codebook data frame: dropdown lists for categories, range checks for numbers, dates, and times, required-value flags, duplicate-key flags, and date-order checks. The workbook contains the sheets `Data`, `Codebook`, and a hidden `Lists` sheet.
+`make_entry_workbook()` generates an Excel workbook for data entry with validation rules from a codebook data frame: dropdown lists for categories, range checks for numbers, dates, and times, required-value flags, duplicate-key flags, and date-order checks. The workbook contains the sheets `Data`, `Codebook`, and a hidden `Lists` sheet. Dates and datetimes are displayed in ISO format (YYYY-MM-DD); decimal bounds accept `.` or `,` as decimal separator.
 
 ```r
 make_entry_workbook(codebook, file, n_entries = 1000, overwrite = FALSE,
