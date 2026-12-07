@@ -2,7 +2,7 @@
 % Please edit documentation in R/check_all.R
 \name{check_all}
 \alias{check_all}
-\title{Perform several checks and return a checklist with the results}
+\title{Perform all checks and return a checklist with the results}
 \usage{
 check_all(file, sheet = 1, variable_row = 1, data_start_row = 2)
 }
@@ -17,15 +17,32 @@ check_all(file, sheet = 1, variable_row = 1, data_start_row = 2)
 }
 \value{
 A data frame with one row per check and the columns `Ok`,
-  `Not_Ok`, `Check`, and `Action`.
+  `Not_Ok`, `Review`, `Check`, and `Action`. Exactly one of `Ok`,
+  `Not_Ok`, and `Review` is filled per row.
 }
 \description{
-Performs:
+Performs all available checks and returns one row per check:
 }
 \details{
-- Check for merged cells
-- Check for valid variable names
-- Check for multiple data types per column
+- Merged cells
+- Variable names
+- Empty rows
+- Empty columns
+- Multiple data types per column
+- Excel error values
+- Numbers or dates as text
+- Leading zeros
+- Whitespace
+- Line breaks
+- Comments
+- Background colors
+- Font colors
+
+Checks whose findings break the import or corrupt the data are
+marked `Not OK`. Checks whose findings may be intentional, such as
+leading zeros in identifiers or explanatory comments, are marked
+`Review`. The checklist gives a global signal per check without the
+details; run the individual check functions to see the details.
 }
 \examples{
 file <- system.file("extdata", "import_beispiel_doppelte_spalte.xlsx",
