@@ -512,7 +512,7 @@ standard color.
 check <- check_font_colors(data_file("import_beispiel_schriftfarbe.xlsx"), "Tabelle1")
 ```
 
-    ## Cells with explicit font color: 78
+    ## Cells with explicit font color: 77
 
 ``` r
 
@@ -533,7 +533,7 @@ check %>%
 ```
 
     ##                  Font_Color  n
-    ## 1 rgb=FF000000; theme=text1 76
+    ## 1 rgb=FF000000; theme=text1 75
     ## 2              rgb=FF00B0F0  1
     ## 3              rgb=FFFF0000  1
 

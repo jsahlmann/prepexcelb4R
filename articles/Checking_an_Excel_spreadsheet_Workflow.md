@@ -42,11 +42,12 @@ prepexcelb4R::check_all(my_file)
 #> 6  OK                     Excel error values   None
 #> 7  OK               Numbers or dates as text   None
 #> 8  OK                          Leading zeros   None
-#> 9  OK                             Whitespace   None
-#> 10 OK                            Line breaks   None
-#> 11 OK                               Comments   None
-#> 12 OK                      Background colors   None
-#> 13 OK                            Font colors   None
+#> 9  OK                    Missing value codes   None
+#> 10 OK                             Whitespace   None
+#> 11 OK                            Line breaks   None
+#> 12 OK                               Comments   None
+#> 13 OK                      Background colors   None
+#> 14 OK                            Font colors   None
 ```
 
 Those checks which show a suspect result, can be examined with the

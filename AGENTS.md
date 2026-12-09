@@ -6,7 +6,7 @@ R package **prepexcelb4R**: checks for structural and formatting
 problems in Excel files before the data are imported into R, plus helper
 functions to extract variable codings from Excel codebooks.
 
-- 13 check functions (`check_*`) that inspect Excel files
+- 14 check functions (`check_*`) that inspect Excel files
 - [`check_all()`](https://jsahlmann.github.io/prepexcelb4R/reference/check_all.md)
   (combined checklist),
   [`check_contents()`](https://jsahlmann.github.io/prepexcelb4R/reference/check_contents.md)
@@ -27,8 +27,8 @@ functions to extract variable codings from Excel codebooks.
 ## Environment
 
 - Windows 11, use the **cmd** command line, not PowerShell
-- R 4.6.1: `C:\Program Files\R\R-4.6.1\bin\Rscript.exe` (short path
-  without quotes: `C:\PROGRA~1\R\R-46~1.1\bin\Rscript.exe`)
+- R 4.6.2: `C:\Program Files\R\R-4.6.2\bin\Rscript.exe` (short path
+  without quotes: `C:\PROGRA~1\R\R-46~1.2\bin\Rscript.exe`)
 - Quoting through cmd is fragile: prefer writing a temporary `.R` script
   and running it via `Rscript.exe script.R` instead of `-e`
 - roxygen2, testthat, knitr, rmarkdown, readxl, tidyxl, openxlsx are

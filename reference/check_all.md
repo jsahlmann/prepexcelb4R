@@ -36,14 +36,14 @@ A data frame with one row per check and the columns \`Ok\`, \`Not_Ok\`,
 
 \- Merged cells - Variable names - Empty rows - Empty columns - Multiple
 data types per column - Excel error values - Numbers or dates as text -
-Leading zeros - Whitespace - Line breaks - Comments - Background
-colors - Font colors
+Leading zeros - Missing value codes - Whitespace - Line breaks -
+Comments - Background colors - Font colors
 
 Checks whose findings break the import or corrupt the data are marked
 \`Not OK\`. Checks whose findings may be intentional, such as leading
-zeros in identifiers or explanatory comments, are marked \`Review\`. The
-checklist gives a global signal per check without the details; run the
-individual check functions to see the details.
+zeros in identifiers, missing value codes, or explanatory comments, are
+marked \`Review\`. The checklist gives a global signal per check without
+the details; run the individual check functions to see the details.
 
 ## Examples
 
@@ -60,9 +60,10 @@ check_all(file, "Tabelle1")
 #> 6  OK                     Excel error values                   None
 #> 7  OK               Numbers or dates as text                   None
 #> 8  OK                          Leading zeros                   None
-#> 9  OK                             Whitespace                   None
-#> 10 OK                            Line breaks                   None
-#> 11 OK                               Comments                   None
-#> 12 OK                      Background colors                   None
-#> 13 OK                            Font colors                   None
+#> 9  OK                    Missing value codes                   None
+#> 10 OK                             Whitespace                   None
+#> 11 OK                            Line breaks                   None
+#> 12 OK                               Comments                   None
+#> 13 OK                      Background colors                   None
+#> 14 OK                            Font colors                   None
 ```

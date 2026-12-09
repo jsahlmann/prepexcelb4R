@@ -26,6 +26,8 @@
   : Find line breaks in cells
 - [`check_merged_cells()`](https://jsahlmann.github.io/prepexcelb4R/reference/check_merged_cells.md)
   : Find merged cells
+- [`check_missing_codes()`](https://jsahlmann.github.io/prepexcelb4R/reference/check_missing_codes.md)
+  : Check for suspicious missing value codes in numeric columns
 - [`check_numbers_dates_as_text()`](https://jsahlmann.github.io/prepexcelb4R/reference/check_numbers_dates_as_text.md)
   : Check numbers and dates stored as text
 - [`check_variable_names()`](https://jsahlmann.github.io/prepexcelb4R/reference/check_variable_names.md)
