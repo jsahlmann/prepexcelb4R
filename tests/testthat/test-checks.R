@@ -50,7 +50,9 @@ test_that("check_font_colors finds colored cells", {
   file <- system.file("extdata", "import_beispiel_schriftfarbe.xlsx",
                       package = "prepexcelb4R")
   res <- check_font_colors(file, "Tabelle1")
-  expect_equal(nrow(res), 78)
+  # 77 cells with content; one blank cell (H1) is invisible and does
+  # not count.
+  expect_equal(nrow(res), 77)
 })
 
 test_that("check_excel_errors finds error values", {

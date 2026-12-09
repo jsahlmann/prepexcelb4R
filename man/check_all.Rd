@@ -32,6 +32,7 @@ Performs all available checks and returns one row per check:
 - Excel error values
 - Numbers or dates as text
 - Leading zeros
+- Missing value codes
 - Whitespace
 - Line breaks
 - Comments
@@ -40,9 +41,10 @@ Performs all available checks and returns one row per check:
 
 Checks whose findings break the import or corrupt the data are
 marked `Not OK`. Checks whose findings may be intentional, such as
-leading zeros in identifiers or explanatory comments, are marked
-`Review`. The checklist gives a global signal per check without the
-details; run the individual check functions to see the details.
+leading zeros in identifiers, missing value codes, or explanatory
+comments, are marked `Review`. The checklist gives a global signal
+per check without the details; run the individual check functions
+to see the details.
 }
 \examples{
 file <- system.file("extdata", "import_beispiel_doppelte_spalte.xlsx",

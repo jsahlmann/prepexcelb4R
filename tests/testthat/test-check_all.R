@@ -3,13 +3,13 @@ test_that("check_all returns a checklist with all checks", {
                       package = "prepexcelb4R")
   res <- check_all(file, "Tabelle1")
 
-  expect_equal(nrow(res), 13)
+  expect_equal(nrow(res), 14)
   expect_named(res, c("Ok", "Not_Ok", "Review", "Check", "Action"))
   expect_setequal(res$Check, c(
     "Merged cells", "Variable names", "Empty rows", "Empty columns",
     "Multiple types", "Excel error values", "Numbers or dates as text",
-    "Leading zeros", "Whitespace", "Line breaks", "Comments",
-    "Background colors", "Font colors"
+    "Leading zeros", "Missing value codes", "Whitespace", "Line breaks",
+    "Comments", "Background colors", "Font colors"
   ))
 
   # Exactly one status is filled per row.
@@ -58,6 +58,7 @@ test_that("check_all marks suspicion checks as Review", {
   expectations <- list(
     c("import_beispiel_fuehrende_nullen.xlsx", "Leading zeros"),
     c("import_beispiel_zahlen_als_text.xlsx", "Numbers or dates as text"),
+    c("missing_value_codes.xlsx", "Missing value codes"),
     c("import_beispiel_kommentar.xlsx", "Comments"),
     c("import_beispiel_farbig.xlsx", "Background colors"),
     c("import_beispiel_schriftfarbe.xlsx", "Font colors")

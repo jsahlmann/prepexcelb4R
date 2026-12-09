@@ -145,6 +145,20 @@ check_leading_zeros(
 )
 ```
 
+## Checking for missing value codes
+
+`check_missing_codes()` searches the numeric columns for values that are used as codes for missing values, such as 999 or -99. Such codes corrupt statistics when the data are imported without correction. The check is a warning heuristic; a flagged value can also be a real measurement and must be reviewed.
+
+A value is reported when at least one of the following applies: the digits of the value (sign and decimal separator ignored) are all identical — with at least three digits it must occur at least twice, with two digits at least three times — or the value lies more than ten times the range of the remaining values beyond their maximum or below their minimum. The output contains one row per suspicious value with the columns `Variable`, `Value`, `Count`, `Share`, `Reason`, and `Examples`.
+
+```r
+check_missing_codes(
+  file, sheet,
+  variable_row = 1,
+  data_start_row = 2
+)
+```
+
 ## Finding empty rows
 
 `check_empty_rows()` finds completely empty rows within the data area, limited to the columns between the first and last header. Empty trailing rows after the last content cannot be detected without knowing the end of the table.
@@ -221,11 +235,11 @@ extract_codings_long(data, file, sheet, separator = "->")
 
 ## Combined checklist
 
-`check_all()` performs all 13 checks in one run. The result is a checklist with one row per check and the columns `Ok`, `Not_Ok`, `Review`, `Check`, and `Action`; exactly one status column is filled per row.
+`check_all()` performs all 14 checks in one run. The result is a checklist with one row per check and the columns `Ok`, `Not_Ok`, `Review`, `Check`, and `Action`; exactly one status column is filled per row.
 
 Checks whose findings break the import or corrupt the data are marked `Not OK`: merged cells, invalid or duplicate variable names, empty rows, empty columns, multiple data types per column, Excel error values, and line breaks within cells.
 
-Checks whose findings may be intentional are marked `Review`: numbers or dates as text, leading zeros, whitespace, comments, background colors, and font colors (black does not count). The checklist gives a global signal per check without the details; run the individual check functions to see the details.
+Checks whose findings may be intentional are marked `Review`: numbers or dates as text, leading zeros, missing value codes, whitespace, comments, background colors, and font colors (black does not count). The checklist gives a global signal per check without the details; run the individual check functions to see the details.
 
 ```r
 check_all(file, sheet, variable_row = 1, data_start_row = 2)

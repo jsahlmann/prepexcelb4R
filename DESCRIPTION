@@ -7,8 +7,9 @@ Description: Checks for structural and formatting problems in Excel files
     before the data are imported into R. The package detects invalid or
     duplicate variable names, merged cells, mixed data types per column,
     cell comments, cell fills and font colors, Excel error values, numbers
-    and dates stored as text, leading zeros, empty rows and columns,
-    conspicuous whitespace, and line breaks within cells.
+    and dates stored as text, leading zeros, suspicious missing value
+    codes, empty rows and columns, conspicuous whitespace, and line
+    breaks within cells.
 License: CC BY-NC 4.0 + file LICENSE
 Encoding: UTF-8
 Depends:

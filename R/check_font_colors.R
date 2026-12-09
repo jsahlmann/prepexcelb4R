@@ -26,6 +26,11 @@ check_font_colors <- function(file, sheet) {
  zellen <- tidyxl::xlsx_cells(file, sheet = sheet)
  formate <- tidyxl::xlsx_formats(file)
 
+ # The font color of a blank cell without a formula is invisible and
+ # carries no information; sheets in which whole rows or columns are
+ # formatted can contain a very large number of such cells.
+ zellen <- zellen[!zellen$is_blank | !is.na(zellen$formula), ]
+
  # Read the font color for a format id from the local or the
  # style formats.
  schriftfarbe_auslesen <- function(schrift, id) {

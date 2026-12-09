@@ -10,6 +10,7 @@
 #' - Excel error values
 #' - Numbers or dates as text
 #' - Leading zeros
+#' - Missing value codes
 #' - Whitespace
 #' - Line breaks
 #' - Comments
@@ -18,9 +19,10 @@
 #'
 #' Checks whose findings break the import or corrupt the data are
 #' marked `Not OK`. Checks whose findings may be intentional, such as
-#' leading zeros in identifiers or explanatory comments, are marked
-#' `Review`. The checklist gives a global signal per check without the
-#' details; run the individual check functions to see the details.
+#' leading zeros in identifiers, missing value codes, or explanatory
+#' comments, are marked `Review`. The checklist gives a global signal
+#' per check without the details; run the individual check functions
+#' to see the details.
 #'
 #' @param file Path to the Excel file.
 #' @param sheet Sheet name or sheet number.
@@ -154,38 +156,53 @@ check_all <- function(file, sheet = 1, variable_row = 1, data_start_row = 2) {
   if (review) "Check whether the leading zeros are intended." else "None"
  )
 
- # Check 9: Whitespace
+ # Check 9: Missing value codes
+ result <- suppressMessages(
+  check_missing_codes(file = file, sheet = sheet,
+                      variable_row = variable_row,
+                      data_start_row = data_start_row)
+ )
+ review <- nrow(result) > 0
+ rows[[9]] <- row(
+  if (review) "review" else "ok",
+  "Missing value codes",
+  if (review)
+   "Check whether the values are codes for missing values."
+  else "None"
+ )
+
+ # Check 10: Whitespace
  result <- suppressMessages(
   check_whitespace(file = file, sheet = sheet,
                    variable_row = variable_row,
                    data_start_row = data_start_row)
  )
  review <- nrow(result) > 0
- rows[[9]] <- row(
+ rows[[10]] <- row(
   if (review) "review" else "ok",
   "Whitespace",
   if (review) "Check whether the spaces are intended." else "None"
  )
 
- # Check 10: Line breaks
+ # Check 11: Line breaks
  result <- suppressMessages(
   check_line_breaks(file = file, sheet = sheet,
                     variable_row = variable_row,
                     data_start_row = data_start_row)
  )
  not_ok <- nrow(result) > 0
- rows[[10]] <- row(
+ rows[[11]] <- row(
   if (not_ok) "not_ok" else "ok",
   "Line breaks",
   if (not_ok) "Remove the line breaks within the cells." else "None"
  )
 
- # Check 11: Comments
+ # Check 12: Comments
  result <- suppressMessages(
   check_comments(file = file, sheet = sheet)
  )
  review <- nrow(result) > 0
- rows[[11]] <- row(
+ rows[[12]] <- row(
   if (review) "review" else "ok",
   "Comments",
   if (review)
@@ -193,23 +210,23 @@ check_all <- function(file, sheet = 1, variable_row = 1, data_start_row = 2) {
   else "None"
  )
 
- # Check 12: Background colors
+ # Check 13: Background colors
  result <- suppressMessages(
   check_background_colors(file = file, sheet = sheet)
  )
  review <- nrow(result) > 0
- rows[[12]] <- row(
+ rows[[13]] <- row(
   if (review) "review" else "ok",
   "Background colors",
   if (review) "Check whether the fills carry information." else "None"
  )
 
- # Check 13: Font colors (black is the default and does not count)
+ # Check 14: Font colors (black is the default and does not count)
  result <- suppressMessages(
   check_font_colors(file = file, sheet = sheet)
  )
  review <- any(!grepl("FF000000", result$Font_Color, fixed = TRUE))
- rows[[13]] <- row(
+ rows[[14]] <- row(
   if (review) "review" else "ok",
   "Font colors",
   if (review) "Check whether the font colors carry information."

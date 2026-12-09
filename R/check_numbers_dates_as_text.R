@@ -45,6 +45,11 @@ check_numbers_dates_as_text <- function(
 
  zellen <- tidyxl::xlsx_cells(file, sheet = sheet)
 
+ # Blank cells without a formula carry no content; sheets in which
+ # whole rows or columns are formatted can contain a very large
+ # number of them.
+ zellen <- zellen[!zellen$is_blank | !is.na(zellen$formula), ]
+
  if (nrow(zellen) == 0) {
   return(data.frame(
    Variable = character(),
