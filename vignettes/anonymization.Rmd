@@ -1,0 +1,169 @@
+---
+title: "Worksheet: Anonymizing an Excel Table"
+subtitle: "Version 0.2.1"
+author: "JSA"
+date: "2026-12-17"
+output:
+  rmarkdown::html_vignette:
+    toc: true
+vignette: >
+  %\VignetteIndexEntry{Worksheet: Anonymizing an Excel Table}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+options(width = 120)
+library(prepexcelb4R)
+library(readxl)
+
+data_file <- function(name) {
+  system.file("extdata", name, package = "prepexcelb4R")
+}
+```
+
+# Introduction
+
+This worksheet shows the anonymization workflow for an Excel table. It
+assumes that the Excel file already passes all structural and formatting
+checks described in the main worksheet. In particular, the first row
+contains valid variable names, there are no merged cells or empty rows,
+and each column has a consistent data type.
+
+The workflow has three steps:
+
+1. Find the identifier columns that should be kept unchanged.
+2. Shuffle the remaining columns according to their data type.
+3. Write an anonymized copy of the Excel sheet.
+
+The result is a statistical anonymization, not a guarantee against
+re-identification. Review the shuffled workbook before sharing it.
+Identifier columns are kept unchanged so that rows can still be linked;
+remove them before sharing if they are not needed.
+
+# Input data
+
+The clean example workbook contains one table on the sheet `Tabelle1`.
+
+```{r}
+data <- read_excel(
+  data_file("import_beispiel.xlsx"),
+  sheet = "Tabelle1"
+)
+
+data
+```
+
+# Finding identifier columns
+
+`check_id_single()` lists every column that has a unique value in each
+row and no missing values.
+
+```{r}
+check_id_single(data)
+```
+
+The result contains `USUBJID`, but also `ICFDTC` and `STDTC`, because
+those columns happen to be unique in this small example. The function
+reports candidates; it does not know which column is the intended
+identifier. For the anonymization below, `USUBJID` is chosen explicitly
+as the identifier column.
+
+`check_id_multiple()` checks whether a combination of variables is
+unique across all rows. This is useful when no single column identifies
+a row.
+
+```{r}
+check_id_multiple(data, c("USUBJID", "ACTTRT"))
+```
+
+A combination that contains duplicates is reported as not unique.
+
+```{r}
+check_id_multiple(data, c("ACTTRT", "SCORE"))
+```
+
+# Shuffling the data frame
+
+`shuffle_data()` keeps the identifier columns unchanged and fills every
+other column with random values that preserve the column type and
+distribution:
+
+- categorical and logical columns are resampled from the observed
+  categories according to their frequencies;
+- numeric and date columns are resampled from the observed values;
+- free-text columns are cleared to `NA`;
+- missing values keep their positions.
+
+```{r}
+shuffled <- shuffle_data(data, id = "USUBJID", seed = 42)
+
+shuffled
+```
+
+The attribute `shuffle_actions` records what happened to every column.
+
+```{r}
+attr(shuffled, "shuffle_actions")
+```
+
+A text column is treated as free text when at least half of its
+non-missing values are longer than `free_text_min_length` (default 20
+characters) and more than half of the values are distinct. Text columns
+with more than `max_categories` (default 10) distinct values that do not
+look like free text are also cleared.
+
+```{r}
+text_example <- data.frame(
+  Id = c("ID_001", "ID_002", "ID_003"),
+  Comment = c(
+    "This is a long free text comment one.",
+    "This is a long free text comment two.",
+    "This is a long free text comment three."
+  ),
+  stringsAsFactors = FALSE
+)
+
+shuffle_data(text_example, id = "Id", seed = 42)
+```
+
+# Writing an anonymized Excel sheet
+
+`shuffle_excel()` performs the same steps directly on an `.xlsx`
+workbook. It reads one sheet, shuffles the non-identifier columns, and
+writes a new workbook containing only that sheet. The function prints a
+report with the action taken for every column and returns the output
+path invisibly.
+
+```{r}
+output <- tempfile(fileext = ".xlsx")
+
+shuffle_excel(
+  data_file("import_beispiel.xlsx"),
+  sheet = "Tabelle1",
+  output = output,
+  id = "USUBJID",
+  seed = 42
+)
+```
+
+The written workbook can be read back for review.
+
+```{r}
+read_excel(output, sheet = "Tabelle1")
+```
+
+If `output` is omitted, the anonymized workbook is written next to the
+input file with the suffix `_shuffled`. Existing output files are not
+replaced unless `overwrite = TRUE`. Use the same `seed` to reproduce the
+same shuffled values.
+
+# Limitations
+
+The shuffling preserves the empirical distribution of each column, but
+it does not guarantee that a data set cannot be re-identified. In
+particular, rare combinations of values, dates, or numeric measurements
+can still be identifying. Review the result, remove identifier columns
+if they are not needed, and consider additional measures for sensitive
+data.
