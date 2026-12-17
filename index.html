@@ -22,7 +22,7 @@
 
     <a class="navbar-brand me-2" href="index.html">prepexcelb4R</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -275,6 +275,16 @@
 <div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/shuffle_data.html">shuffle_data</a></span><span class="op">(</span><span class="va">data</span>, id <span class="op">=</span> <span class="st">"Id"</span>, seed <span class="op">=</span> <span class="fl">42</span><span class="op">)</span></span></code></pre></div>
 <p>If <code>id</code> is <code>NULL</code>, columns that uniquely identify each row are detected with <code><a href="reference/check_id_single.html">check_id_single()</a></code> and kept unchanged; columns that look like free text are not treated as identifiers. Pass <code>id</code> explicitly if unique measurement columns should be shuffled. Use <code>id = character(0)</code> to shuffle all columns.</p>
+<p>The returned data frame has an attribute <code>shuffle_actions</code> with one row per column and the columns <code>Variable</code>, <code>Class</code>, and <code>Action</code>, describing whether the column was kept, resampled, cleared, or left unchanged.</p>
+</div>
+<div class="section level2">
+<h2 id="shuffling-an-excel-sheet">Shuffling an Excel sheet<a class="anchor" aria-label="anchor" href="#shuffling-an-excel-sheet"></a>
+</h2>
+<p><code><a href="reference/shuffle_excel.html">shuffle_excel()</a></code> reads one worksheet from an <code>.xlsx</code> workbook, shuffles the non-identifier columns with <code><a href="reference/shuffle_data.html">shuffle_data()</a></code>, and writes an anonymized <code>.xlsx</code> workbook containing only the selected sheet. By default the output is written next to the input file with the suffix <code>_shuffled</code>. The function prints a per-column report and returns the output path invisibly. Existing output files are not replaced unless <code>overwrite = TRUE</code>.</p>
+<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="reference/shuffle_excel.html">shuffle_excel</a></span><span class="op">(</span><span class="va">file</span>, sheet <span class="op">=</span> <span class="st">"Tabelle1"</span>, output <span class="op">=</span> <span class="st">"anonymized.xlsx"</span>,</span>
+<span>              id <span class="op">=</span> <span class="st">"Id"</span>, seed <span class="op">=</span> <span class="fl">42</span><span class="op">)</span></span></code></pre></div>
+<p>The result is a statistical anonymization, not a guarantee against re-identification. Review the shuffled workbook before sharing it.</p>
 </div>
 </div>
 <div class="section level1">
@@ -286,28 +296,28 @@
 <p><code><a href="reference/check_all.html">check_all()</a></code> performs all 14 checks in one run. The result is a checklist with one row per check and the columns <code>Ok</code>, <code>Not_Ok</code>, <code>Review</code>, <code>Check</code>, and <code>Action</code>; exactly one status column is filled per row.</p>
 <p>Checks whose findings break the import or corrupt the data are marked <code>Not OK</code>: merged cells, invalid or duplicate variable names, empty rows, empty columns, multiple data types per column, Excel error values, and line breaks within cells.</p>
 <p>Checks whose findings may be intentional are marked <code>Review</code>: numbers or dates as text, leading zeros, missing value codes, whitespace, comments, background colors, and font colors (black does not count). The checklist gives a global signal per check without the details; run the individual check functions to see the details.</p>
-<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/check_all.html">check_all</a></span><span class="op">(</span><span class="va">file</span>, <span class="va">sheet</span>, variable_row <span class="op">=</span> <span class="fl">1</span>, data_start_row <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="contents-of-a-workbook">Contents of a workbook<a class="anchor" aria-label="anchor" href="#contents-of-a-workbook"></a>
 </h2>
 <p><code><a href="reference/check_contents.html">check_contents()</a></code> shows, for every sheet of the workbook, the number of used columns and rows as well as the upper left and lower right used cells. Values and formulas count as used.</p>
-<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/check_contents.html">check_contents</a></span><span class="op">(</span><span class="va">file</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="coloring-cells-by-data-type">Coloring cells by data type<a class="anchor" aria-label="anchor" href="#coloring-cells-by-data-type"></a>
 </h2>
 <p><code><a href="reference/color_cell_types.html">color_cell_types()</a></code> writes a copy of the workbook named <code>&lt;original&gt;_colored.xlsx</code> in which the cells are colored by their Excel data type: header (dark navy), text (pale amber), number (light blue), date (lavender), logical (mint), Excel error (coral), and formula without a saved result (light gray). Only <code>.xlsx</code> workbooks are supported.</p>
-<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/color_cell_types.html">color_cell_types</a></span><span class="op">(</span><span class="va">file</span>, <span class="va">sheet</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="data-entry-workbook-from-a-codebook">Data entry workbook from a codebook<a class="anchor" aria-label="anchor" href="#data-entry-workbook-from-a-codebook"></a>
 </h2>
 <p><code><a href="reference/make_entry_workbook.html">make_entry_workbook()</a></code> generates an Excel workbook for data entry with validation rules from a codebook data frame: dropdown lists for categories, range checks for numbers, dates, and times, required-value flags, duplicate-key flags, and date-order checks. The workbook contains the sheets <code>Data</code>, <code>Codebook</code>, and a hidden <code>Lists</code> sheet. Dates and datetimes are displayed in ISO format (YYYY-MM-DD); decimal bounds accept <code>.</code> or <code>,</code> as decimal separator.</p>
-<div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/make_entry_workbook.html">make_entry_workbook</a></span><span class="op">(</span><span class="va">codebook</span>, <span class="va">file</span>, n_entries <span class="op">=</span> <span class="fl">1000</span>, overwrite <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>                    key <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/character.html" class="external-link">character</a></span><span class="op">(</span><span class="op">)</span>, date_order <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 </div>
@@ -315,7 +325,7 @@
 <h2 id="git-history-of-consulting-projects">Git history of consulting projects<a class="anchor" aria-label="anchor" href="#git-history-of-consulting-projects"></a>
 </h2>
 <p><code><a href="reference/get_git_commits.html">get_git_commits()</a></code> is a helper for consulting cases: it searches a folder recursively for git repositories and returns the commit history since a start date. It is not an Excel check.</p>
-<div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb29"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/get_git_commits.html">get_git_commits</a></span><span class="op">(</span><span class="va">start_path</span>, <span class="va">start_date</span><span class="op">)</span></span></code></pre></div>
 </div>
 </div>

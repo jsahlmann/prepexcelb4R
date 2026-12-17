@@ -52,3 +52,5 @@
   constraints.
 - [`shuffle_data()`](https://jsahlmann.github.io/prepexcelb4R/reference/shuffle_data.md)
   : Shuffle data for anonymization
+- [`shuffle_excel()`](https://jsahlmann.github.io/prepexcelb4R/reference/shuffle_excel.md)
+  : Shuffle an Excel sheet for anonymization

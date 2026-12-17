@@ -48,7 +48,10 @@ shuffle_data(
 ## Value
 
 A data frame with the same columns, classes, and row count as \`data\`,
-but with shuffled values in the non-identifier columns.
+but with shuffled values in the non-identifier columns. The attribute
+\`shuffle_actions\` contains a data frame with one row per column and
+the columns \`Variable\`, \`Class\`, and \`Action\`, describing whether
+the column was kept, resampled, cleared, or left unchanged.
 
 ## Details
 
