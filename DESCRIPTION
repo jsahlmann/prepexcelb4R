@@ -1,7 +1,7 @@
 Package: prepexcelb4R
 Type: Package
 Title: Checks for Excel Files before Import into R
-Version: 0.1.0
+Version: 0.2.0
 Authors@R: person("Joerg", "Sahlmann", email = "post@joerg-sahlmann.de", role = c("aut", "cre"))
 Description: Checks for structural and formatting problems in Excel files
     before the data are imported into R. The package detects invalid or
@@ -9,7 +9,8 @@ Description: Checks for structural and formatting problems in Excel files
     cell comments, cell fills and font colors, Excel error values, numbers
     and dates stored as text, leading zeros, suspicious missing value
     codes, empty rows and columns, conspicuous whitespace, and line
-    breaks within cells.
+    breaks within cells. It also provides helpers to identify identifier
+    columns and to shuffle data for anonymization.
 License: CC BY-NC 4.0 + file LICENSE
 Encoding: UTF-8
 Depends:

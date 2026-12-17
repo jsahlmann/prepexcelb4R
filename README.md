@@ -231,6 +231,32 @@ Code and label are trimmed on both sides. Entries without the separator are igno
 extract_codings_long(data, file, sheet, separator = "->")
 ```
 
+# Anonymizing data
+
+## Finding identifier columns
+
+`check_id_single()` checks every column of a data frame for a unique value in each row. A column qualifies when it has no missing values and no duplicated values. The result lists the qualifying columns with their class, number of unique values, and number of missing values.
+
+```r
+check_id_single(data)
+```
+
+`check_id_multiple()` checks whether a selection of variables together form a unique key. The result reports the number of rows, unique combinations, duplicated rows, and rows with missing values, as well as the logical `Is_Unique`.
+
+```r
+check_id_multiple(data, c("Site", "Visit"))
+```
+
+## Shuffling data
+
+`shuffle_data()` replaces the values of non-identifier columns with random values that preserve the column type and distribution. Identifier columns are kept unchanged. Logical and limited categorical columns are filled with random draws from the observed categories proportional to their frequencies; numeric and date columns are filled with random draws from the observed non-missing values. Free-text columns are cleared to `NA`; a column is treated as free text when at least half of its values are longer than 20 characters and more than half are distinct. Missing values keep their positions.
+
+```r
+shuffle_data(data, id = "Id", seed = 42)
+```
+
+If `id` is `NULL`, columns that uniquely identify each row are detected with `check_id_single()` and kept unchanged; columns that look like free text are not treated as identifiers. Pass `id` explicitly if unique measurement columns should be shuffled. Use `id = character(0)` to shuffle all columns.
+
 # Overview checks and further helpers
 
 ## Combined checklist
