@@ -93,7 +93,7 @@ output <- tempfile(fileext = ".xlsx")
 openxlsx::write.xlsx(data, input, sheetName = "Data")
 shuffle_excel(input, "Data", output, id = "Id", seed = 42)
 #> Columns shuffled (categorical: 1, numeric: 1, date: 0); free text cleared: 1; ID kept: 1; unchanged: 0
-#> Anonymized workbook written to: /tmp/RtmpcmjtiY/file1c92126ff002.xlsx
+#> Anonymized workbook written to: /tmp/Rtmpl7GEod/file1b645def4661.xlsx
 #>  Variable     Class                  Action
 #>        Id character               Kept (ID)
 #>     Group character Resampled (categorical)
