@@ -62,10 +62,10 @@ helper functions to extract variable codings from Excel codebooks.
 1. Edit the function and its tests
 2. Regenerate documentation: `roxygen2::roxygenise()`
 3. Build: `R.exe CMD build prepexcelb4R` (from the parent directory)
-4. Check: `R.exe CMD check prepexcelb4R_0.2.0.tar.gz` — must end with
+4. Check: `R.exe CMD check prepexcelb4R_0.2.1.tar.gz` — must end with
    `Status: OK`
 5. Install and verify:
-   `install.packages(".../prepexcelb4R_0.2.0.tar.gz", repos = NULL, type = "source")`
+   `install.packages(".../prepexcelb4R_0.2.1.tar.gz", repos = NULL, type = "source")`
 
 **Important**: `R CMD build` fails if an Excel file from
 `inst/extdata/` is open in Excel (hidden `~$` lock files cannot be

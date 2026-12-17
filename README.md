@@ -257,6 +257,19 @@ shuffle_data(data, id = "Id", seed = 42)
 
 If `id` is `NULL`, columns that uniquely identify each row are detected with `check_id_single()` and kept unchanged; columns that look like free text are not treated as identifiers. Pass `id` explicitly if unique measurement columns should be shuffled. Use `id = character(0)` to shuffle all columns.
 
+The returned data frame has an attribute `shuffle_actions` with one row per column and the columns `Variable`, `Class`, and `Action`, describing whether the column was kept, resampled, cleared, or left unchanged.
+
+## Shuffling an Excel sheet
+
+`shuffle_excel()` reads one worksheet from an `.xlsx` workbook, shuffles the non-identifier columns with `shuffle_data()`, and writes an anonymized `.xlsx` workbook containing only the selected sheet. By default the output is written next to the input file with the suffix `_shuffled`. The function prints a per-column report and returns the output path invisibly. Existing output files are not replaced unless `overwrite = TRUE`.
+
+```r
+shuffle_excel(file, sheet = "Tabelle1", output = "anonymized.xlsx",
+              id = "Id", seed = 42)
+```
+
+The result is a statistical anonymization, not a guarantee against re-identification. Review the shuffled workbook before sharing it.
+
 # Overview checks and further helpers
 
 ## Combined checklist

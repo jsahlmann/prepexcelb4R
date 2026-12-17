@@ -24,6 +24,7 @@ export(extract_codings_long)
 export(get_git_commits)
 export(make_entry_workbook)
 export(shuffle_data)
+export(shuffle_excel)
 importFrom(rlang,.data)
 importFrom(utils,
   head,

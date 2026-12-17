@@ -33,7 +33,10 @@ the free-text heuristic. Defaults to 20.}
 }
 \value{
 A data frame with the same columns, classes, and row count as
-  `data`, but with shuffled values in the non-identifier columns.
+  `data`, but with shuffled values in the non-identifier columns. The
+  attribute `shuffle_actions` contains a data frame with one row per
+  column and the columns `Variable`, `Class`, and `Action`, describing
+  whether the column was kept, resampled, cleared, or left unchanged.
 }
 \description{
 Replaces the values of non-identifier columns with random values

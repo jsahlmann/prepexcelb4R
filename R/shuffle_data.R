@@ -41,7 +41,10 @@
 #'   the free-text heuristic. Defaults to 20.
 #'
 #' @return A data frame with the same columns, classes, and row count as
-#'   `data`, but with shuffled values in the non-identifier columns.
+#'   `data`, but with shuffled values in the non-identifier columns. The
+#'   attribute `shuffle_actions` contains a data frame with one row per
+#'   column and the columns `Variable`, `Class`, and `Action`, describing
+#'   whether the column was kept, resampled, cleared, or left unchanged.
 #'
 #' @examples
 #' data <- data.frame(
@@ -118,13 +121,21 @@ shuffle_data <- function(data, id = NULL, seed = NULL,
     other = 0L
   )
   id_count <- 0L
+  actions <- vector("list", length(data))
 
   for (i in seq_along(data)) {
     name <- names(data)[i]
     x <- data[[i]]
+    column_class <- class(x)[1]
 
     if (name %in% id) {
       id_count <- id_count + 1L
+      actions[[i]] <- data.frame(
+        Variable = name,
+        Class = column_class,
+        Action = "Kept (ID)",
+        stringsAsFactors = FALSE
+      )
       next
     }
 
@@ -136,18 +147,36 @@ shuffle_data <- function(data, id = NULL, seed = NULL,
 
     if (type == "empty") {
       counts[["other"]] <- counts[["other"]] + 1L
+      actions[[i]] <- data.frame(
+        Variable = name,
+        Class = column_class,
+        Action = "Unchanged (empty)",
+        stringsAsFactors = FALSE
+      )
       next
     }
 
     if (type == "free_text") {
       data[[i]] <- .clear_column(x)
       counts[["free_text"]] <- counts[["free_text"]] + 1L
+      actions[[i]] <- data.frame(
+        Variable = name,
+        Class = column_class,
+        Action = "Cleared (free text)",
+        stringsAsFactors = FALSE
+      )
       next
     }
 
     if (type %in% c("categorical", "numeric", "date")) {
       data[[i]] <- .resample_column(x)
       counts[[type]] <- counts[[type]] + 1L
+      actions[[i]] <- data.frame(
+        Variable = name,
+        Class = column_class,
+        Action = paste0("Resampled (", type, ")"),
+        stringsAsFactors = FALSE
+      )
       next
     }
 
@@ -158,7 +187,27 @@ shuffle_data <- function(data, id = NULL, seed = NULL,
       call. = FALSE
     )
     counts[["other"]] <- counts[["other"]] + 1L
+    actions[[i]] <- data.frame(
+      Variable = name,
+      Class = column_class,
+      Action = "Unchanged (unsupported)",
+      stringsAsFactors = FALSE
+    )
   }
+
+  if (length(actions) == 0) {
+    actions <- data.frame(
+      Variable = character(),
+      Class = character(),
+      Action = character(),
+      stringsAsFactors = FALSE
+    )
+  } else {
+    actions <- do.call(rbind, actions)
+    rownames(actions) <- NULL
+  }
+
+  attr(data, "shuffle_actions") <- actions
 
   message(
     "Columns shuffled (categorical: ", counts[["categorical"]],

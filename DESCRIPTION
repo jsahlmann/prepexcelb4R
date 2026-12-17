@@ -1,7 +1,7 @@
 Package: prepexcelb4R
 Type: Package
 Title: Checks for Excel Files before Import into R
-Version: 0.2.0
+Version: 0.2.1
 Authors@R: person("Joerg", "Sahlmann", email = "post@joerg-sahlmann.de", role = c("aut", "cre"))
 Description: Checks for structural and formatting problems in Excel files
     before the data are imported into R. The package detects invalid or

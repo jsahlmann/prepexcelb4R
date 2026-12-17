@@ -113,6 +113,36 @@ test_that("shuffle_data leaves all-NA columns unchanged", {
   expect_true(all(is.na(res$Empty)))
 })
 
+test_that("shuffle_data reports per-column actions", {
+  data <- data.frame(
+    Id = paste0("ID_", 1:4),
+    Group = c("A", "A", "B", "B"),
+    Score = c(1, 2, 3, 4),
+    Date = as.Date("2024-01-01") + 0:3,
+    Comment = c(
+      "This is a long free text comment one.",
+      "This is a long free text comment two.",
+      "This is a long free text comment three.",
+      "This is a long free text comment four."
+    ),
+    stringsAsFactors = FALSE
+  )
+  res <- shuffle_data(data, id = "Id", seed = 1)
+  actions <- attr(res, "shuffle_actions")
+
+  expect_equal(actions$Variable, names(data))
+  expect_equal(
+    actions$Action,
+    c(
+      "Kept (ID)",
+      "Resampled (categorical)",
+      "Resampled (numeric)",
+      "Resampled (date)",
+      "Cleared (free text)"
+    )
+  )
+})
+
 test_that("shuffle_data validates its arguments", {
   data <- data.frame(Id = 1:3)
 
