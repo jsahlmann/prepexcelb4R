@@ -17,6 +17,8 @@
 <url><loc>https://jsahlmann.github.io/prepexcelb4R/reference/check_empty_rows.html</loc></url>
 <url><loc>https://jsahlmann.github.io/prepexcelb4R/reference/check_excel_errors.html</loc></url>
 <url><loc>https://jsahlmann.github.io/prepexcelb4R/reference/check_font_colors.html</loc></url>
+<url><loc>https://jsahlmann.github.io/prepexcelb4R/reference/check_id_multiple.html</loc></url>
+<url><loc>https://jsahlmann.github.io/prepexcelb4R/reference/check_id_single.html</loc></url>
 <url><loc>https://jsahlmann.github.io/prepexcelb4R/reference/check_leading_zeros.html</loc></url>
 <url><loc>https://jsahlmann.github.io/prepexcelb4R/reference/check_line_breaks.html</loc></url>
 <url><loc>https://jsahlmann.github.io/prepexcelb4R/reference/check_merged_cells.html</loc></url>
@@ -30,5 +32,6 @@
 <url><loc>https://jsahlmann.github.io/prepexcelb4R/reference/get_git_commits.html</loc></url>
 <url><loc>https://jsahlmann.github.io/prepexcelb4R/reference/index.html</loc></url>
 <url><loc>https://jsahlmann.github.io/prepexcelb4R/reference/make_entry_workbook.html</loc></url>
+<url><loc>https://jsahlmann.github.io/prepexcelb4R/reference/shuffle_data.html</loc></url>
 </urlset>
 

@@ -20,6 +20,10 @@
   : Find Excel error values
 - [`check_font_colors()`](https://jsahlmann.github.io/prepexcelb4R/reference/check_font_colors.md)
   : Find cells with explicit font color
+- [`check_id_multiple()`](https://jsahlmann.github.io/prepexcelb4R/reference/check_id_multiple.md)
+  : Check whether a combination of variables uniquely identifies rows
+- [`check_id_single()`](https://jsahlmann.github.io/prepexcelb4R/reference/check_id_single.md)
+  : Find a single column that uniquely identifies each row
 - [`check_leading_zeros()`](https://jsahlmann.github.io/prepexcelb4R/reference/check_leading_zeros.md)
   : Check leading zeros
 - [`check_line_breaks()`](https://jsahlmann.github.io/prepexcelb4R/reference/check_line_breaks.md)
@@ -46,3 +50,5 @@
 - [`make_entry_workbook()`](https://jsahlmann.github.io/prepexcelb4R/reference/make_entry_workbook.md)
   : Generate Excel spreadsheet from codebook for data entry with
   constraints.
+- [`shuffle_data()`](https://jsahlmann.github.io/prepexcelb4R/reference/shuffle_data.md)
+  : Shuffle data for anonymization

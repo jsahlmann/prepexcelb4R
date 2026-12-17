@@ -10,8 +10,8 @@
 <script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Checks for Excel Files before Import into R">
-<meta name="description" content="Checks for structural and formatting problems in Excel files before the data are imported into R. The package detects invalid or duplicate variable names, merged cells, mixed data types per column, cell comments, cell fills and font colors, Excel error values, numbers and dates stored as text, leading zeros, suspicious missing value codes, empty rows and columns, conspicuous whitespace, and line breaks within cells.">
-<meta property="og:description" content="Checks for structural and formatting problems in Excel files before the data are imported into R. The package detects invalid or duplicate variable names, merged cells, mixed data types per column, cell comments, cell fills and font colors, Excel error values, numbers and dates stored as text, leading zeros, suspicious missing value codes, empty rows and columns, conspicuous whitespace, and line breaks within cells.">
+<meta name="description" content="Checks for structural and formatting problems in Excel files before the data are imported into R. The package detects invalid or duplicate variable names, merged cells, mixed data types per column, cell comments, cell fills and font colors, Excel error values, numbers and dates stored as text, leading zeros, suspicious missing value codes, empty rows and columns, conspicuous whitespace, and line breaks within cells. It also provides helpers to identify identifier columns and to shuffle data for anonymization.">
+<meta property="og:description" content="Checks for structural and formatting problems in Excel files before the data are imported into R. The package detects invalid or duplicate variable names, merged cells, mixed data types per column, cell comments, cell fills and font colors, Excel error values, numbers and dates stored as text, leading zeros, suspicious missing value codes, empty rows and columns, conspicuous whitespace, and line breaks within cells. It also provides helpers to identify identifier columns and to shuffle data for anonymization.">
 <meta property="og:image" content="https://jsahlmann.github.io/prepexcelb4R/logo.png">
 </head>
 <body>
@@ -22,7 +22,7 @@
 
     <a class="navbar-brand me-2" href="index.html">prepexcelb4R</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -256,6 +256,28 @@
 </div>
 </div>
 <div class="section level1">
+<h1 id="anonymizing-data">Anonymizing data<a class="anchor" aria-label="anchor" href="#anonymizing-data"></a>
+</h1>
+<div class="section level2">
+<h2 id="finding-identifier-columns">Finding identifier columns<a class="anchor" aria-label="anchor" href="#finding-identifier-columns"></a>
+</h2>
+<p><code><a href="reference/check_id_single.html">check_id_single()</a></code> checks every column of a data frame for a unique value in each row. A column qualifies when it has no missing values and no duplicated values. The result lists the qualifying columns with their class, number of unique values, and number of missing values.</p>
+<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="reference/check_id_single.html">check_id_single</a></span><span class="op">(</span><span class="va">data</span><span class="op">)</span></span></code></pre></div>
+<p><code><a href="reference/check_id_multiple.html">check_id_multiple()</a></code> checks whether a selection of variables together form a unique key. The result reports the number of rows, unique combinations, duplicated rows, and rows with missing values, as well as the logical <code>Is_Unique</code>.</p>
+<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="reference/check_id_multiple.html">check_id_multiple</a></span><span class="op">(</span><span class="va">data</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Site"</span>, <span class="st">"Visit"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level2">
+<h2 id="shuffling-data">Shuffling data<a class="anchor" aria-label="anchor" href="#shuffling-data"></a>
+</h2>
+<p><code><a href="reference/shuffle_data.html">shuffle_data()</a></code> replaces the values of non-identifier columns with random values that preserve the column type and distribution. Identifier columns are kept unchanged. Logical and limited categorical columns are filled with random draws from the observed categories proportional to their frequencies; numeric and date columns are filled with random draws from the observed non-missing values. Free-text columns are cleared to <code>NA</code>; a column is treated as free text when at least half of its values are longer than 20 characters and more than half are distinct. Missing values keep their positions.</p>
+<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="reference/shuffle_data.html">shuffle_data</a></span><span class="op">(</span><span class="va">data</span>, id <span class="op">=</span> <span class="st">"Id"</span>, seed <span class="op">=</span> <span class="fl">42</span><span class="op">)</span></span></code></pre></div>
+<p>If <code>id</code> is <code>NULL</code>, columns that uniquely identify each row are detected with <code><a href="reference/check_id_single.html">check_id_single()</a></code> and kept unchanged; columns that look like free text are not treated as identifiers. Pass <code>id</code> explicitly if unique measurement columns should be shuffled. Use <code>id = character(0)</code> to shuffle all columns.</p>
+</div>
+</div>
+<div class="section level1">
 <h1 id="overview-checks-and-further-helpers">Overview checks and further helpers<a class="anchor" aria-label="anchor" href="#overview-checks-and-further-helpers"></a>
 </h1>
 <div class="section level2">
@@ -264,28 +286,28 @@
 <p><code><a href="reference/check_all.html">check_all()</a></code> performs all 14 checks in one run. The result is a checklist with one row per check and the columns <code>Ok</code>, <code>Not_Ok</code>, <code>Review</code>, <code>Check</code>, and <code>Action</code>; exactly one status column is filled per row.</p>
 <p>Checks whose findings break the import or corrupt the data are marked <code>Not OK</code>: merged cells, invalid or duplicate variable names, empty rows, empty columns, multiple data types per column, Excel error values, and line breaks within cells.</p>
 <p>Checks whose findings may be intentional are marked <code>Review</code>: numbers or dates as text, leading zeros, missing value codes, whitespace, comments, background colors, and font colors (black does not count). The checklist gives a global signal per check without the details; run the individual check functions to see the details.</p>
-<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/check_all.html">check_all</a></span><span class="op">(</span><span class="va">file</span>, <span class="va">sheet</span>, variable_row <span class="op">=</span> <span class="fl">1</span>, data_start_row <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="contents-of-a-workbook">Contents of a workbook<a class="anchor" aria-label="anchor" href="#contents-of-a-workbook"></a>
 </h2>
 <p><code><a href="reference/check_contents.html">check_contents()</a></code> shows, for every sheet of the workbook, the number of used columns and rows as well as the upper left and lower right used cells. Values and formulas count as used.</p>
-<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/check_contents.html">check_contents</a></span><span class="op">(</span><span class="va">file</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="coloring-cells-by-data-type">Coloring cells by data type<a class="anchor" aria-label="anchor" href="#coloring-cells-by-data-type"></a>
 </h2>
 <p><code><a href="reference/color_cell_types.html">color_cell_types()</a></code> writes a copy of the workbook named <code>&lt;original&gt;_colored.xlsx</code> in which the cells are colored by their Excel data type: header (dark navy), text (pale amber), number (light blue), date (lavender), logical (mint), Excel error (coral), and formula without a saved result (light gray). Only <code>.xlsx</code> workbooks are supported.</p>
-<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/color_cell_types.html">color_cell_types</a></span><span class="op">(</span><span class="va">file</span>, <span class="va">sheet</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="data-entry-workbook-from-a-codebook">Data entry workbook from a codebook<a class="anchor" aria-label="anchor" href="#data-entry-workbook-from-a-codebook"></a>
 </h2>
 <p><code><a href="reference/make_entry_workbook.html">make_entry_workbook()</a></code> generates an Excel workbook for data entry with validation rules from a codebook data frame: dropdown lists for categories, range checks for numbers, dates, and times, required-value flags, duplicate-key flags, and date-order checks. The workbook contains the sheets <code>Data</code>, <code>Codebook</code>, and a hidden <code>Lists</code> sheet. Dates and datetimes are displayed in ISO format (YYYY-MM-DD); decimal bounds accept <code>.</code> or <code>,</code> as decimal separator.</p>
-<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/make_entry_workbook.html">make_entry_workbook</a></span><span class="op">(</span><span class="va">codebook</span>, <span class="va">file</span>, n_entries <span class="op">=</span> <span class="fl">1000</span>, overwrite <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>                    key <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/character.html" class="external-link">character</a></span><span class="op">(</span><span class="op">)</span>, date_order <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 </div>
@@ -293,7 +315,7 @@
 <h2 id="git-history-of-consulting-projects">Git history of consulting projects<a class="anchor" aria-label="anchor" href="#git-history-of-consulting-projects"></a>
 </h2>
 <p><code><a href="reference/get_git_commits.html">get_git_commits()</a></code> is a helper for consulting cases: it searches a folder recursively for git repositories and returns the commit history since a start date. It is not an Excel check.</p>
-<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/get_git_commits.html">get_git_commits</a></span><span class="op">(</span><span class="va">start_path</span>, <span class="va">start_date</span><span class="op">)</span></span></code></pre></div>
 </div>
 </div>
